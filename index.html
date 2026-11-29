@@ -186,7 +186,7 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 .empty-hand{font-size:.86rem;color:var(--muted);padding:10px;border:1px dashed var(--line);border-radius:12px}
 .mebtns{display:flex;flex-direction:column;gap:6px}
 .mebtns .btn{min-height:40px;font-size:.88rem;padding:.45rem .9rem}
-@media (max-width:640px){
+@media (max-width:640px) and (orientation:portrait){
   .me{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"card btns" "hand hand";gap:6px 8px;background:#081826;border-top:1px solid var(--line);padding-top:8px;align-items:center}
   .mecard{grid-area:card;padding:4px 10px 4px 4px;border-radius:99px;gap:8px;min-width:0}
   .me .av{width:36px;height:36px;font-size:.95rem}
@@ -313,7 +313,7 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 
 
 /* ---------- PC: whole table on one screen (no page scroll) ---------- */
-@media (min-width:1024px) and (min-height:600px){
+@media (min-width:1024px) and (min-height:600px), (orientation:landscape) and (max-height:540px) and (min-width:560px){
   body.ingame{height:100vh;height:100dvh;overflow:hidden}
   body.ingame .hud{position:static}
   .tbl{height:calc(100dvh - 64px);margin-top:2px;gap:8px;padding-bottom:6px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"opps" "boards" "play" "me"}
@@ -360,6 +360,79 @@ div.gcard{filter:saturate(.85) brightness(.92)}
   .sellb{width:auto}
   .sellb img{height:clamp(90px,15vh,140px);width:auto}
 }
+
+/* ---------- phone held sideways (like an online card game) ---------- */
+@media (orientation:landscape) and (max-height:540px) and (min-width:560px){
+  .hud{padding-block:3px;gap:6px}
+  .hud .logo{height:20px}
+  .chip{font-size:.66rem;padding:2px 7px}
+  .steps li{font-size:.66rem;padding:2px 8px}
+  .steps li:not(.on){display:none!important}
+  .hb{min-height:30px;min-width:30px;padding:0 9px;font-size:.78rem}
+  .tbl,.tbl.feed-open{height:calc(100dvh - 40px);gap:5px 8px;margin-top:0;padding-bottom:2px;grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"opps boards" "opps play" "me me"}
+  .opps{gap:5px;flex-direction:column;justify-content:flex-start;align-items:stretch;overflow-x:hidden;overflow-y:auto;min-height:0}
+  .opp{padding:3px 6px 3px 3px;gap:5px;width:100%;max-width:none;border-radius:12px;flex:0 0 auto}
+  .opp .oinfo{min-width:0;flex:1}
+  .binfo{display:none!important}
+  .opp .av{width:26px;height:26px;font-size:.72rem;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2),0 0 0 2px rgba(255,255,255,.85)}
+  .opp .av .ordb{min-width:14px;height:14px;font-size:.55rem;right:-4px;bottom:-3px;box-shadow:0 0 0 1px var(--gold)}
+  .oname{font-size:.7rem}.tag{font-size:.5rem;padding:0 4px}
+  .coin{gap:3px;font-size:.72rem}.coin::before{width:14px;height:14px;font-size:.55rem}
+  .sc{font-size:.6rem;padding:0 4px 0 2px}.sc i{width:6px;height:9px}
+  .ost{font-size:.58rem;min-height:0}.orow{gap:4px}
+  .boards{width:min(100%,calc(5 * 18vh * 1.39 + 24px));gap:6px}
+  .bimg{border-radius:7px}
+  .token{border-width:2px;box-shadow:0 0 0 2px var(--gold),0 0 10px 2px #ffb21e}
+  .ecoslot{font-size:.45rem;gap:3px}.ecoslot i{width:6px;height:9px}
+  .rdslot{font-size:.5rem;border-radius:3px}.rdval{font-size:.78rem;padding:1px 5px;border-radius:7px;box-shadow:0 0 0 2px var(--gold)}
+  .binfo{font-size:.6rem;gap:3px;line-height:1.1}.binfo b{font-size:.72rem}.dl{font-size:.6rem;padding:0 3px}
+  .play{padding:6px 8px;gap:5px 8px;border-radius:12px}
+  .play>.tip{display:none}
+  .phead{gap:6px}.phead h2{font-size:.88rem}
+  .pending{font-size:.7rem}
+  .market{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;padding:4px 2px;gap:6px}
+  .gcard{height:clamp(66px,27vh,118px);border-radius:7px}
+  .gcard img{border-radius:7px}
+  button.gcard:hover{transform:translateY(-4px)}
+  .fee{font-size:.55rem;padding:1px 5px;top:-4px;right:-4px}
+  .play>.prompt{flex:0 0 210px;padding:7px 9px;gap:5px;border-radius:12px}
+  .prompt h3{font-size:.85rem}.prompt p,.prompt .sub{font-size:.7rem}
+  .wait{font-size:.74rem}
+  .btn{min-height:34px;font-size:.82rem;padding:.35rem .8rem}.btn.big{font-size:.86rem;padding:.4rem 1rem}
+  .fist{gap:8px}.coinbtn{width:34px;height:34px;font-size:1.1rem}.bidv{width:52px;height:52px;font-size:1.5rem}
+  .reveal{gap:6px}.rv{min-width:70px;padding:5px 7px;gap:3px;font-size:.72rem}.rv .bidcoin{width:28px;height:28px;font-size:.85rem}.rv .av{width:30px;height:30px;font-size:.8rem}
+  .econrow{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .ecard{height:clamp(70px,25vh,120px)}.ec{gap:2px}.ec .elab{font-size:.7rem}.ec .eres{font-size:.72rem}.ec .eln{font-size:.58rem;line-height:1.15}
+  .glob{font-size:.66rem;padding:4px 8px}
+  .champ{font-size:1.1rem}.pr{padding:4px 8px;gap:6px}.pr .rank,.pr .tot{font-size:.95rem}.pr .av{width:28px;height:28px;font-size:.75rem}.pr .brk{font-size:.6rem}.podium{gap:4px}
+  .sellb img{height:clamp(56px,20vh,90px)}.sellb{font-size:.6rem}
+  .me{gap:6px;padding-top:2px}
+  .mecard{padding:3px 8px 3px 3px;gap:6px;border-radius:99px}
+  .me .av{width:30px;height:30px;font-size:.8rem}
+  .me .av .ordb{min-width:15px;height:15px;font-size:.55rem;right:-4px;bottom:-3px}
+  .mecard .meta{flex-direction:row;align-items:center;gap:6px}.mecard .oname{font-size:.78rem}.mecard .sub{font-size:.66rem}
+  .hand{padding:6px 4px 0}
+  .hc{margin-left:-12px;border-radius:5px}.hc img{height:clamp(40px,14vh,64px);border-radius:5px}
+  .hc .cnt{font-size:.6rem;padding:0 5px;top:-6px;left:-4px}.hc .hv{display:none}
+  .empty-hand{font-size:.66rem;padding:4px 8px}
+  .mebtns{flex-direction:row}.mebtns .btn{min-height:30px;font-size:.72rem;padding:.25rem .6rem}
+  #toast{top:36px}.tt{font-size:.72rem;padding:4px 10px}
+  #overlay{align-items:center}
+  .sheet{max-width:min(680px,94vw);max-height:94vh;padding:10px 14px;gap:8px;border-radius:16px}
+  .sheet h2{font-size:1.05rem}
+  .zoom{flex-wrap:nowrap;gap:12px}.zoom img{width:auto;height:min(72vh,260px)}.zoom .zt{gap:6px;min-width:0}.zoom .zt .sub{font-size:.74rem}
+  .secgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .peek img{max-width:110px}
+  .sentrow{grid-template-columns:56px minmax(0,1fr) auto auto;padding:3px 0}.sentrow img{width:56px}.mini{min-height:34px}
+  .opt{padding:6px 8px}.opt img{width:44px}
+}
+/* phone held upright during a game: ask to rotate */
+#rotate{display:none;position:fixed;inset:0;z-index:70;background:rgba(5,15,25,.96);align-items:center;justify-content:center;padding:24px;text-align:center}
+.rot-box{display:flex;flex-direction:column;gap:12px;align-items:center;max-width:320px}
+.rot-box h2{font-family:var(--f-display);font-size:1.5rem}
+.rot-ic{width:56px;height:92px;border:4px solid var(--gold);border-radius:12px;animation:rot 1.8s ease-in-out infinite}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+@media (orientation:portrait) and (max-width:600px) and (pointer:coarse){body.ingame:not(.portrait-ok) #rotate{display:flex}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 
@@ -370,6 +443,7 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 <main id="screen"></main>
 <div id="overlay" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="rotate" role="dialog" aria-label="Putar HP"><div class="rot-box"><div class="rot-ic" aria-hidden="true"></div><h2>Putar HP ke posisi miring</h2><p class="sub">StockLab paling nyaman dimainkan dengan HP miring (landscape), seperti game kartu online.</p><button class="btn gold big" data-do="fs-land">Layar penuh + miring</button><button class="btn ghost" data-do="portrait-ok">Tetap main tegak</button></div></div>
 
 <script>
 (()=>{
@@ -1322,15 +1396,16 @@ function sheetHTML(sh){
   }
   return null;
 }
+const fsBtn=()=>document.fullscreenEnabled?`<button class="btn ghost" data-do="fs-toggle">${document.fullscreenElement?'Keluar layar penuh':'Layar penuh'}</button>`:'';
 function pauseHTML(){
   const rows=`<div class="toggle-row"><span>Suara</span><div class="seg"><button data-do="sound-set" data-v="1" aria-pressed="${PREF.sound}">Nyala</button><button data-do="sound-set" data-v="0" aria-pressed="${!PREF.sound}">Mati</button></div></div>
   <div class="toggle-row"><span>Kecepatan bot</span><div class="seg"><button data-do="speed" data-v="normal" aria-pressed="${PREF.speed==='normal'}">Normal</button><button data-do="speed" data-v="fast" aria-pressed="${PREF.speed==='fast'}">Cepat</button></div></div>
   <div class="toggle-row"><span>Tips tiap fase</span><div class="seg"><button data-do="tips" data-v="1" aria-pressed="${PREF.tips}">Nyala</button><button data-do="tips" data-v="0" aria-pressed="${!PREF.tips}">Mati</button></div></div>`;
   if(S.online)return `<h2>Menu · room ${esc(NET.code)}</h2><p class="sub">Permainan online tetap berjalan.</p><button class="btn gold big" data-do="unpause" data-autofocus>Kembali ke meja</button>${rows}
-    <div class="row"><button class="btn ghost" data-do="help">Cara main</button><button class="btn ghost warn" data-do="room-leave">${NET.host?'Tutup room (permainan berhenti)':'Keluar room'}</button></div>`;
+    <div class="row">${fsBtn()}<button class="btn ghost" data-do="help">Cara main</button><button class="btn ghost warn" data-do="room-leave">${NET.host?'Tutup room (permainan berhenti)':'Keluar room'}</button></div>`;
   return `<h2>Permainan dijeda</h2><p class="sub">Ronde ${S.round} dari ${ROUNDS}. Permainan tersimpan di browser ini.</p>
   <button class="btn gold big" data-do="unpause" data-autofocus>Lanjut main</button>${rows}
-  <div class="row"><button class="btn ghost" data-do="help">Cara main</button><button class="btn ghost warn" data-do="restart">${UI.confirmRestart?'Yakin? Ketuk lagi':'Mulai ulang'}</button><button class="btn ghost" data-do="to-menu">Keluar ke menu</button></div>`;
+  <div class="row">${fsBtn()}<button class="btn ghost" data-do="help">Cara main</button><button class="btn ghost warn" data-do="restart">${UI.confirmRestart?'Yakin? Ketuk lagi':'Mulai ulang'}</button><button class="btn ghost" data-do="to-menu">Keluar ke menu</button></div>`;
 }
 function renderOverlay(){
   const ov=$('#overlay');let html=null,dismiss=false;
@@ -1356,7 +1431,8 @@ function render(){
       if(S.phase==='news'&&!prevPhase.startsWith('news')&&S.newsRes){sfx('news');if(S.newsRes.cards.some(c=>c.ev==='crash'))setTimeout(()=>sfx('crash'),900);if(S.newsRes.cards.some(c=>c.ev==='split'))setTimeout(()=>sfx('split'),1200);UI.fx=S.round}
       if(S.phase==='end'&&!prevPhase.startsWith('end'))sfx('end');
       const z=$('#play');const mine=myTurn()!=null||['bidReveal','news','end'].includes(S.phase)||(S.online&&S.phase==='bid');
-      if(z&&mine&&z.getBoundingClientRect){const r=z.getBoundingClientRect();if(r.top>window.innerHeight*.7||r.bottom<80)z.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+      const oneScreen=typeof getComputedStyle==='function'&&getComputedStyle(document.body).overflow==='hidden';
+      if(z&&mine&&!oneScreen&&z.getBoundingClientRect){const r=z.getBoundingClientRect();if(r.top>window.innerHeight*.7||r.bottom<80)z.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
     }
     const mt=myTurn();const tk=mt!=null?S.round+S.phase+mt+(S.draft?S.draft.ptr:''):'';
     if(tk&&tk!==UI.turnKey)sfx('turn');UI.turnKey=tk;
@@ -1365,8 +1441,15 @@ function render(){
 }
 
 /* ================= input ================= */
+async function goFullscreen(land){
+  try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){}
+  if(land){try{await screen.orientation.lock('landscape')}catch(e){}}
+}
 function handle(d,b){
   switch(d){
+    case 'fs-land':goFullscreen(true);return;
+    case 'portrait-ok':document.body.classList.add('portrait-ok');return;
+    case 'fs-toggle':if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}else goFullscreen(false);UI.paused=false;UI.sheet=null;step();return;
     case 'seat-type':CFG.seats[+b.dataset.i].bot=b.dataset.v==='1';saveCfg();render();return;
     case 'seat-add':{const used=CFG.seats.map(s=>s.name);CFG.seats.push({name:BOT_NAMES.find(n=>!used.includes(n))||'Bot',bot:true});saveCfg();render();return}
     case 'seat-del':CFG.seats.splice(+b.dataset.i,1);saveCfg();render();return;
