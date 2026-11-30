@@ -601,6 +601,7 @@ const store={
 
 /* ================= state ================= */
 let S=null;
+let SIM=0; // >0 while a bot tests a move on a copy of the game (no log, sound or animation)
 let CFG=store.get(K.cfg)||{seats:[{name:'Kamu',bot:false},{name:'Ari',bot:true},{name:'Budi',bot:true},{name:'Cika',bot:true}]};
 let PREF=Object.assign({sound:true,speed:'normal',tips:true,anim:true},store.get(K.pref)||{});
 const UI={prevSnap:null,dealHidden:new Set(),lastEv:0,evGid:'',seen:new Set(),lastPos:{},animDone:new Set(),sheetKey:'',seenGid:'',screen:'menu',bid:1,sellType:null,sellQty:0,infoSel:[],revealedTo:null,sheet:null,paused:false,confirmRestart:false,kbd:false,lastKey:'',turnKey:'',fx:null,lastHuman:null,
@@ -620,16 +621,16 @@ const canSee=pid=>S.phase==='end'||pid===viewer();
 function myTurn(){const a=actor();if(a==null||S.players[a].bot)return null;if(S.online)return a===mySeat()?a:null;return a}
 const artOf=(p,t)=>(p.art&&p.art[t])||DEFAULT_ART[t];
 
-function log(m,c,pid){S.log.push({id:++S.logId,r:S.round,m,c:c||'',p:pid==null?-1:pid});if(S.log.length>80)S.log.shift()}
+function log(m,c,pid){if(SIM)return;S.log.push({id:++S.logId,r:S.round,m,c:c||'',p:pid==null?-1:pid});if(S.log.length>80)S.log.shift()}
 function shouldToast(p){if(!p||animOn())return false;if(!S.online)return p.bot;return NET.host&&p.id!==mySeat()}
-function note(m,p,c){log(m,c,p?p.id:-1);if(shouldToast(p))toast(m)}
+function note(m,p,c){if(SIM)return;log(m,c,p?p.id:-1);if(shouldToast(p))toast(m)}
 function toast(m){const box=$('#toast');const d=document.createElement('div');d.className='tt';d.textContent=m;box.appendChild(d);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>d.remove(),2800)}
 
 /* ================= sound ================= */
 let AC=null;
 function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}
 function tone(f,d,type,vol,when){if(!AC||!PREF.sound)return;const t=AC.currentTime+(when||0);const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol||.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.03)}
-function sfx(k){if(!AC||!PREF.sound)return;if(AC.state==='suspended')AC.resume();
+function sfx(k){if(SIM||!AC||!PREF.sound)return;if(AC.state==='suspended')AC.resume();
   switch(k){
     case 'pick':tone(520,.08,'triangle',.06);tone(780,.06,'triangle',.04,.05);break;
     case 'coin':tone(880,.07,'square',.03);tone(1320,.09,'square',.03,.06);break;
@@ -673,7 +674,7 @@ function newGame(seats,online){
   log(`Permainan dimulai. Tiap pemain punya ${START_COINS} koin. Urutan sektor: ${so.map(s=>NAMES[s]).join(', ')}.`,'round');
   startRound();
 }
-function evt(t,pid,o){S.evId=(S.evId||0)+1;(S.evs=S.evs||[]).push(Object.assign({id:S.evId,t,p:pid},o||{}));if(S.evs.length>8)S.evs.shift()}
+function evt(t,pid,o){if(SIM)return;S.evId=(S.evId||0)+1;(S.evs=S.evs||[]).push(Object.assign({id:S.evId,t,p:pid},o||{}));if(S.evs.length>8)S.evs.shift()}
 const stat=(pid,k,v)=>{if(S.st&&S.st[pid])S.st[pid][k]=(S.st[pid][k]||0)+(v==null?1:v)};
 function startRound(){
   S.sold={};S.phase='bid';S.bids={};S.sub=null;S.draft=null;S.sell=null;S.ready={};
@@ -709,7 +710,7 @@ function checkDraftEnd(){
   if(S.phase!=='draft'||S.sub)return;
   if(!S.market.length||drafter()===null){
     if(S.market.length){S.discard.push(...S.market);log(`${S.market.length} kartu sisa dibuang.`);S.market=[]}
-    S.phase='sell';S.sell={ptr:0};UI.sellType=null;
+    S.phase='sell';S.sell={ptr:0};if(!SIM)UI.sellType=null;
   }
 }
 function takeCard(uid){const i=S.market.findIndex(c=>c.uid===uid);return i<0?null:S.market.splice(i,1)[0]}
@@ -741,7 +742,7 @@ function doUse(pid,uid){
   S.discard.push(c);if(c.act!=='info')stat(pid,c.act);evt('use',pid,{s:c.sec,a:c.act,u:c.uid});
   note(`${p.name} mengaktifkan ${ACTS[c.act].name} (${NAMES[c.sec]}).`,p);sfx('pick');
   switch(c.act){
-    case 'info':S.sub={type:'info',pid};UI.infoSel=[];break;
+    case 'info':S.sub={type:'info',pid};if(!SIM)UI.infoSel=[];break;
     case 'rumor':S.sub={type:'rumor',pid,left:2};break;
     case 'qb':S.draft.done[pid]=true;if(S.market.length)S.sub={type:'qb',pid,left:2};else finishPick(pid);break;
     case 'tf':S.sub={type:'tf',pid};break;
@@ -750,9 +751,9 @@ function doUse(pid,uid){
 }
 function isLocalHuman(p){return !p.bot&&(!S.online||(NET.host&&p.id===mySeat()))}
 function resolveInfo(pid,secs){
-  const p=S.players[pid];secs.forEach(s=>{p.peek[s]=S.news[s][0]});p.coins+=2;stat(pid,'info');evt('info',pid,{ss:secs.join(',')});
+  const p=S.players[pid];if(!SIM)secs.forEach(s=>{p.peek[s]=S.news[s][0]});p.coins+=2;stat(pid,'info');evt('info',pid,{ss:secs.join(',')});
   note(`${p.name} melihat Kartu Ekonomi ${secs.map(s=>NAMES[s]).join(' & ')} dan dapat 2 koin.`,p);
-  if(isLocalHuman(p))UI.sheet={kind:'peek',pid,fresh:true};
+  if(!SIM&&isLocalHuman(p))UI.sheet={kind:'peek',pid,fresh:true};
   finishPick(pid);
 }
 const canPush=(s,d)=>{const i=S.price[s]+d;return i>=0&&i<SECTORS[s].ladder.length};
@@ -897,14 +898,17 @@ function apply(pid,x){
 // Five bot levels. Parameters were tuned with a grid search (see STRATEGY_REPORT.md).
 // dp: think until the end of the game (with the option to sell), count: count revealed Economy Cards,
 // voiK: value the information from Info Bursa, mistake: chance of a careless move, noise: random wobble in judgement.
-const DEF_POL={dp:0,count:0,voiK:0,adapt:0,noise:.6,mistake:0,risk:0,bidBase:1,bidK:.5,bidCap:.5,bidLate:.5,sellTh:.8,infoV:2.8,rumorK:1,akqK:.3,qbK:.75};
+const DEF_POL={bias:{},mcMs:900,mcN:0,mcK:4,mcB:1,winK:4,srch:0,sB:1,sD:1,sS:1,roll:1,rel:.5,lead:.6,posK:.5,lam0:0,voiS:1,sellS:.3,dp:0,count:0,voiK:0,adapt:0,noise:.6,mistake:0,risk:0,bidBase:1,bidK:.5,bidCap:.5,bidLate:.5,sellTh:.8,infoV:2.8,rumorK:1,akqK:.3,qbK:.75};
 const BOT_LEVELS={
-  // tuned 2026-11-30: grid search (stage 1: 864 settings x 160 games, stage 2: 72 x 1200, stage 3: 31 x 2400, stage 4: 7 x 2400)
-  1:{name:'Sangat Mudah',mistake:.25,noise:2.5,bidK:.2,bidCap:.3,sellTh:3,infoV:1,rumorK:.3,akqK:0},
-  2:{name:'Mudah',mistake:.06,noise:1.4,bidK:.35,bidCap:.4,sellTh:1.5,infoV:2.2},
-  3:{name:'Sedang'},
-  4:{name:'Sulit',dp:1,risk:.3,bidK:1,bidCap:.6,bidBase:1,sellTh:.8,infoV:1.5,rumorK:.8,akqK:.6,noise:.4,adapt:1},
-  5:{name:'Sangat Sulit',dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.1,adapt:1}
+  // v0.7 (2026-11-30): every level moved up about one step.
+  // 1 = old Mudah, 2 = old Sedang, 3 = old Sangat Sulit (value tables + card counting + bold bids),
+  // 4 = tries every move and scores the position (search) + a short Monte Carlo check,
+  // 5 = search + a longer Monte Carlo check (plays the best moves and bids to the end many times)
+  1:{name:'Sangat Mudah',mistake:.08,noise:1.6,bidK:.35,bidCap:.4,sellTh:1.5,infoV:2.2},
+  2:{name:'Mudah'},
+  3:{name:'Sedang',dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.25,adapt:1},
+  4:{name:'Sulit',srch:1,sB:0,rel:1,bias:{rumor:-2,akq:1.5},mcN:4,mcK:3,dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.2,adapt:1},
+  5:{name:'Sangat Sulit',srch:1,sB:0,rel:1,bias:{rumor:-2,akq:1.5},mcN:8,mcK:4,dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.1,adapt:1}
 };
 const LEVEL_NAMES={1:'Sangat Mudah',2:'Mudah',3:'Sedang',4:'Sulit',5:'Sangat Sulit'};
 function pol(pid){const p=S.players[pid];return Object.assign({},DEF_POL,p.bp||BOT_LEVELS[p.lvl||3]||{})}
@@ -919,11 +923,12 @@ function econDist(pid,P){
   return Object.entries(m).map(([key,pr])=>{const [mv,cn]=key.split('|').map(Number);return [mv,cn,pr]});
 }
 function walk(s,i,m){const n=SECTORS[s].ladder.length,st=SECTORS[s].start;let j=i,cr=false,sp=0;const d=Math.sign(m);for(let k=0;k<Math.abs(m);k++){j+=d;if(j<0){cr=true;sp=0;j=st}else if(j>=n){sp++;j=st}}return [j,cr,sp]}
-let BC=null;
+const BC=new Map();
 // Value tables per sector, for every price step: W = value of 1 share now (may still sell), C = expected value if held, PE = expected price.
 function tables(pid){
-  const key=pid+':'+S.round+':'+S.logId+':'+S.gid+':'+S.phase;
-  if(BC&&BC.key===key)return BC;
+  const pk0=S.players[pid].peek||{},seen=S.seen||{};
+  const key=pid+':'+S.gid+':'+S.round+':'+Object.keys(seen).map(k=>k+seen[k]).join()+':'+Object.keys(pk0).map(k=>k+(pk0[k]?pk0[k].k:'')).join();
+  if(BC.has(key))return BC.get(key);if(BC.size>300)BC.clear();
   const P=pol(pid),dist=econDist(pid,P),pk=S.players[pid].peek||{},R=Math.max(1,ROUNDS-S.round+1);
   const out={key,P,dist,sec:{}};
   for(const s of STOCKS){
@@ -941,7 +946,7 @@ function tables(pid){
     }
     out.sec[s]={W,C,SD,PE,Wprev};
   }
-  BC=out;return out;
+  BC.set(key,out);return out;
 }
 function cont(pid,t){
   const T=tables(pid);
@@ -999,6 +1004,7 @@ function actValue(pid,c){
 function botBid(pid){
   const P=pol(pid),p=S.players[pid];if(p.coins<=0)return 0;
   if(Math.random()<P.mistake)return clamp(1+rnd(3),1,p.coins);
+  if(P.srch&&P.sB)return srchBid(pid,P);
   const vals=S.market.map(c=>Math.max(keepVal(pid,c),actValue(pid,c))).sort((a,b)=>b-a);
   const edge=(vals[0]||0)-(vals[Math.floor(vals.length/2)]||0);
   const late=S.round===ROUNDS?P.bidLate:1;
@@ -1007,7 +1013,17 @@ function botBid(pid){
     const opp=[];S.bidHist.slice(-2).forEach(h=>{for(const id in h)if(+id!==pid)opp.push(h[id])});
     if(opp.length){const cap=Math.max(...opp)+1;if(b>cap)b=cap}
   }
-  return clamp(b,1,Math.max(1,Math.min(p.coins,Math.floor(p.coins*P.bidCap)||1)));
+  b=clamp(b,1,Math.max(1,Math.min(p.coins,Math.floor(p.coins*P.bidCap)||1)));
+  if(P.srch&&P.mcB&&P.mcN>0)b=mcBid(pid,P,b);
+  return b;
+}
+// level 5: test bids around the normal bid; the other players' bids are guessed (never read)
+function mcBid(pid,P,b0){
+  const p=S.players[pid],top=Math.max(1,Math.min(p.coins,Math.floor(p.coins*P.bidCap)||1));
+  const set=[...new Set([1,b0-2,b0-1,b0,b0+1,b0+2].map(b=>clamp(b,1,top)))].map(b=>({b}));
+  if(set.length<2)return b0;
+  const best=mcPick(pid,P,set,x=>{S.bids={};placeBid(pid,x.b)});
+  return best?best.b:b0;
 }
 function botSub(pid){
   const P=pol(pid),p=S.players[pid],sub=S.sub;if(!sub)return;
@@ -1021,6 +1037,7 @@ function botDraft(pid){
   if(S.sub){botSub(pid);return}
   const P=pol(pid);
   if(Math.random()<P.mistake&&S.market.length){const c=S.market[rnd(S.market.length)];apply(pid,{a:'keep',id:c.uid});return}
+  if(P.srch&&P.sD&&srchDraft(pid,P))return;
   let best=null;
   for(const c of S.market){
     const kv=keepVal(pid,c)+Math.random()*P.noise;if(!best||kv>best.v)best={c,mode:'keep',v:kv};
@@ -1033,9 +1050,192 @@ function botDraft(pid){
 function botSell(pid){
   const P=pol(pid),p=S.players[pid];
   if(Math.random()<P.mistake){apply(pid,{a:'sellSkip'});return}
+  if(P.srch&&P.sS){srchSell(pid,P);return}
   let best=null;
   for(const t of TYPES){const n=p.sh[t];if(!n)continue;const g=n*(tval(t)-cont(pid,t));if(!best||g>best.g)best={t,n,g}}
   if(best&&best.g>P.sellTh)apply(pid,{a:'sell',t:best.t,n:best.n});else apply(pid,{a:'sellSkip'});
+}
+/* ---- search brain (srch:1, levels 4-5) ----
+   The bot tries every move it can make on a copy of the game, lets the rest of the round play out
+   (other players take the card that is best for them), then scores the position:
+   my expected end total - a share of the leader's/others' expected totals - lam x my spread.
+   lam follows the position: ahead -> play safe, behind (especially late) -> take more risk.
+   Only public facts and the bot's own Info Bursa are used (no peeking at hidden Economy Cards). */
+function simRun(fn){
+  const real=S;
+  const copy=JSON.parse(JSON.stringify(Object.assign({},S,{log:[],evs:[],deck:[],discard:[]})));
+  const ui={sellType:UI.sellType,infoSel:UI.infoSel,sheet:UI.sheet};
+  SIM++;S=copy;
+  try{return fn()}finally{S=real;SIM--;Object.assign(UI,ui)}
+}
+function rdEst(T,hold){const a=S.so[1],b=S.so[2];const pe=(T.sec[a].PE[S.price[a]]+T.sec[b].PE[S.price[b]])/2-.4;return hold?pe:Math.max(rdVal(),pe)}
+// expected end value [mean, spread] of player q, using the bot's own value tables T
+function pworth(T,q,hold){
+  let e=q.coins-(q.loan?LOAN_BACK:0),v=0;
+  for(const s of STOCKS){const n=q.sh[s];if(!n)continue;const x=T.sec[s],i=S.price[s];e+=n*(hold?x.C[i]:x.W[i]);v+=Math.pow(n*x.SD[i],2)}
+  if(q.sh.rd)e+=q.sh.rd*rdEst(T,hold);
+  return [e,Math.sqrt(v)];
+}
+// hold: players who can no longer sell this round (their shares face the Economy Card)
+function standing(me,hold){const T=tables(me);return S.players.map(q=>pworth(T,q,!!(hold&&hold[q.id])))}
+// how much risk to take: + = careful (ahead), - = bold (behind); grows towards the end of the game
+function riskLam(me,P){
+  const w=standing(me),mine=w[me][0],opp=w.filter((_,i)=>i!==me).map(x=>x[0]);
+  const gap=mine-Math.max(...opp),prog=S.round/ROUNDS;
+  return P.lam0+P.posK*Math.tanh(gap/10)*(.35+.65*prog);
+}
+function posScore(me,P,lam,hold){
+  const w=standing(me,hold),mine=w[me],opp=w.filter((_,i)=>i!==me).map(x=>x[0]);
+  const best=Math.max(...opp),avg=opp.reduce((a,b)=>a+b,0)/opp.length;
+  return mine[0]-lam*mine[1]-P.rel*(P.lead*best+(1-P.lead)*avg);
+}
+// fast guess of the rest of the draft: each player keeps the card worth most to them
+function rollDraft(me){
+  const T=tables(me);let g=40;
+  while(S.phase==='draft'&&!S.sub&&g-->0){
+    const a=drafter();if(a==null)break;
+    let best=null;
+    for(const c of S.market){const v=(c.sec==='rd'?rdEst(T):T.sec[c.sec].W[S.price[c.sec]])-(c.act==='tf'?tfCost(a,c):0);if(!best||v>best.v)best={c,v}}
+    if(!best)break;doKeep(a,best.c.uid);
+  }
+}
+function runPlan(me,plan){for(const x of plan)if(!apply(me,x))return false;return !(S.sub&&S.sub.pid===me)}
+// every full move the bot can make now; each is a list of engine actions
+function plansFor(me){
+  const out=[],p=S.players[me],seenUse={};
+  for(const c of S.market){
+    out.push({c,plan:[{a:'keep',id:c.uid}]});
+    if(actBlock(me,c))continue;
+    const u={a:'use',id:c.uid};
+    const key=c.act==='tf'?'tf'+c.sec:c.act;if(seenUse[key])continue;seenUse[key]=1;
+    switch(c.act){
+      case 'info':for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)out.push({c,plan:[u,{a:'info',s:[STOCKS[i],STOCKS[j]]}],info:[STOCKS[i],STOCKS[j]]});break;
+      case 'rumor':out.push({c,plan:[u,{a:'rumorDone'}]});
+        for(const s of STOCKS)for(const d of [1,-1]){out.push({c,plan:[u,{a:'rumor',s,d},{a:'rumorDone'}]});
+          for(const s2 of STOCKS)for(const d2 of [1,-1])if(!(s2===s&&d2===-d))out.push({c,plan:[u,{a:'rumor',s,d},{a:'rumor',s:s2,d:d2}]})}
+        break;
+      case 'qb':{const rest=S.market.filter(x=>x.uid!==c.uid);
+        if(rest.length<2)out.push({c,plan:[u].concat(rest.map(x=>({a:'qbTake',id:x.uid})))});
+        else for(let i=0;i<rest.length;i++)for(let j=i+1;j<rest.length;j++)out.push({c,plan:[u,{a:'qbTake',id:rest[i].uid},{a:'qbTake',id:rest[j].uid}]});
+        break}
+      case 'tf':out.push({c,plan:[u,{a:'tfSkip'}]});for(const t of TYPES)for(let n=1;n<=p.sh[t];n++)out.push({c,plan:[u,{a:'tfSell',t,n}]});break;
+      case 'akq':for(const o of akqOptions(me))out.push({c,plan:[u,{a:'akq',s:o.s,t:o.t}]});break;
+    }
+  }
+  return out;
+}
+// try all plans; returns them with scores (best first). quick = no roll-out of the rest of the round
+function searchDraft(me,P,lam,quick){
+  const vo={};const voiOf=s=>vo[s]!=null?vo[s]:(vo[s]=voi(me,s));
+  const all=plansFor(me);
+  // bonus: value of what Info Bursa shows + small tuned leanings per action (from the grid search)
+  const bonus=x=>(x.info?P.voiS*(voiOf(x.info[0])+voiOf(x.info[1])):0)+(x.plan[0].a==='use'?(P.bias[x.c.act]||0):0);
+  for(const x of all)x.v=simRun(()=>runPlan(me,x.plan)?posScore(me,P,lam):-Infinity)+bonus(x);
+  // same 'use' effect on other cards of that action (only the card that leaves the table differs)
+  const bestUse={};for(const x of all)if(x.plan[0].a==='use'){const k=x.c.act==='tf'?'tf'+x.c.sec:x.c.act;if(!bestUse[k]||x.v>bestUse[k].v)bestUse[k]=x}
+  const cands=all.filter(x=>x.plan[0].a==='keep');
+  for(const c of S.market){if(actBlock(me,c))continue;const b=bestUse[c.act==='tf'?'tf'+c.sec:c.act];if(!b)continue;
+    if(b.c.uid===c.uid)cands.push(b);else{const plan=[{a:'use',id:c.uid}].concat(b.plan.slice(1).filter(y=>y.id!==c.uid));const y={c,plan,info:b.info};
+      y.v=simRun(()=>runPlan(me,plan)?posScore(me,P,lam):-Infinity)+bonus(y);cands.push(y)}}
+  if(!quick&&P.roll)for(const x of cands){if(x.v===-Infinity)continue;
+    x.v=simRun(()=>{if(!runPlan(me,x.plan))return -Infinity;rollDraft(me);return posScore(me,P,lam)})+bonus(x)}
+  return cands.filter(x=>x.v>-Infinity).sort((a,b)=>b.v-a.v);
+}
+/* ---- Monte Carlo check (mcN>0, level 5) ----
+   The best few moves are each played to the end of the game many times. Hidden cards (future Economy
+   Cards, Action deck, other players' Info Bursa) are re-shuffled from what the bot cannot see, so it never
+   uses secret information. Everybody then plays with the simple brain. The same shuffles are used for
+   every move (fair comparison). Score = my end total vs the leader/others + a bonus for winning. */
+const ROLL_POL=Object.assign({},DEF_POL,{dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.3,adapt:1});
+function mulberry(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function simFull(me,seed,fn){
+  const real=S,R=Math.random;
+  const copy=JSON.parse(JSON.stringify(Object.assign({},S,{log:[],evs:[]})));
+  const ui={sellType:UI.sellType,infoSel:UI.infoSel,sheet:UI.sheet};
+  SIM++;S=copy;Math.random=mulberry(seed);
+  try{
+    const mine=S.players[me].peek||{};const pool=[],cnt={};
+    for(const s of STOCKS){const keep=mine[s]?1:0;cnt[s]=S.news[s].length-keep;pool.push(...S.news[s].slice(keep));S.news[s]=S.news[s].slice(0,keep)}
+    shuffle(pool);for(const s of STOCKS)S.news[s].push(...pool.splice(0,cnt[s]));
+    shuffle(S.deck);
+    S.players.forEach(q=>{q.bp=ROLL_POL;if(q.id!==me)q.peek={};q.bot=true});
+    return fn();
+  }finally{S=real;Math.random=R;SIM--;Object.assign(UI,ui)}
+}
+function rollGame(){
+  let g=4000;
+  while(S.phase!=='end'&&g-->0){
+    if(S.phase==='bidReveal'||S.phase==='news'){advance();continue}
+    const pid=actor();if(pid==null)break;const p=S.players[pid];
+    if(S.phase==='bid'){if(!p.loan&&p.coins<1&&S.round<ROUNDS)takeLoan(pid);placeBid(pid,botBid(pid))}
+    else if(S.phase==='draft')botDraft(pid);else botSell(pid);
+  }
+}
+function endScore(me,P){
+  const t=S.players.map(worth),mine=t[me],opp=t.filter((_,i)=>i!==me);
+  const best=Math.max(...opp),avg=opp.reduce((a,b)=>a+b,0)/opp.length;
+  return mine-(P.lead*best+(1-P.lead)*avg)+(mine>best?P.winK:0);
+}
+function mcPick(me,P,cands,prep){
+  const base=(S.gid||'').split('').reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)+S.round*977+(S.logId||0)*13;
+  // every move gets the same shuffles; stop early (after at least 3 each) if a slow device runs out of time
+  const now=()=>(typeof performance!=='undefined'?performance:Date).now(),t0=now();
+  cands.forEach(c=>{c.mc=0;c.mcn=0});
+  for(let k=0;k<P.mcN;k++){
+    if(k>=3&&now()-t0>P.mcMs)break;
+    for(const c of cands){c.mc+=simFull(me,base+k*7919,()=>prep(c)===false?-1e9:(rollGame(),endScore(me,P)));c.mcn++}
+  }
+  let best=null;for(const c of cands){c.mc/=Math.max(1,c.mcn);if(!best||c.mc>best.mc)best=c}
+  return best;
+}
+function srchDraft(pid,P){
+  const lam=riskLam(pid,P);
+  const list=searchDraft(pid,P,lam);if(!list.length)return false;
+  list.forEach(x=>x.v+=Math.random()*P.noise);list.sort((a,b)=>b.v-a.v);
+  let pick=list[0];
+  if(P.mcN>0&&list.length>1)pick=mcPick(pid,P,list.slice(0,P.mcK),x=>{if(!runPlan(pid,x.plan))return false});
+  for(const x of pick.plan){if(!apply(pid,x))break}
+  if(S.sub&&S.sub.pid===pid)botSub(pid);
+  return true;
+}
+// bid = how much better it is to pick first than to pick in the middle
+function srchBid(pid,P){
+  const p=S.players[pid];
+  const lam=riskLam(pid,P);
+  const others=S.order.filter(id=>id!==pid);
+  const setup=order=>{S.phase='draft';S.order=order;S.draft={ptr:0,done:{}};S.sub=null;S.bids={}};
+  const first=simRun(()=>{setup([pid].concat(others));const l=searchDraft(pid,P,lam);if(!l.length)return 0;
+    const pl=l[0].plan;runPlan(pid,pl);rollDraft(pid);return posScore(pid,P,lam)});
+  const k=Math.floor(others.length/2);
+  const mid=simRun(()=>{const o=others.slice(0,k).concat([pid],others.slice(k));setup(o);
+    for(let i=0;i<k;i++){const a=drafter();if(a==null||a===pid)break;const T=tables(pid);let best=null;
+      for(const c of S.market){const v=(c.sec==='rd'?rdEst(T):T.sec[c.sec].W[S.price[c.sec]])-(c.act==='tf'?tfCost(a,c):0);if(!best||v>best.v)best={c,v}}
+      if(best)doKeep(a,best.c.uid)}
+    const l=searchDraft(pid,P,lam);if(!l.length)return 0;runPlan(pid,l[0].plan);rollDraft(pid);return posScore(pid,P,lam)});
+  const edge=Math.max(0,first-mid);
+  const late=S.round===ROUNDS?P.bidLate:1;
+  let b=Math.round(P.bidBase+edge*P.bidK*late+(Math.random()-.5)*P.noise);
+  if(P.adapt&&S.bidHist&&S.bidHist.length){
+    const opp=[];S.bidHist.slice(-2).forEach(h=>{for(const id in h)if(+id!==pid)opp.push(h[id])});
+    if(opp.length){const cap=Math.max(...opp)+1;if(b>cap)b=cap}
+  }
+  return clamp(b,1,Math.max(1,Math.min(p.coins,Math.floor(p.coins*P.bidCap)||1)));
+}
+// sell: try every sector and every amount (also partial sales when playing safe)
+function srchSell(pid,P){
+  const lam=riskLam(pid,P);const p=S.players[pid];
+  const hold={};S.order.forEach((id,i)=>{if(i<=S.sell.ptr)hold[id]=1});
+  let best={t:null,n:0,v:simRun(()=>posScore(pid,P,lam,hold))+P.sellS};
+  for(const t of TYPES)for(let n=1;n<=p.sh[t];n++){
+    const v=simRun(()=>{const q=S.players[pid];q.coins+=n*tval(t);q.sh[t]-=n;return posScore(pid,P,lam,hold)});
+    if(v>best.v)best={t,n,v};
+  }
+  if(P.mcN>0){
+    const set=[{t:null,n:0}];if(best.t)set.push({t:best.t,n:best.n});
+    for(const t of TYPES){const n=p.sh[t];if(!n)continue;for(const m of [n,Math.ceil(n/2)])if(!set.some(x=>x.t===t&&x.n===m))set.push({t,n:m})}
+    if(set.length>1)best=mcPick(pid,P,set.slice(0,P.mcK+1),x=>x.t?(apply(pid,{a:'sell',t:x.t,n:x.n})?undefined:false):(apply(pid,{a:'sellSkip'}),undefined));
+  }
+  if(best.t)apply(pid,{a:'sell',t:best.t,n:best.n});else apply(pid,{a:'sellSkip'});
 }
 function nextBot(){
   if(!S)return null;
