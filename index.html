@@ -24,7 +24,8 @@
   --shadow:0 10px 28px rgba(0,0,0,.45); --cardr:10px;
 }
 *{box-sizing:border-box}
-html{background:var(--bg)}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+body.ingame{overscroll-behavior:none}
 body{background-color:var(--bg);background-image:radial-gradient(120% 85% at 50% 30%,var(--felt1) 0%,var(--felt2) 72%);background-attachment:fixed;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.4;
   padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-block:0 0;min-height:100vh;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
@@ -102,7 +103,8 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .board{display:flex;flex-direction:column;gap:6px;min-width:0}
 .bimg{position:relative;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:420/302;background:var(--sc)}
 .bimg img{display:block;width:100%;height:100%;object-fit:cover}
-.token{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #fff;box-shadow:0 0 0 3px var(--gold),0 0 18px 4px #ffb21e;pointer-events:none;animation:tokenIn .5s ease-out}
+.token{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #fff;box-shadow:0 0 0 3px var(--gold),0 0 18px 4px #ffb21e;pointer-events:none}
+.token.moved{animation:tokenIn .5s ease-out}
 @keyframes tokenIn{from{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
 .ecoslot{position:absolute;left:16%;right:15%;bottom:3%;height:15%;border-radius:8px;background:#3a3f47;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--f-display);font-weight:600;font-size:clamp(.62rem,1.1vw,.82rem);color:#e8ecf1}
 .ecoslot i{width:12px;height:16px;border-radius:2px;background:#1f2329;box-shadow:2px -2px 0 #555b64}
@@ -125,10 +127,12 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .tip b{color:var(--ink)}
 .market{display:flex;gap:10px;overflow-x:auto;padding:8px 4px 10px;scroll-snap-type:x proximity;scrollbar-width:thin}
 @media (min-width:900px){.market{flex-wrap:wrap;justify-content:center;overflow:visible}}
-.gcard{flex:0 0 auto;width:118px;position:relative;border-radius:var(--cardr);background:#fff;padding:0;border:0;box-shadow:0 6px 14px rgba(0,0,0,.4);scroll-snap-align:center;transition:transform .15s ease,box-shadow .15s ease;animation:deal .35s ease-out both;animation-delay:calc(var(--i,0) * 45ms)}
+.gcard{flex:0 0 auto;width:118px;position:relative;border-radius:var(--cardr);background:#fff;padding:0;border:0;box-shadow:0 6px 14px rgba(0,0,0,.4);scroll-snap-align:center;transition:transform .15s ease,box-shadow .15s ease}
+.gcard.new{animation:deal .35s ease-out both;animation-delay:calc(var(--i,0) * 45ms)}
 .gcard img{display:block;width:100%;height:auto;border-radius:var(--cardr)}
 button.gcard{cursor:pointer}
-button.gcard:hover{transform:translateY(-10px) rotate(-1.5deg);box-shadow:0 14px 26px rgba(0,0,0,.5),0 0 0 3px var(--gold)}
+@media (hover:hover){button.gcard:hover{transform:translateY(-10px) rotate(-1.5deg);box-shadow:0 14px 26px rgba(0,0,0,.5),0 0 0 3px var(--gold)}}
+button.gcard:active{transform:scale(.97)}
 div.gcard{filter:saturate(.85) brightness(.92)}
 .fee{position:absolute;top:-8px;right:-8px;background:var(--down);color:#fff;font-family:var(--f-display);font-weight:700;font-size:.72rem;padding:2px 7px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 @keyframes deal{from{transform:translateY(-30px) rotate(8deg);opacity:0}}
@@ -144,7 +148,8 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 .coinbtn{appearance:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--panel3);font-family:var(--f-display);font-weight:700;font-size:1.6rem;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
 .bidv{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd27a,#ff8a00 70%);color:#5a2800;font-family:var(--f-display);font-weight:700;font-size:2.6rem;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),0 0 0 4px #ffcf6e66,0 10px 24px rgba(0,0,0,.4)}
 .reveal{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.rv{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);min-width:96px;animation:pop .4s ease-out both;animation-delay:calc(var(--i)*120ms)}
+.rv{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);min-width:96px}
+.rv.anim{animation:pop .4s ease-out both;animation-delay:calc(var(--i)*120ms)}
 .rv .bidcoin{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd27a,#ff8a00 70%);color:#5a2800;font-family:var(--f-display);font-weight:700;font-size:1.2rem}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 
@@ -152,7 +157,8 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 .econrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (min-width:900px){.econrow{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .ec{display:flex;flex-direction:column;gap:6px;min-width:0;perspective:800px}
-.ecard{position:relative;width:min(100%,150px);align-self:center;aspect-ratio:300/415;transform-style:preserve-3d;animation:flipIn .7s ease-out both;animation-delay:calc(var(--i)*.3s)}
+.ecard{position:relative;width:min(100%,150px);align-self:center;aspect-ratio:300/415;transform-style:preserve-3d}
+.ecard.anim{animation:flipIn .7s ease-out both;animation-delay:calc(var(--i)*.3s)}
 .ecard img,.ecard .back{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--cardr);backface-visibility:hidden;box-shadow:0 6px 14px rgba(0,0,0,.45)}
 .ecard img{background:#fff}
 .ecard .back{transform:rotateY(180deg)}
@@ -179,7 +185,7 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 .hand{display:flex;justify-content:center;align-items:flex-end;min-width:0;overflow-x:auto;padding:14px 10px 2px;scrollbar-width:thin}
 .hc{flex:0 0 auto;width:84px;margin-left:-22px;position:relative;transform:rotate(var(--r)) translateY(var(--y));transform-origin:50% 120%;transition:transform .15s;border-radius:8px;box-shadow:0 6px 12px rgba(0,0,0,.45);background:#fff}
 .hc:first-child{margin-left:0}
-.hc:hover{transform:rotate(0) translateY(-12px);z-index:2}
+@media (hover:hover){.hc:hover{transform:rotate(0) translateY(-12px);z-index:2}}
 .hc img{display:block;width:100%;border-radius:8px}
 .hc .cnt{position:absolute;top:-8px;left:-6px;background:var(--gold);color:var(--gold-ink);font-family:var(--f-display);font-weight:700;font-size:.85rem;padding:1px 7px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .hc .hv{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;font-size:.66rem;font-weight:800;padding:1px 6px;border-radius:99px;white-space:nowrap}
@@ -273,7 +279,8 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 #overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .backdrop{position:absolute;inset:0;background:rgba(0,8,16,.62);backdrop-filter:blur(2px)}
 .sheet{position:relative;background:#10283a;border:1px solid var(--line);color:var(--ink);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;
-  padding:18px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px;animation:rise .22s ease-out;box-shadow:var(--shadow)}
+  padding:18px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.sheet.anim{animation:rise .22s ease-out}
 @media (min-width:700px){#overlay{align-items:center}.sheet{border-radius:22px;max-height:86vh}}
 @keyframes rise{from{transform:translateY(24px);opacity:.3}}
 .sheet h2{font-family:var(--f-display);font-weight:700;font-size:1.4rem}
@@ -281,7 +288,8 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 .sheet p,.sheet ul{margin:0}
 .sheet ul{padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
 .zoom{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}
-.zoom img{width:min(62vw,230px);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.55);animation:pop .25s ease-out}
+.zoom img{width:min(62vw,230px);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.sheet.anim .zoom img{animation:pop .25s ease-out}
 .zoom .zt{flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px}
 .choice{display:grid;gap:8px}
 .opt{appearance:none;display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);cursor:pointer}
@@ -373,6 +381,8 @@ div.gcard{filter:saturate(.85) brightness(.92)}
   .opps{gap:5px;flex-direction:column;justify-content:flex-start;align-items:stretch;overflow-x:hidden;overflow-y:auto;min-height:0}
   .opp{padding:3px 6px 3px 3px;gap:5px;width:100%;max-width:none;border-radius:12px;flex:0 0 auto}
   .opp .oinfo{min-width:0;flex:1}
+  .osh .ost{display:none}
+  .bidp .sub{display:none}
   .binfo{display:none!important}
   .opp .av{width:26px;height:26px;font-size:.72rem;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2),0 0 0 2px rgba(255,255,255,.85)}
   .opp .av .ordb{min-width:14px;height:14px;font-size:.55rem;right:-4px;bottom:-3px;box-shadow:0 0 0 1px var(--gold)}
@@ -393,7 +403,6 @@ div.gcard{filter:saturate(.85) brightness(.92)}
   .market{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;padding:4px 2px;gap:6px}
   .gcard{height:clamp(66px,27vh,118px);border-radius:7px}
   .gcard img{border-radius:7px}
-  button.gcard:hover{transform:translateY(-4px)}
   .fee{font-size:.55rem;padding:1px 5px;top:-4px;right:-4px}
   .play>.prompt{flex:0 0 210px;padding:7px 9px;gap:5px;border-radius:12px}
   .prompt h3{font-size:.85rem}.prompt p,.prompt .sub{font-size:.7rem}
@@ -517,7 +526,7 @@ const store={
 let S=null;
 let CFG=store.get(K.cfg)||{seats:[{name:'Kamu',bot:false},{name:'Ari',bot:true},{name:'Budi',bot:true},{name:'Cika',bot:true}]};
 let PREF=Object.assign({sound:true,speed:'normal',tips:true},store.get(K.pref)||{});
-const UI={screen:'menu',bid:1,sellType:null,sellQty:0,infoSel:[],revealedTo:null,sheet:null,paused:false,confirmRestart:false,kbd:false,lastKey:'',turnKey:'',fx:null,lastHuman:null,
+const UI={seen:new Set(),lastPos:{},animDone:new Set(),sheetKey:'',seenGid:'',screen:'menu',bid:1,sellType:null,sellQty:0,infoSel:[],revealedTo:null,sheet:null,paused:false,confirmRestart:false,kbd:false,lastKey:'',turnKey:'',fx:null,lastHuman:null,
   myName:store.get(K.name)||'',codeDraft:'',netErr:'',netBusy:false};
 let botTimer=null;
 const saveCfg=()=>store.set(K.cfg,CFG), savePref=()=>store.set(K.pref,PREF);
@@ -558,6 +567,20 @@ function sfx(k){if(!AC||!PREF.sound)return;if(AC.state==='suspended')AC.resume()
 function buildActions(){const d=[];let u=1;for(const t of TYPES){const mix=t==='rd'?ACT_COUNTS.rd:ACT_COUNTS.stock;for(const a in mix)for(let k=0;k<mix[a];k++)d.push({uid:'c'+(u++),sec:t,act:a})}return shuffle(d)}
 function buildEcon(){const d=[];let u=1;for(const e of ECON)for(let i=0;i<e[3];i++)d.push({uid:'e'+(u++),k:e[0]});return shuffle(d)}
 function draw(){if(!S.deck.length){S.deck=shuffle(S.discard);S.discard=[]}return S.deck.pop()}
+// Table rule: at most 3 cards of one colour and 3 of one action; Quickbuy at most 2 (5 players) or 1 (fewer).
+const qbMax=()=>S.players.length>=5?2:1;
+function dealMarket(n){
+  const cs={},ca={},out=[];
+  const ok=c=>(cs[c.sec]||0)<3&&(ca[c.act]||0)<(c.act==='qb'?qbMax():3);
+  const take=c=>{out.push(c);cs[c.sec]=(cs[c.sec]||0)+1;ca[c.act]=(ca[c.act]||0)+1};
+  for(let pass=0;pass<2&&out.length<n;pass++){
+    if(pass===1){if(!S.discard.length)break;S.deck=shuffle(S.deck.concat(S.discard));S.discard=[]}
+    for(let i=S.deck.length-1;i>=0&&out.length<n;i--){const c=S.deck[i];if(ok(c)){S.deck.splice(i,1);take(c)}}
+  }
+  while(out.length<n&&S.deck.length)take(S.deck.pop()); // only if the cards left cannot meet the rule
+  shuffle(S.deck);
+  return out;
+}
 
 /* ================= game engine ================= */
 function newGame(seats,online){
@@ -573,8 +596,8 @@ function newGame(seats,online){
   startRound();
 }
 function startRound(){
-  S.phase='bid';S.bids={};S.sub=null;S.draft=null;S.sell=null;S.ready={};S.market=[];
-  for(let i=0;i<S.players.length*2;i++){const c=draw();if(c)S.market.push(c)}
+  S.phase='bid';S.bids={};S.sub=null;S.draft=null;S.sell=null;S.ready={};
+  S.market=dealMarket(S.players.length*2);
   log(`Ronde ${S.round}: ${S.market.length} Kartu Aksi dibuka.`,'round');
   UI.revealedTo=null;UI.bid=1;
 }
@@ -700,13 +723,13 @@ function moveSteps(s,m,R){
 }
 function applyKey(s,k,bonus,R,fromMerger){
   const d=EDEF[k];
-  if(typeof d.move==='number'){let m=d.move;if(m>0)m+=bonus;if(m)moveSteps(s,m,R);return}
+  if(typeof d.move==='number'){let m=d.move;if(m>0&&bonus){m+=bonus;R.lines[s].push('Tax Amnesty: kenaikan +1 poin.')}if(m)moveSteps(s,m,R);return}
   switch(k){
     case 'div':{const g=holders(s).map(p=>{const n=p.sh[s];p.coins+=n;return `${p.name} +${n}`});R.lines[s].push(g.length?'Dividen: '+g.join(', ')+'.':'Tidak ada pemilik.');break}
     case 'extra':{const g=holders(s).map(p=>{const n=Math.min(p.coins,p.sh[s]);p.coins-=n;return `${p.name} −${n}`});R.lines[s].push(g.length?'Bayar: '+g.join(', ')+'.':'Tidak ada pemilik.');break}
     case 'pajak':{if(fromMerger)break;const g=S.order.map((id,i)=>{const p=S.players[id];const n=Math.min(p.coins,i+1);p.coins-=n;return `${p.name} −${n}`});R.lines[s].push('Pajak Jalan: '+g.join(', ')+'.');break}
     case 'psb':{const crashed=moveSteps(s,-1,R);if(!crashed){const g=holders(s).map(p=>{p.sh[s]++;return p.name});if(g.length)R.lines[s].push('Saham tambahan: '+g.join(', ')+' +1.')}break}
-    case 'wor':moveSteps(s,1+bonus,R);break;
+    case 'wor':if(bonus)R.lines[s].push('Tax Amnesty: kenaikan +1 poin.');moveSteps(s,1+bonus,R);break;
     case 'tax':moveSteps(s,1+(fromMerger?bonus:0),R);break;
     case 'buyback':{moveSteps(s,1,R);/* Tax Amnesty bonus does not apply to Buyback */const v=val(s);const g=holders(s).map(p=>{const n=p.sh[s];p.coins+=n*v;p.sh[s]=0;return `${p.name} ${n}×${v}`});R.lines[s].push(g.length?'Buyback: '+g.join(', ')+'.':'Tidak ada pemilik.');S.price[s]=SECTORS[s].start;break}
     default:break;
@@ -718,19 +741,19 @@ function startEconomy(){
   const eff={};so.forEach(s=>eff[s]=cards[s].k);
   const R={lines:{},ev:{},glob:[],via:{}};so.forEach(s=>{R.lines[s]=[];R.ev[s]=[]});
   if(so.some(s=>cards[s].k==='restruk')){
-    STOCKS.forEach(s=>S.price[s]=SECTORS[s].start);
+    STOCKS.forEach(s=>{S.price[s]=SECTORS[s].start;R.lines[s].push('Restrukturisasi: harga kembali ke 5, kartu lain batal.')});
     R.glob.push('Restrukturisasi Ekonomi: semua harga kembali ke Harga Awal. Kartu Ekonomi lain dibatalkan.');
   }else{
     const worAt=so.find(s=>cards[s].k==='wor');
     if(worAt&&worAt!=='tam'){eff[worAt]=cards.tam.k;eff.tam='wor';R.via[worAt]=cards.tam.k;R.via.tam='wor';R.glob.push(`World Oil Regulation ditukar ke Tambang. ${NAMES[worAt]} memakai kartu ${EDEF[cards.tam.k].name}.`)}
     const taxAt=so.find(s=>eff[s]==='tax');
-    if(so.some(s=>eff[s]==='resesi')){STOCKS.forEach(s=>{if(S.price[s]>SECTORS[s].start)S.price[s]--});R.glob.push('Resesi: semua saham di atas Harga Awal turun 1 poin.')}
+    if(so.some(s=>eff[s]==='resesi')){STOCKS.forEach(s=>{if(S.price[s]>SECTORS[s].start){S.price[s]--;R.lines[s].push('Resesi: turun 1 poin dulu (di atas Harga Awal).')}});R.glob.push('Resesi: semua saham di atas Harga Awal turun 1 poin.')}
     so.forEach((s,i)=>{
       let k=eff[s],fm=false;
       if(k==='merger'){const nb=i<so.length-1?so[i+1]:so[i-1];k=eff[nb];fm=true;R.lines[s].push(`Merger: ikut kartu ${EDEF[k].name} dari ${NAMES[nb]}.`);if(k==='merger')k='side'}
       applyKey(s,k,(taxAt&&taxAt!==s)?1:0,R,fm);
     });
-    if(so.some(s=>eff[s]==='stim')){STOCKS.forEach(s=>{if(S.price[s]<SECTORS[s].start)S.price[s]++});R.glob.push('Stimulus Ekonomi: semua saham di bawah Harga Awal naik 1 poin.')}
+    if(so.some(s=>eff[s]==='stim')){STOCKS.forEach(s=>{if(S.price[s]<SECTORS[s].start){S.price[s]++;R.lines[s].push('Stimulus: naik 1 poin (di bawah Harga Awal).')}});R.glob.push('Stimulus Ekonomi: semua saham di bawah Harga Awal naik 1 poin.')}
   }
   S.newsRes={round:S.round,glob:R.glob,cards:so.map(s=>({sec:s,k:cards[s].k,via:R.via[s]||null,before:before[s],after:val(s),ev:R.ev[s].length?R.ev[s][R.ev[s].length-1]:null,lines:R.lines[s]}))};
   S.lastNews={};S.newsRes.cards.forEach(c=>S.lastNews[c.sec]={d:c.after-c.before,ev:c.ev});
@@ -879,7 +902,7 @@ function botAct(pid){
 }
 
 /* ================= online (room capability) ================= */
-const NET={api:undefined,r:null,code:'',host:false,cid:'',seq:0,sentN:0,sentAt:0,lobbyBots:[],lobby:null,hostSeen:false,lastSt:null,lastLog:0,peekSig:undefined,connected:false,unsub:[]};
+const NET={queue:[],api:undefined,r:null,code:'',host:false,cid:'',seq:0,sentN:0,sentAt:0,lobbyBots:[],lobby:null,hostSeen:false,lastSt:null,lastLog:0,peekSig:undefined,connected:false,unsub:[]};
 NET.cid=store.get(K.cid)||(()=>{const c=Math.random().toString(36).slice(2,10);store.set(K.cid,c);return c})();
 async function roomApi(){
   if(NET.api!==undefined)return NET.api;
@@ -887,60 +910,77 @@ async function roomApi(){
   return NET.api;
 }
 
-/* ---- web hosting fallback: the same room interface over PeerJS (WebRTC, star around the host) ---- */
+/* ---- web hosting: the same room interface over public MQTT relays (WebSocket), so it works behind mobile CGNAT ---- */
 const IN_CLAUDE=!!(window.claude&&typeof window.claude.use==='function');
-const PEER_SRC='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
-function loadScript(src){return new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.async=true;el.onload=res;el.onerror=()=>rej(new Error('load'));document.head.appendChild(el)})}
-let peerApiP=null;
-function peerApi(){
-  if(peerApiP)return peerApiP;
-  peerApiP=(async()=>{try{if(!window.Peer)await loadScript(PEER_SRC)}catch(e){peerApiP=null;return null}return window.Peer?{join:(name,opt)=>peerJoin(name,!!(opt&&opt.host))}:null})();
-  return peerApiP;
+const MQTT_BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const u8=str=>new TextEncoder().encode(str), u8s=b=>new TextDecoder().decode(b);
+const mqStr=str=>{const b=u8(str);return [b.length>>8,b.length&255,...b]};
+const mqLen=n=>{const o=[];do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;o.push(d)}while(n>0);return o};
+const mqPkt=(t,f,body)=>{const h=[(t<<4)|f,...mqLen(body.length)];const out=new Uint8Array(h.length+body.length);out.set(h);out.set(body,h.length);return out};
+function mqttConn(url,clientId,will,onMsg,onChange){
+  let ws=null,buf=new Uint8Array(0),ping=null,retry=1500,dead=false,pid=1;
+  const send=b=>{try{if(ws&&ws.readyState===1)ws.send(b)}catch(e){}};
+  const c={up:false,
+    publish(t,str,retain){if(!c.up)return;const tb=mqStr(t),pb=u8(str);const body=new Uint8Array(tb.length+pb.length);body.set(tb);body.set(pb,tb.length);send(mqPkt(3,retain?1:0,body))},
+    subscribe(f){const id=(pid++%65535)+1;send(mqPkt(8,2,new Uint8Array([id>>8,id&255,...mqStr(f),0])))},
+    close(){dead=true;clearInterval(ping);send(new Uint8Array([0xE0,0]));try{ws&&ws.close()}catch(e){}}
+  };
+  function later(){if(dead)return;setTimeout(open,retry);retry=Math.min(retry*2,15000)}
+  function open(){
+    if(dead)return;
+    try{ws=new WebSocket(url,['mqtt'])}catch(e){later();return}
+    ws.binaryType='arraybuffer';
+    ws.onopen=()=>{buf=new Uint8Array(0);const fl=0x02|(will?0x24:0);const vh=[...mqStr('MQTT'),4,fl,0,30];const pl=[...mqStr(clientId)];if(will){pl.push(...mqStr(will.topic));const m=u8(will.msg||'');pl.push(m.length>>8,m.length&255,...m)}send(mqPkt(1,0,new Uint8Array([...vh,...pl])))};
+    ws.onmessage=ev=>{const d=new Uint8Array(ev.data);const nb=new Uint8Array(buf.length+d.length);nb.set(buf);nb.set(d,buf.length);buf=nb;parse()};
+    ws.onclose=()=>{const was=c.up;c.up=false;clearInterval(ping);if(was)onChange();later()};
+    ws.onerror=()=>{};
+  }
+  function parse(){for(;;){if(buf.length<2)return;let mul=1,len=0,i=1,b;do{if(i>=buf.length)return;b=buf[i++];len+=(b&127)*mul;mul*=128}while((b&128)&&i<5);if(buf.length<i+len)return;const h=buf[0],body=buf.subarray(i,i+len);buf=buf.slice(i+len);handle(h,body)}}
+  function handle(h,body){const t=h>>4;
+    if(t===2){if(body[1]===0){c.up=true;retry=1500;clearInterval(ping);ping=setInterval(()=>send(new Uint8Array([0xC0,0])),20000);onChange()}else{dead=true;try{ws.close()}catch(e){}}}
+    else if(t===3){const q=(h>>1)&3;const tl=(body[0]<<8)|body[1];const topic=u8s(body.subarray(2,2+tl));let k=2+tl;if(q>0)k+=2;onMsg(topic,u8s(body.subarray(k)))}
+  }
+  open();return c;
 }
-function peerJoin(name,host){
+function mqttApi(){return {join:(name,opt)=>mqttJoin(name,opt||{})}}
+function mqttJoin(name,opt){
   return new Promise((resolve,reject)=>{
-    const handlers=new Set(),connH=new Set(),others=new Map();
-    let me={},connected=false,closed=false,settled=false,peer=null,conn=null,retry=null,queued=false;
-    const list=()=>[{peer:'me',isMe:true,sameTab:true,presence:me},...[...others.values()].map(o=>({peer:o.peer,isMe:false,sameTab:false,presence:o.presence||{}}))];
+    const base='stocklab/v1/'+name+'/',myId=Math.random().toString(36).slice(2,10),myTopic=base+'p/'+myId;
+    const handlers=new Set(),connH=new Set(),others=new Map(),conns=[];
+    let me={},ver=0,connected=false,settled=false,closed=false,queued=false,pubT=null;
+    const list=()=>[{peer:myId,isMe:true,sameTab:true,presence:me},...[...others.entries()].map(([id,o])=>({peer:id,isMe:false,sameTab:false,presence:o.presence}))];
     const notify=()=>{if(queued)return;queued=true;setTimeout(()=>{queued=false;const ps=list();handlers.forEach(h=>{try{h({peers:ps,joined:[],left:[],updated:[]})}catch(e){}})},0)};
-    const setConn=c=>{if(connected===c)return;connected=c;connH.forEach(h=>{try{h(c)}catch(e){}})};
-    const sendTo=(c,msg)=>{try{if(c&&c.open)c.send(msg)}catch(e){}};
+    const setConn=v=>{if(connected===v)return;connected=v;connH.forEach(h=>{try{h(v)}catch(e){}})};
+    const payload=()=>JSON.stringify({v:ver,p:me});
+    const flush=()=>{pubT=null;const m=payload();conns.forEach(c=>c.publish(myTopic,m,true))};
+    const onMsg=(topic,str)=>{
+      if(!topic.startsWith(base+'p/'))return;const id=topic.slice(base.length+2);if(!id||id===myId)return;
+      if(!str){if(others.delete(id))notify();return}
+      let d;try{d=JSON.parse(str)}catch(e){return}
+      if(!d||!d.p||typeof d.p!=='object')return;const v=+d.v||0;const cur=others.get(id);
+      if(cur&&cur.v>=v)return;others.set(id,{v,presence:d.p});notify();
+    };
     const api={
       name,emit:async()=>{},on:()=>()=>{},
-      async presence(patch){const np=Object.assign({},me);for(const k in patch){if(patch[k]===null)delete np[k];else np[k]=patch[k]}me=np;
-        if(host){const msg={t:'host',p:me};others.forEach(o=>sendTo(o.conn,msg))}else sendTo(conn,{t:'pres',p:me});notify()},
+      async presence(patch){const np=Object.assign({},me);for(const k in patch){if(patch[k]===null)delete np[k];else np[k]=patch[k]}me=np;ver++;if(!pubT)pubT=setTimeout(flush,40);notify()},
       peers:()=>list(),
       onPeers(h){handlers.add(h);setTimeout(()=>{try{h({peers:list(),joined:[],left:[],updated:[]})}catch(e){}},0);return()=>handlers.delete(h)},
       connected:()=>connected,
       onConnection(h){connH.add(h);setTimeout(()=>h(connected),0);return()=>connH.delete(h)},
-      async leave(){closed=true;clearTimeout(retry);try{peer&&peer.destroy()}catch(e){}}
+      async leave(){if(closed)return;closed=true;clearTimeout(pubT);conns.forEach(c=>{c.publish(myTopic,'',true);c.close()})}
     };
-    const fail=code=>{if(settled)return;settled=true;closed=true;try{peer&&peer.destroy()}catch(e){}reject({code})};
-    function dial(){
-      if(closed||!peer||peer.destroyed)return;
-      conn=peer.connect(name,{reliable:true});
-      conn.on('open',()=>{setConn(true);sendTo(conn,{t:'pres',p:me});if(!settled){settled=true;resolve(api)}});
-      conn.on('data',d=>{if(d&&d.t==='host'&&d.p&&typeof d.p==='object'){others.set('host',{peer:'host',presence:d.p});notify()}});
-      conn.on('close',()=>{others.delete('host');setConn(false);notify();if(!closed){clearTimeout(retry);retry=setTimeout(dial,3000)}});
-      conn.on('error',()=>{});
-    }
-    try{peer=host?new window.Peer(name):new window.Peer()}catch(e){reject({code:'upstream_error'});return}
-    peer.on('open',()=>{if(host){setConn(true);settled=true;resolve(api)}else dial()});
-    peer.on('connection',c=>{
-      if(!host)return;const id=c.peer+':'+(c.connectionId||Math.random());
-      c.on('open',()=>{others.set(id,{peer:id,conn:c,presence:{}});sendTo(c,{t:'host',p:me});notify()});
-      c.on('data',d=>{const o=others.get(id);if(o&&d&&d.t==='pres'&&d.p&&typeof d.p==='object'){o.presence=d.p;notify()}});
-      c.on('close',()=>{others.delete(id);notify()});
-      c.on('error',()=>{});
+    const afterUp=()=>{
+      if(opt.host&&!opt.resume)setTimeout(()=>{if(closed)return;if([...others.values()].some(o=>o.presence&&o.presence.host)){api.leave();reject({code:'room_taken'})}else resolve(api)},1500);
+      else resolve(api);
+    };
+    MQTT_BROKERS.forEach(url=>{
+      const c=mqttConn(url,'sl-'+myId+'-'+conns.length,{topic:myTopic,msg:''},onMsg,()=>{
+        if(c.up){c.subscribe(base+'p/+');c.publish(myTopic,payload(),true)}
+        setConn(conns.some(x=>x.up));
+        if(c.up&&!settled){settled=true;afterUp()}
+      });conns.push(c);
     });
-    peer.on('error',e=>{const t=e&&e.type;
-      if(t==='unavailable-id')fail('room_taken');
-      else if(t==='peer-unavailable'){if(!settled)fail('not_found');else{setConn(false);if(!closed){clearTimeout(retry);retry=setTimeout(dial,3000)}}}
-      else if(!settled)fail(t||'upstream_error');
-      else setConn(false);
-    });
-    peer.on('disconnected',()=>{setConn(false);if(!closed){try{peer.reconnect()}catch(e){}}});
-    setTimeout(()=>fail('timeout'),15000);
+    setTimeout(()=>{if(!settled){settled=true;closed=true;conns.forEach(c=>c.close());reject({code:'timeout'})}},12000);
   });
 }
 const NET_ERR={not_found:'Room tidak ditemukan. Cek kodenya, dan pastikan host sudah membuat room.',room_taken:'Kode room ini masih tercatat aktif. Tunggu sekitar 1 menit, lalu coba lagi.',timeout:'Koneksi terlalu lama. Cek internet, lalu coba lagi.','network':'Tidak bisa terhubung ke server koneksi. Cek internet, lalu coba lagi.','browser-incompatible':'Browser ini tidak mendukung main online. Coba Chrome atau Edge terbaru.'};
@@ -951,17 +991,17 @@ function myName(){return clean(UI.myName,12)||'Pemain'}
 async function connect(code,asHost,resumeS){
   UI.netErr='';UI.netBusy=true;render();
   let api=await roomApi(),viaPeer=false;
-  if(!api&&!IN_CLAUDE){api=await peerApi();viaPeer=!!api}
+  if(!api&&!IN_CLAUDE&&typeof WebSocket==='function'){api=mqttApi();viaPeer=true}
   if(!api){UI.netBusy=false;UI.netErr=IN_CLAUDE?'Main online tidak tersedia di sini. Pastikan kamu sudah login ke claude.ai.':'Tidak bisa memuat fitur online. Cek internet, lalu muat ulang halaman.';render();return false}
   let r,tries=0;
   for(;;){
-    try{r=viaPeer?await api.join(roomName(code),{host:asHost}):await api.join(roomName(code));break}
+    try{r=viaPeer?await api.join(roomName(code),{host:asHost,resume:!!resumeS}):await api.join(roomName(code));break}
     catch(e){const c=(e&&e.code)||'error';
       if(c==='room_taken'&&asHost&&!resumeS&&++tries<4){code=genCode();continue}
       UI.netBusy=false;UI.netErr=NET_ERR[c]||('Gagal masuk room ('+c+'). Coba lagi sebentar.');render();return false}
   }
   leaveRoom(true);
-  NET.r=r;NET.code=code;NET.host=asHost;NET.lobby=null;NET.lastSt=null;NET.hostSeen=false;NET.peekSig=undefined;NET.lastLog=0;UI.netBusy=false;
+  NET.r=r;NET.code=code;NET.host=asHost;NET.joinedAt=Date.now();NET.queue=[];setTimeout(()=>{if(UI.screen==='lobby')render()},8500);NET.lobby=null;NET.lastSt=null;NET.hostSeen=false;NET.peekSig=undefined;NET.lastLog=0;UI.netBusy=false;
   store.set(K.last,{code,host:asHost});
   NET.unsub.push(r.onPeers(ch=>asHost?onHostPeers(ch.peers):onClientPeers(ch.peers),e=>{UI.netErr='Koneksi room terputus ('+e.code+').';render()}));
   NET.unsub.push(r.onConnection(c=>{NET.connected=c;renderTop()}));
@@ -1053,6 +1093,7 @@ function onClientPeers(peers){
         const fresh=S.log.filter(l=>l.id>NET.lastLog);
         if(!first)fresh.filter(l=>l.p!==me).slice(-3).forEach(l=>toast(l.m));
         NET.lastLog=Math.max(NET.lastLog,...S.log.map(l=>l.id),0);
+        if(NET.queue.length&&!pending())setTimeout(()=>{if(NET.queue.length&&!pending())send(NET.queue.shift())},0);
         if(me>=0){const sig=JSON.stringify(S.players[me].peek||{});if(NET.peekSig!==undefined&&sig!==NET.peekSig&&sig!=='{}')UI.sheet={kind:'peek',pid:me,fresh:true};NET.peekSig=sig}
       }
     }
@@ -1060,9 +1101,10 @@ function onClientPeers(peers){
   render();
 }
 const myAck=()=>(S&&S.ack&&S.ack[NET.cid])||0;
-const pending=()=>!!(S&&S.online&&!NET.host&&NET.sentN>myAck()&&Date.now()-NET.sentAt<5000);
+const pending=()=>!!(S&&S.online&&!NET.host&&NET.sentN>myAck()&&Date.now()-NET.sentAt<6000);
 function send(x){
-  if(!NET.r||!S||pending())return;
+  if(!NET.r||!S)return;
+  if(pending()){const j=JSON.stringify(x);if(NET.queue.length<6&&(x.a==='rumor'||!NET.queue.some(q=>JSON.stringify(q)===j)))NET.queue.push(x);render();return}
   NET.seq=Math.max(NET.seq,myAck())+1;NET.sentN=NET.seq;NET.sentAt=Date.now();
   NET.r.presence({in:{n:NET.seq,g:S.gid,x}}).catch(()=>{});
   render();setTimeout(render,5100);
@@ -1149,7 +1191,7 @@ function menuHTML(){
     ${last&&last.code&&!last.host?`<button class="btn ghost" data-do="room-rejoin">Gabung lagi ke room ${esc(last.code)}</button>`:''}
     ${UI.netBusy?'<p class="wait">Menghubungkan</p>':''}
     ${UI.netErr?`<p class="err">${esc(UI.netErr)}</p>`:''}
-    <p class="fine">${IN_CLAUDE?'Teman harus login ke claude.ai dan punya akses ke halaman ini (pemilik membagikannya lewat menu Share).':'Teman cukup membuka link ini lalu memasukkan kode. Perangkat terhubung langsung; di beberapa jaringan sekolah/kantor koneksi bisa gagal.'} Host menjalankan permainan: kalau host menutup halaman, permainan berhenti sampai host kembali.</p>
+    <p class="fine">${IN_CLAUDE?'Teman harus login ke claude.ai dan punya akses ke halaman ini (pemilik membagikannya lewat menu Share).':'Teman cukup membuka link ini lalu memasukkan kode. Permainan lewat server relay publik, jadi jangan pakai nama asli.'} Host menjalankan permainan: kalau host menutup halaman, permainan berhenti sampai host kembali.</p>
   </section></div></div>`;
 }
 function lobbyHTML(){
@@ -1165,7 +1207,7 @@ function lobbyHTML(){
       <div class="row"><button class="btn ghost warn" data-do="room-leave">Tutup room</button></div></section></div>`;
   }
   const lb=NET.lobby;
-  return `<div class="menu">${head}<p class="pitch">${NET.hostSeen?'Kamu sudah masuk. Menunggu host memulai permainan.':'Mencari host room ini…'}</p></section>
+  return `<div class="menu">${head}<p class="pitch">${NET.hostSeen?'Kamu sudah masuk. Menunggu host memulai permainan.':(Date.now()-(NET.joinedAt||0)>8000?'Host belum ditemukan. Cek kode room, dan pastikan host masih membuka room.':'Mencari host room ini…')}</p></section>
     <section class="panel" style="max-width:560px;width:100%;align-self:center"><h2>Pemain</h2>
     ${lb&&Array.isArray(lb.seats)?`<ul class="lob">${lb.seats.map((s,i)=>`<li>${avHTML({id:i,name:String(s.n||'?')})}<span class="oname">${esc(s.n)}</span>${s.b?'<span class="tag">Bot</span>':''}</li>`).join('')}</ul>`:'<p class="wait">Menunggu daftar pemain dari host</p>'}
     <p class="sub">Kalau namamu tidak muncul, kursi mungkin penuh. Kamu tetap bisa menonton.</p>
@@ -1212,7 +1254,7 @@ function boardHTML(s){
   const fx=(S.phase==='news'&&UI.fx===S.round&&ln&&ln.ev)?(ln.ev==='crash'?' fxc':' fxs'):'';
   const total=S.players.reduce((a,p)=>a+p.sh[s],0);
   return `<article class="board" style="--sc:var(--c-${s})" title="Crash jika turun ${i+1} poin lagi · Split jika naik ${sec.ladder.length-i} poin lagi">
-    <div class="bimg${fx}">${img(IMG.sec(s),'Saham '+sec.name,420,302)}<span class="token" style="left:${x}%;top:${y}%" key="${i}"></span><span class="ecoslot"><i></i>Kartu Ekonomi ×${left}</span></div>
+    <div class="bimg${fx}">${img(IMG.sec(s),'Saham '+sec.name,420,302)}<span class="token${UI.lastPos[s]!==undefined&&UI.lastPos[s]!==i?' moved':''}" style="left:${x}%;top:${y}%"></span><span class="ecoslot"><i></i>Kartu Ekonomi ×${left}</span></div>
     <div class="binfo"><b>${val(s)}</b> koin ${dl}<span>· ${total} lembar</span></div></article>`;
 }
 function rdHTML(){
@@ -1227,8 +1269,9 @@ function marketHTML(mode){
   return `<div class="market">${S.market.map((c,i)=>{
     const click=!!mode&&!pending();
     const fee=c.act==='tf'&&me!=null?`<span class="fee">Bayar ${tfFee(me,c)}</span>`:'';
-    return click?`<button class="gcard" style="--i:${i}" data-do="${mode}" data-id="${esc(c.uid)}" aria-label="${NAMES[c.sec]}, ${ACTS[c.act].name}">${actImg(c)}${fee}</button>`
-                :`<div class="gcard" style="--i:${i}">${actImg(c)}</div>`}).join('')}</div>`;
+    const nw=UI.seen.has(c.uid)?'':' new';
+    return click?`<button class="gcard${nw}" style="--i:${i}" data-do="${mode}" data-id="${esc(c.uid)}" aria-label="${NAMES[c.sec]}, ${ACTS[c.act].name}">${actImg(c)}${fee}</button>`
+                :`<div class="gcard${nw}" style="--i:${i}">${actImg(c)}</div>`}).join('')}</div>`;
 }
 const TIPS={
   bid:'Semua pemain melelang urutan jalan secara rahasia, minimal 1 koin. Bayar terbanyak = Kartu Urutan 1. Semua koin bidding dibayar ke Bank.',
@@ -1240,7 +1283,7 @@ const TIPS={
 const phead=(title)=>`<div class="phead"><h2>${title}</h2>${pending()?'<p class="pending">Mengirim ke host…</p>':''}</div>${PREF.tips&&TIPS[S.phase]?`<p class="tip">${TIPS[S.phase]}</p>`:''}`;
 function bidBox(p){
   const min=p.coins>0?1:0;UI.bid=clamp(UI.bid,min,p.coins);
-  return `<div class="prompt hl"><h3>Kepalan tanganmu, ${esc(p.name)}</h3><p class="sub">Koinmu ${p.coins}. ${p.coins>0?'Minimal 1 koin.':'Koinmu habis: ambil Kartu Utang atau bidding 0.'} Seri: Kartu Urutan lebih kecil di ronde lalu menang.</p>
+  return `<div class="prompt hl bidp"><h3>Kepalan tanganmu, ${esc(p.name)}</h3><p class="sub">Koinmu ${p.coins}. ${p.coins>0?'Minimal 1 koin.':'Koinmu habis: ambil Kartu Utang atau bidding 0.'} Seri: Kartu Urutan lebih kecil di ronde lalu menang.</p>
     <div class="fist"><button class="coinbtn" data-do="bid-dec" aria-label="Kurangi" ${UI.bid<=min?'disabled':''}>−</button><output class="bidv" aria-live="polite">${UI.bid}</output><button class="coinbtn" data-do="bid-inc" aria-label="Tambah" ${UI.bid>=p.coins?'disabled':''}>+</button></div>
     <div class="row c"><button class="btn gold big" data-do="bid-lock" data-autofocus ${pending()?'disabled':''}>Buka tangan: ${UI.bid} koin</button></div></div>`;
 }
@@ -1265,7 +1308,8 @@ function playHTML(){
       return phead('Fase Bidding')+box+marketHTML();
     }
     case 'bidReveal':{
-      const rv=S.order.map((id,i)=>{const q=S.players[id];return `<div class="rv" style="--i:${i}">${avHTML(q,`<span class="ordb">${i+1}</span>`)}<b>${esc(q.name)}</b><span class="bidcoin">${S.bids[id]}</span></div>`}).join('');
+      const ra=UI.animDone.has('rv'+S.gid+S.round)?'':' anim';
+      const rv=S.order.map((id,i)=>{const q=S.players[id];return `<div class="rv${ra}" style="--i:${i}">${avHTML(q,`<span class="ordb">${i+1}</span>`)}<b>${esc(q.name)}</b><span class="bidcoin">${S.bids[id]}</span></div>`}).join('');
       return phead('Buka tangan!')+`<div class="reveal">${rv}</div>`+readyBtn('Mulai Fase Aksi')+marketHTML();
     }
     case 'draft':{
@@ -1292,9 +1336,10 @@ function playHTML(){
     }
     case 'news':{
       const r=S.newsRes;
+      const ea=UI.animDone.has('ec'+S.gid+r.round)?'':' anim';
       const cards=r.cards.map((x,i)=>{const d=EDEF[x.k];const shown=x.via||x.k;return `<div class="ec" style="--sc:var(--c-${x.sec});--i:${i}">
         <span class="elab">${NAMES[x.sec]}</span>
-        <div class="ecard">${img(IMG.eco(shown),EDEF[shown].name,300,415)}<div class="back eco"><img src="${IMG.logo}" alt="" width="104" height="30"></div></div>
+        <div class="ecard${ea}">${img(IMG.eco(shown),EDEF[shown].name,300,415)}<div class="back eco"><img src="${IMG.logo}" alt="" width="104" height="30"></div></div>
         <span class="eres">${x.before} → ${x.after}${x.ev?` <span class="${x.ev==='crash'?'c':'s'}">${x.ev==='crash'?'CRASH':'SPLIT'}</span>`:''}</span>
         ${x.via?`<span class="eln">Kartu asli: ${d.name} (ditukar)</span>`:''}${x.lines.map(l=>`<span class="eln">${esc(l)}</span>`).join('')}</div>`}).join('');
       const last=S.round>=ROUNDS;
@@ -1341,7 +1386,7 @@ function helpHTML(){
   return `<h2>Petunjuk Permainan</h2>
   <p>Para pemain berlomba membangun aset dengan berinvestasi di beberapa sektor saham serta reksa dana, dan menggunakan berbagai aksi secara optimal untuk menjadi investor dengan koin terbanyak pada akhir permainan.</p>
   <h3>Persiapan</h3><p>4 sektor saham disusun acak dari kiri ke kanan. Harga awal semua saham 5. Reksa Dana berada di antara 2 saham tengah. Tiap sektor punya 6 Kartu Ekonomi. Tiap pemain mulai dengan ${START_COINS} koin dan Kartu Urutan acak.</p>
-  <h3>1. Fase Bidding</h3><p>Kartu Aksi dibuka sebanyak 2× jumlah pemain. Tiap pemain melelang urutan jalan secara rahasia, minimal 1 koin. Bayar terbanyak = Kartu Urutan 1. Jika seri, Kartu Urutan lebih kecil di ronde lalu menang. Semua koin bidding dibayar ke Bank.</p>
+  <h3>1. Fase Bidding</h3><p>Kartu Aksi dibuka sebanyak 2× jumlah pemain. Di meja paling banyak 3 kartu warna sama dan 3 kartu aksi sama. Quickbuy paling banyak 2 (5 pemain) atau 1 (kurang dari 5 pemain). Tiap pemain melelang urutan jalan secara rahasia, minimal 1 koin. Bayar terbanyak = Kartu Urutan 1. Jika seri, Kartu Urutan lebih kecil di ronde lalu menang. Semua koin bidding dibayar ke Bank.</p>
   <h3>2. Fase Aksi</h3><p>Mulai dari Urutan 1, tiap pemain mengambil 1 Kartu Aksi bergantian sampai habis. <b>Simpan</b>: kartu jadi 1 saham sektor yang tertera. <b>Aktifkan</b>: jalankan efeknya, lalu buang kartu.</p><ul>${ac}</ul>
   <h3>3. Fase Jual</h3><p>Sesuai urutan, tiap pemain boleh menjual satu jenis saham/reksa dana ke Bank sebanyak yang diinginkan.</p>
   <h3>4. Fase Ekonomi</h3><p>Buka Kartu Ekonomi teratas tiap sektor dan terapkan efeknya. Kartu ungu punya efek khusus.</p>
@@ -1412,15 +1457,30 @@ function renderOverlay(){
   if(UI.screen==='game'&&S&&UI.paused&&!UI.sheet){html=pauseHTML();dismiss=true}
   else if(UI.sheet){html=sheetHTML(UI.sheet);dismiss=true;if(html==null)UI.sheet=null}
   if(!html&&UI.screen==='game'&&S&&!UI.paused){const pid=myTurn();if(pid!=null&&S.sub&&S.sub.pid===pid&&S.sub.type!=='qb')html=subHTML(S.sub)}
-  if(!html){ov.hidden=true;ov.innerHTML='';return}
+  if(!html){ov.hidden=true;ov.innerHTML='';UI.sheetKey='';return}
+  const key=UI.paused&&!UI.sheet?'pause':UI.sheet?UI.sheet.kind+(UI.sheet.uid||''):'sub'+(S&&S.sub?S.sub.type+S.sub.pid:'');
+  const old=ov.querySelector&&ov.querySelector('.sheet');const st=old&&key===UI.sheetKey?old.scrollTop:0;
+  const anim=key!==UI.sheetKey?' anim':'';UI.sheetKey=key;
   ov.hidden=false;
-  ov.innerHTML=`<div class="backdrop" ${dismiss?'data-do="backdrop"':''}></div><div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
+  ov.innerHTML=`<div class="backdrop" ${dismiss?'data-do="backdrop"':''}></div><div class="sheet${anim}" role="dialog" aria-modal="true">${html}</div>`;
+  if(st){const nw=ov.querySelector('.sheet');if(nw)nw.scrollTop=st}
   if(UI.kbd){const f=ov.querySelector('[data-autofocus]')||ov.querySelector('button:not(:disabled)');if(f)f.focus({preventScroll:true})}
 }
 function render(){
   renderTop();
   const scr=UI.screen==='game'&&S?gameHTML():UI.screen==='lobby'?lobbyHTML():menuHTML();
+  const keepSel=['.market','.play','.opps','.hand','.feed ol'];
+  const kept=keepSel.map(q=>{const e=document.querySelector(q);return e&&e.scrollLeft!==undefined?[e.scrollLeft,e.scrollTop]:null});
+  const sameView=S&&UI.viewKey===(S.round+S.phase);
   $('#screen').innerHTML=scr;
+  if(sameView)kept.forEach((v,i)=>{if(!v)return;const e=document.querySelector(keepSel[i]);if(e){e.scrollLeft=v[0];e.scrollTop=v[1]}});
+  if(S){
+    UI.viewKey=S.round+S.phase;
+    if(UI.seenGid!==S.gid){UI.seenGid=S.gid;UI.seen=new Set();UI.lastPos={};UI.animDone=new Set()}
+    S.market.forEach(c=>UI.seen.add(c.uid));STOCKS.forEach(x=>UI.lastPos[x]=S.price[x]);
+    if(S.phase==='bidReveal')UI.animDone.add('rv'+S.gid+S.round);
+    if(S.phase==='news'&&S.newsRes)UI.animDone.add('ec'+S.gid+S.newsRes.round);
+  }
   if(document.body&&document.body.classList)document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);
   renderOverlay();
   if(UI.screen==='game'&&S){
