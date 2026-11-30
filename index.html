@@ -258,10 +258,11 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .panel h2{font-family:var(--f-display);font-weight:700;font-size:1.45rem}
 .seats{display:grid;gap:8px}
-.seat{display:flex;gap:8px;align-items:center}
+.seat{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .seat .av{width:38px;height:38px;font-size:1rem;flex:none}
 .field{flex:1;min-width:0;padding:.6rem .9rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:inherit;font-weight:700;min-height:46px}
 .field::placeholder{color:#8aa0b0}
+.panel>.field{flex:none}
 .field.code{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.25em;max-width:9ch;text-align:center}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;flex:none;background:rgba(255,255,255,.05)}
 .seg button{border:0;background:transparent;padding:.5rem .9rem;cursor:pointer;min-height:44px;font-weight:800}
@@ -442,6 +443,66 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 .rot-ic{width:56px;height:92px;border:4px solid var(--gold);border-radius:12px;animation:rot 1.8s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 @media (orientation:portrait) and (max-width:600px) and (pointer:coarse){body.ingame:not(.portrait-ok) #rotate{display:flex}}
+
+
+.lvl{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);border-radius:99px;padding:.45rem 1.6rem .45rem .8rem;min-height:44px;font:inherit;font-weight:800;font-size:.84rem;flex:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.lvl option{background:#10283a;color:var(--ink)}
+.tag.l1{color:#a8f0c6}.tag.l2{color:#cdeba0}.tag.l3{color:#ffe08a}.tag.l4{color:#ffb38a}.tag.l5{color:#ff9a95}
+
+/* ---------- gamification ---------- */
+.prof{gap:10px}
+.prow{display:flex;align-items:center;gap:12px}
+.pmeta{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.pmeta span{font-size:.84rem;color:var(--muted)}
+.medal{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:1.4rem;color:#2b1800;background:radial-gradient(circle at 35% 30%,#ffe7a3,#ffb21e 60%,#c47a00);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 0 0 3px #ffcf6e66}
+.medal.sm{width:28px;height:28px;font-size:.85rem}
+.medal.r0,.medal.r1{background:radial-gradient(circle at 35% 30%,#ffe0c7,#d58a54 60%,#8f5124)}
+.medal.r2,.medal.r3{background:radial-gradient(circle at 35% 30%,#ffffff,#c8d3dd 60%,#7e8c99)}
+.xpbar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.xpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb21e,#ffe08a)}
+.xpbar i.grow{animation:xpGrow 1.2s .3s ease-out both}
+@keyframes xpGrow{from{width:var(--from,0%)}}
+.mis{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.mis b{color:var(--gold)}
+.career{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.career li{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:99px;background:var(--panel2);font-size:.82rem;color:var(--muted)}
+.career li.ok{color:var(--ink);background:#26c26b33}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.badge{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--panel2);opacity:.6}
+.badge.on{opacity:1;background:#ffb21e1f;border:1px solid #ffb21e55}
+.badge.new{animation:pop .5s ease-out both}
+.badge b{font-family:var(--f-display);font-weight:600;display:block}
+.badge span{font-size:.78rem;color:var(--muted)}
+.bico{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-weight:700;color:var(--muted)}
+.badge.on .bico{background:var(--gold);color:var(--gold-ink)}
+.report h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.xpgain{font-family:var(--f-display);color:var(--gold);font-size:1.1rem;animation:pop .5s .2s ease-out both}
+.rankup{margin:0;color:var(--gold);font-weight:800}
+.xpl{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:.84rem}
+.xpl li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:2px}
+.xpl b{color:var(--up)}
+.tipbox{margin:0;padding:8px 10px;border-radius:10px;background:#1f7ae022;border:1px solid #1f7ae066;font-size:.86rem}
+/* ---------- in-game animations ---------- */
+.flyer{position:fixed;z-index:65;pointer-events:none;border-radius:8px;box-shadow:0 12px 26px rgba(0,0,0,.5);will-change:transform,opacity}
+.popnum{position:fixed;z-index:66;pointer-events:none;transform:translate(-50%,0);font-family:var(--f-display);font-weight:700;font-size:1.2rem;padding:2px 10px;border-radius:99px;background:rgba(5,15,25,.85);border:2px solid currentColor;animation:floatUp 1.3s ease-out forwards;white-space:nowrap}
+.popnum.plus{color:var(--up)} .popnum.minus{color:var(--down)} .popnum.card{color:var(--gold)}
+@keyframes floatUp{0%{transform:translate(-50%,6px) scale(.6);opacity:0}15%{transform:translate(-50%,-6px) scale(1.1);opacity:1}100%{transform:translate(-50%,-46px) scale(1);opacity:0}}
+.token.moved{animation:tokMove .55s cubic-bezier(.3,.7,.3,1.2) both;animation-delay:var(--d,0s)}
+@keyframes tokMove{from{left:var(--ox);top:var(--oy)}}
+.stamp{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-14deg);font-family:var(--f-display);font-weight:700;font-size:clamp(.9rem,2.6vw,1.8rem);letter-spacing:.04em;padding:2px 12px;border:4px solid currentColor;border-radius:10px;background:rgba(255,255,255,.92);pointer-events:none;animation:stampIn .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d,0s);white-space:nowrap}
+.stamp.still{animation:none}
+.stamp.crash{color:var(--down)} .stamp.split{color:#0b8a43}
+@keyframes stampIn{from{transform:translate(-50%,-50%) rotate(-14deg) scale(2.6);opacity:0}}
+#banner{position:fixed;left:50%;top:38%;z-index:64;pointer-events:none;transform:translate(-50%,-50%);font-family:var(--f-display);font-weight:700;font-size:clamp(1.4rem,5vw,2.8rem);color:var(--gold);text-shadow:0 4px 0 #6a3f00,0 10px 30px rgba(0,0,0,.6);white-space:nowrap;opacity:0}
+#banner.show{animation:bannerIn 1.5s ease-out both}
+#banner.turn{color:#fff;text-shadow:0 4px 0 var(--keep),0 10px 30px rgba(0,0,0,.6)}
+@keyframes bannerIn{0%{opacity:0;transform:translate(-30%,-50%) skewX(-12deg)}18%{opacity:1;transform:translate(-50%,-50%) skewX(0)}75%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-70%,-50%) skewX(10deg)}}
+.hc.new{animation:handPop .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes handPop{from{transform:rotate(var(--r)) translateY(30px) scale(.4);opacity:0}}
+.confetti{position:fixed;top:-12px;z-index:63;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:fall var(--t,2.6s) linear forwards}
+@keyframes fall{to{transform:translate(var(--x,0),105vh) rotate(var(--rot,540deg))}}
+body.noanim *,body.noanim *::before{animation:none!important;transition:none!important}
+body.noanim #banner{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 
@@ -452,6 +513,7 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 <main id="screen"></main>
 <div id="overlay" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="banner" aria-hidden="true"></div>
 <div id="rotate" role="dialog" aria-label="Putar HP"><div class="rot-box"><div class="rot-ic" aria-hidden="true"></div><h2>Putar HP ke posisi miring</h2><p class="sub">StockLab paling nyaman dimainkan dengan HP miring (landscape), seperti game kartu online.</p><button class="btn gold big" data-do="fs-land">Layar penuh + miring</button><button class="btn ghost" data-do="portrait-ok">Tetap main tegak</button></div></div>
 
 <script>
@@ -525,8 +587,8 @@ const store={
 /* ================= state ================= */
 let S=null;
 let CFG=store.get(K.cfg)||{seats:[{name:'Kamu',bot:false},{name:'Ari',bot:true},{name:'Budi',bot:true},{name:'Cika',bot:true}]};
-let PREF=Object.assign({sound:true,speed:'normal',tips:true},store.get(K.pref)||{});
-const UI={seen:new Set(),lastPos:{},animDone:new Set(),sheetKey:'',seenGid:'',screen:'menu',bid:1,sellType:null,sellQty:0,infoSel:[],revealedTo:null,sheet:null,paused:false,confirmRestart:false,kbd:false,lastKey:'',turnKey:'',fx:null,lastHuman:null,
+let PREF=Object.assign({sound:true,speed:'normal',tips:true,anim:true},store.get(K.pref)||{});
+const UI={prevSnap:null,seen:new Set(),lastPos:{},animDone:new Set(),sheetKey:'',seenGid:'',screen:'menu',bid:1,sellType:null,sellQty:0,infoSel:[],revealedTo:null,sheet:null,paused:false,confirmRestart:false,kbd:false,lastKey:'',turnKey:'',fx:null,lastHuman:null,
   myName:store.get(K.name)||'',codeDraft:'',netErr:'',netBusy:false};
 let botTimer=null;
 const saveCfg=()=>store.set(K.cfg,CFG), savePref=()=>store.set(K.pref,PREF);
@@ -587,16 +649,18 @@ function newGame(seats,online){
   const so=shuffle(STOCKS.slice());
   const ed=buildEcon();const news={};STOCKS.forEach(s=>news[s]=ed.splice(0,ROUNDS));
   const price={};STOCKS.forEach(s=>price[s]=SECTORS[s].start);
-  const players=seats.map((s,i)=>({id:i,name:s.name,bot:!!s.bot,cid:s.cid||'',coins:START_COINS,sh:{keu:0,kon:0,agr:0,tam:0,rd:0},art:{},loan:false,peek:{}}));
+  const players=seats.map((s,i)=>({id:i,name:s.name,bot:!!s.bot,lvl:s.bot?(+s.lvl||3):0,...(s.bp?{bp:s.bp}:{}),cid:s.cid||'',coins:START_COINS,sh:{keu:0,kon:0,agr:0,tam:0,rd:0},art:{},loan:false,peek:{}}));
   const ack=S&&S.ack?S.ack:{};
   S={v:3,gid:Math.random().toString(36).slice(2,8),online:!!online,so,players,order:shuffle(players.map(p=>p.id)),price,news,deck:buildActions(),discard:[],market:[],
-     round:1,phase:'bid',bids:{},sub:null,draft:null,sell:null,newsRes:null,lastNews:{},ready:{},ack,log:[],logId:0};
+     round:1,phase:'bid',bids:{},sub:null,draft:null,sell:null,newsRes:null,lastNews:{},ready:{},ack,log:[],logId:0,seen:{},sold:{},
+     st:players.map(()=>({info:0,div:0,crash:0,lost:0,split:0,dodge:0,akq:0,rumor:0,tf:0,qb:0}))};
   UI.sheet=null;UI.paused=false;UI.lastKey='';UI.turnKey='';UI.lastHuman=null;
   log(`Permainan dimulai. Tiap pemain punya ${START_COINS} koin. Urutan sektor: ${so.map(s=>NAMES[s]).join(', ')}.`,'round');
   startRound();
 }
+const stat=(pid,k,v)=>{if(S.st&&S.st[pid])S.st[pid][k]=(S.st[pid][k]||0)+(v==null?1:v)};
 function startRound(){
-  S.phase='bid';S.bids={};S.sub=null;S.draft=null;S.sell=null;S.ready={};
+  S.sold={};S.phase='bid';S.bids={};S.sub=null;S.draft=null;S.sell=null;S.ready={};
   S.market=dealMarket(S.players.length*2);
   log(`Ronde ${S.round}: ${S.market.length} Kartu Aksi dibuka.`,'round');
   UI.revealedTo=null;UI.bid=1;
@@ -617,6 +681,7 @@ function resolveBids(){
   const prev=S.order.slice();
   const ids=prev.slice().sort((a,b)=>(S.bids[b]-S.bids[a])||(prev.indexOf(a)-prev.indexOf(b)));
   ids.forEach(id=>{S.players[id].coins-=S.bids[id]});
+  S.bidHist=(S.bidHist||[]).concat([Object.assign({},S.bids)]).slice(-3);
   S.order=ids;S.phase='bidReveal';S.ready={};
   log('Hasil lelang: '+ids.map((id,i)=>`#${i+1} ${S.players[id].name} (${S.bids[id]})`).join(', ')+'.');
   sfx('coin');
@@ -657,7 +722,7 @@ function actBlock(pid,c){
 function doUse(pid,uid){
   const c=takeCard(uid);if(!c)return;const p=S.players[pid];
   if(c.act==='tf')chargeTF(pid,c);
-  S.discard.push(c);
+  S.discard.push(c);if(c.act!=='info')stat(pid,c.act);
   note(`${p.name} mengaktifkan ${ACTS[c.act].name} (${NAMES[c.sec]}).`,p);sfx('pick');
   switch(c.act){
     case 'info':S.sub={type:'info',pid};UI.infoSel=[];break;
@@ -669,7 +734,7 @@ function doUse(pid,uid){
 }
 function isLocalHuman(p){return !p.bot&&(!S.online||(NET.host&&p.id===mySeat()))}
 function resolveInfo(pid,secs){
-  const p=S.players[pid];secs.forEach(s=>{p.peek[s]=S.news[s][0]});p.coins+=2;
+  const p=S.players[pid];secs.forEach(s=>{p.peek[s]=S.news[s][0]});p.coins+=2;stat(pid,'info');
   note(`${p.name} melihat Kartu Ekonomi ${secs.map(s=>NAMES[s]).join(' & ')} dan dapat 2 koin.`,p);
   if(isLocalHuman(p))UI.sheet={kind:'peek',pid,fresh:true};
   finishPick(pid);
@@ -687,7 +752,7 @@ function qbTake(pid,uid){
   if(S.sub.left<=0||!S.market.length)finishPick(pid);
 }
 function tfSell(pid,t,n){
-  const p=S.players[pid];const v=tval(t);p.sh[t]-=n;p.coins+=n*v;
+  const p=S.players[pid];const v=tval(t);p.sh[t]-=n;p.coins+=n*v;if(S.sold)S.sold[pid]=(S.sold[pid]||'')+t+',';
   note(`${p.name} (Trading Fee) menjual ${n} ${NAMES[t]} @${v} = ${n*v} koin.`,p);sfx('coin');finishPick(pid);
 }
 function akq(pid,s,t){
@@ -698,7 +763,7 @@ function akq(pid,s,t){
 function takeLoan(pid){const p=S.players[pid];p.loan=true;p.coins+=LOAN_GET;note(`${p.name} mengambil Kartu Utang (+${LOAN_GET} koin, −${LOAN_BACK} di akhir).`,p,'bad')}
 function doSell(pid,t,n){
   const p=S.players[pid];
-  if(t&&n>0){const v=tval(t);p.sh[t]-=n;p.coins+=n*v;note(`${p.name} menjual ${n} ${NAMES[t]} @${v} = ${n*v} koin.`,p);sfx('coin')}
+  if(t&&n>0){const v=tval(t);p.sh[t]-=n;p.coins+=n*v;if(S.sold)S.sold[pid]=(S.sold[pid]||'')+t+',';note(`${p.name} menjual ${n} ${NAMES[t]} @${v} = ${n*v} koin.`,p);sfx('coin')}
   else log(`${p.name} tidak menjual.`,'',pid);
   S.sell.ptr++;UI.sellType=null;
   if(S.sell.ptr>=S.order.length)startEconomy();
@@ -710,10 +775,13 @@ function moveSteps(s,m,R){
   for(let k=0;k<Math.abs(m);k++){
     const ni=S.price[s]+dir;
     if(ni<0){
+      holders(s).forEach(p=>{stat(p.id,'crash');stat(p.id,'lost',p.sh[s])});
+      S.players.forEach(p=>{if(!p.sh[s]&&S.sold&&String(S.sold[p.id]||'').split(',').includes(s))stat(p.id,'dodge')});
       const lost=holders(s).map(p=>`${p.name} ${p.sh[s]}`);S.players.forEach(p=>p.sh[s]=0);S.price[s]=sec.start;crashed=true;
       R.lines[s].push('STOCK CRASH! '+(lost.length?'Saham kembali ke Bank: '+lost.join(', ')+'.':'Tidak ada pemilik.'));R.ev[s].push('crash');
       log(`${sec.name} STOCK CRASH. ${lost.length?'Saham hilang: '+lost.join(', ')+'.':''}`,'bad');
     }else if(ni>=sec.ladder.length){
+      holders(s).forEach(p=>stat(p.id,'split'));
       const got=holders(s).map(p=>`${p.name} ${p.sh[s]}→${p.sh[s]*2}`);S.players.forEach(p=>p.sh[s]*=2);S.price[s]=sec.start;
       R.lines[s].push('STOCK SPLIT! '+(got.length?'Saham jadi 2×: '+got.join(', ')+'.':'Tidak ada pemilik.'));R.ev[s].push('split');
       log(`${sec.name} STOCK SPLIT. ${got.join(', ')}`,'good');
@@ -725,7 +793,7 @@ function applyKey(s,k,bonus,R,fromMerger){
   const d=EDEF[k];
   if(typeof d.move==='number'){let m=d.move;if(m>0&&bonus){m+=bonus;R.lines[s].push('Tax Amnesty: kenaikan +1 poin.')}if(m)moveSteps(s,m,R);return}
   switch(k){
-    case 'div':{const g=holders(s).map(p=>{const n=p.sh[s];p.coins+=n;return `${p.name} +${n}`});R.lines[s].push(g.length?'Dividen: '+g.join(', ')+'.':'Tidak ada pemilik.');break}
+    case 'div':{const g=holders(s).map(p=>{const n=p.sh[s];p.coins+=n;stat(p.id,'div',n);return `${p.name} +${n}`});R.lines[s].push(g.length?'Dividen: '+g.join(', ')+'.':'Tidak ada pemilik.');break}
     case 'extra':{const g=holders(s).map(p=>{const n=Math.min(p.coins,p.sh[s]);p.coins-=n;return `${p.name} −${n}`});R.lines[s].push(g.length?'Bayar: '+g.join(', ')+'.':'Tidak ada pemilik.');break}
     case 'pajak':{if(fromMerger)break;const g=S.order.map((id,i)=>{const p=S.players[id];const n=Math.min(p.coins,i+1);p.coins-=n;return `${p.name} −${n}`});R.lines[s].push('Pajak Jalan: '+g.join(', ')+'.');break}
     case 'psb':{const crashed=moveSteps(s,-1,R);if(!crashed){const g=holders(s).map(p=>{p.sh[s]++;return p.name});if(g.length)R.lines[s].push('Saham tambahan: '+g.join(', ')+' +1.')}break}
@@ -738,6 +806,7 @@ function applyKey(s,k,bonus,R,fromMerger){
 function startEconomy(){
   const so=S.so;const before={};STOCKS.forEach(s=>before[s]=val(s));
   const cards={};so.forEach(s=>cards[s]=S.news[s].shift());
+  if(!S.seen)S.seen={};so.forEach(s=>{const k=cards[s].k;S.seen[k]=(S.seen[k]||0)+1});
   const eff={};so.forEach(s=>eff[s]=cards[s].k);
   const R={lines:{},ev:{},glob:[],via:{}};so.forEach(s=>{R.lines[s]=[];R.ev[s]=[]});
   if(so.some(s=>cards[s].k==='restruk')){
@@ -809,14 +878,67 @@ function apply(pid,x){
 }
 
 /* ================= bots ================= */
-const priceAt=(s,i)=>{const L=SECTORS[s].ladder;return(i<0||i>=L.length)?L[SECTORS[s].start]:L[i]};
-const shareAt=(s,i)=>{const L=SECTORS[s].ladder;if(i<0)return 0;if(i>=L.length)return 2*L[SECTORS[s].start];return L[i]};
-function evPrice(pid,s){const i=S.price[s],pk=S.players[pid].peek[s];return pk?priceAt(s,i+emove(pk.k)):MOVE_DIST.reduce((a,[m,pr])=>a+pr*priceAt(s,i+m),0)}
-function ev(pid,t){
-  if(t==='rd')return (evPrice(pid,S.so[1])+evPrice(pid,S.so[2]))/2-.4;
-  const i=S.price[t],pk=S.players[pid].peek[t];
-  if(pk){const k=pk.k;if(k==='buyback')return priceAt(t,i+1);let v=shareAt(t,i+emove(k));if(k==='div')v+=1;if(k==='extra')v-=1;if(k==='psb'&&i-1>=0)v*=1.4;return v}
-  return MOVE_DIST.reduce((a,[m,pr])=>a+pr*shareAt(t,i+m),0)+DIV_EXP;
+// Five bot levels. Parameters were tuned with a grid search (see STRATEGY_REPORT.md).
+// dp: think until the end of the game (with the option to sell), count: count revealed Economy Cards,
+// voiK: value the information from Info Bursa, mistake: chance of a careless move, noise: random wobble in judgement.
+const DEF_POL={dp:0,count:0,voiK:0,adapt:0,noise:.6,mistake:0,risk:0,bidBase:1,bidK:.5,bidCap:.5,bidLate:.5,sellTh:.8,infoV:2.8,rumorK:1,akqK:.3,qbK:.75};
+const BOT_LEVELS={
+  // tuned 2026-11-30: grid search (stage 1: 864 settings x 160 games, stage 2: 72 x 1200, stage 3: 31 x 2400, stage 4: 7 x 2400)
+  1:{name:'Sangat Mudah',mistake:.25,noise:2.5,bidK:.2,bidCap:.3,sellTh:3,infoV:1,rumorK:.3,akqK:0},
+  2:{name:'Mudah',mistake:.06,noise:1.4,bidK:.35,bidCap:.4,sellTh:1.5,infoV:2.2},
+  3:{name:'Sedang'},
+  4:{name:'Sulit',dp:1,risk:.3,bidK:1,bidCap:.6,bidBase:1,sellTh:.8,infoV:1.5,rumorK:.8,akqK:.6,noise:.4,adapt:1},
+  5:{name:'Sangat Sulit',dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.1,adapt:1}
+};
+const LEVEL_NAMES={1:'Sangat Mudah',2:'Mudah',3:'Sedang',4:'Sulit',5:'Sangat Sulit'};
+function pol(pid){const p=S.players[pid];return Object.assign({},DEF_POL,p.bp||BOT_LEVELS[p.lvl||3]||{})}
+const ECON_COUNT=Object.fromEntries(ECON.map(e=>[e[0],e[3]]));
+const coinOf=k=>k==='div'?1:k==='extra'?-1:0;
+function econDist(pid,P){
+  const cnt=Object.assign({},ECON_COUNT);
+  if(P.count){const seen=S.seen||{};for(const k in seen)cnt[k]-=seen[k];const pk=S.players[pid].peek||{};for(const x in pk)if(pk[x])cnt[pk[x].k]--}
+  let tot=0;for(const k in cnt){if(cnt[k]<0)cnt[k]=0;tot+=cnt[k]}
+  if(!tot)return [[0,0,1]];
+  const m={};for(const k in cnt){if(!cnt[k])continue;const key=emove(k)+'|'+coinOf(k);m[key]=(m[key]||0)+cnt[k]/tot}
+  return Object.entries(m).map(([key,pr])=>{const [mv,cn]=key.split('|').map(Number);return [mv,cn,pr]});
+}
+function walk(s,i,m){const n=SECTORS[s].ladder.length,st=SECTORS[s].start;let j=i,cr=false,sp=0;const d=Math.sign(m);for(let k=0;k<Math.abs(m);k++){j+=d;if(j<0){cr=true;sp=0;j=st}else if(j>=n){sp++;j=st}}return [j,cr,sp]}
+let BC=null;
+// Value tables per sector, for every price step: W = value of 1 share now (may still sell), C = expected value if held, PE = expected price.
+function tables(pid){
+  const key=pid+':'+S.round+':'+S.logId+':'+S.gid+':'+S.phase;
+  if(BC&&BC.key===key)return BC;
+  const P=pol(pid),dist=econDist(pid,P),pk=S.players[pid].peek||{},R=Math.max(1,ROUNDS-S.round+1);
+  const out={key,P,dist,sec:{}};
+  for(const s of STOCKS){
+    const Lv=SECTORS[s].ladder,n=Lv.length,depth=P.dp?R:1;
+    let W=Lv.slice(),PE=Lv.slice(),C=Lv.slice(),SD=Lv.map(()=>0),Wprev=W;
+    for(let k=1;k<=depth;k++){
+      const d=(k===depth&&pk[s])?[[emove(pk[s].k),coinOf(pk[s].k),1]]:dist;
+      const nW=[],nP=[],nC=[],nS=[];
+      for(let i=0;i<n;i++){
+        let e=0,e2=0,pe=0;
+        for(const [m,cn,pr] of d){const [j,cr,sp]=walk(s,i,m);const v=cr?0:W[j]*Math.pow(2,sp)+cn;e+=pr*v;e2+=pr*v*v;pe+=pr*PE[j]}
+        nC[i]=e;nS[i]=Math.sqrt(Math.max(0,e2-e*e));nP[i]=pe;nW[i]=Math.max(Lv[i],e-P.risk*nS[i]);
+      }
+      Wprev=W;W=nW;PE=nP;C=nC;SD=nS;
+    }
+    out.sec[s]={W,C,SD,PE,Wprev};
+  }
+  BC=out;return out;
+}
+function cont(pid,t){
+  const T=tables(pid);
+  if(t==='rd'){const a=S.so[1],b=S.so[2];return (T.sec[a].PE[S.price[a]]+T.sec[b].PE[S.price[b]])/2-.4}
+  const x=T.sec[t],i=S.price[t];return x.C[i]-T.P.risk*x.SD[i];
+}
+function ev(pid,t){return t==='rd'?Math.max(rdVal(),cont(pid,'rd')):tables(pid).sec[t].W[S.price[t]]}
+// value of seeing the next Economy Card of sector s (how much better the sell/hold choice gets)
+function voi(pid,s){
+  const T=tables(pid),n=S.players[pid].sh[s];if(!n||S.players[pid].peek[s])return 0;
+  const i=S.price[s],L=SECTORS[s].ladder[i],Wp=T.sec[s].Wprev;let withInfo=0,blind=0;
+  for(const [m,cn,pr] of T.dist){const [j,cr,sp]=walk(s,i,m);const v=cr?0:Wp[j]*Math.pow(2,sp)+cn;withInfo+=pr*Math.max(L,v);blind+=pr*v}
+  return n*(withInfo-Math.max(L,blind));
 }
 const tfCost=(pid,c)=>{const p=S.players[pid],f=tfFee(pid,c);return f+(p.coins<f&&!p.loan?LOAN_BACK-LOAN_GET:0)};
 const keepVal=(pid,c)=>ev(pid,c.sec)-(c.act==='tf'?tfCost(pid,c):0);
@@ -836,54 +958,68 @@ function rumorPlan(pid){
   }
   S.price=saved;return {pushes,gain};
 }
+function infoSecs(pid){
+  const P=pol(pid),p=S.players[pid];
+  if(P.voiK>0)return STOCKS.slice().sort((a,b)=>voi(pid,b)-voi(pid,a)||p.sh[b]-p.sh[a]).slice(0,2);
+  return shuffle(STOCKS.slice()).sort((a,b)=>p.sh[b]-p.sh[a]).slice(0,2);
+}
 function actValue(pid,c){
   if(actBlock(pid,c))return -Infinity;
-  const p=S.players[pid];const fee=c.act==='tf'?tfCost(pid,c):0;
+  const P=pol(pid),p=S.players[pid];const fee=c.act==='tf'?tfCost(pid,c):0;
   switch(c.act){
-    case 'info':return 2.8;
-    case 'rumor':return rumorPlan(pid).gain+.2;
+    case 'info':{let v=P.infoV;if(P.voiK>0){const [a,b]=infoSecs(pid);v+=P.voiK*(voi(pid,a)+voi(pid,b))}return v}
+    case 'rumor':return rumorPlan(pid).gain*P.rumorK+.2;
     case 'qb':{
       const vals=S.market.filter(x=>x.uid!==c.uid).map(x=>keepVal(pid,x)).sort((a,b)=>b-a);
       const done=S.draft?S.draft.done:{};const active=Math.max(1,S.order.filter(id=>!done[id]).length);
       const left=Math.max(0,Math.floor((S.market.length-3)/active));const avg=STOCKS.reduce((a,s)=>a+ev(pid,s),0)/4;
-      return (vals[0]||0)+(vals[1]||0)-left*avg*.75;
+      return (vals[0]||0)+(vals[1]||0)-left*avg*P.qbK;
     }
-    case 'tf':{let b=0;for(const t of TYPES){const n=p.sh[t];if(n)b=Math.max(b,n*(tval(t)-ev(pid,t)))}return b-fee}
-    case 'akq':{let b=-Infinity;for(const o of akqOptions(pid))b=Math.max(b,ev(pid,o.s)+.3);return b}
+    case 'tf':{let b=0;for(const t of TYPES){const n=p.sh[t];if(n)b=Math.max(b,n*(tval(t)-cont(pid,t)))}return b-fee}
+    case 'akq':{let b=-Infinity;for(const o of akqOptions(pid))b=Math.max(b,ev(pid,o.s)+P.akqK);return b}
   }
   return 0;
 }
 function botBid(pid){
-  const p=S.players[pid];if(p.coins<=0)return 0;
+  const P=pol(pid),p=S.players[pid];if(p.coins<=0)return 0;
+  if(Math.random()<P.mistake)return clamp(1+rnd(3),1,p.coins);
   const vals=S.market.map(c=>Math.max(keepVal(pid,c),actValue(pid,c))).sort((a,b)=>b-a);
   const edge=(vals[0]||0)-(vals[Math.floor(vals.length/2)]||0);
-  const late=S.round===ROUNDS?.5:1;
-  const b=Math.round(1+edge*.5*late+Math.random()*1.5-.5);
-  return clamp(b,1,Math.max(1,Math.min(p.coins,Math.floor(p.coins/2)||1)));
+  const late=S.round===ROUNDS?P.bidLate:1;
+  let b=Math.round(P.bidBase+edge*P.bidK*late+(Math.random()-.5)*P.noise);
+  if(P.adapt&&S.bidHist&&S.bidHist.length){
+    const opp=[];S.bidHist.slice(-2).forEach(h=>{for(const id in h)if(+id!==pid)opp.push(h[id])});
+    if(opp.length){const cap=Math.max(...opp)+1;if(b>cap)b=cap}
+  }
+  return clamp(b,1,Math.max(1,Math.min(p.coins,Math.floor(p.coins*P.bidCap)||1)));
 }
 function botSub(pid){
-  const p=S.players[pid],sub=S.sub;if(!sub)return;
-  if(sub.type==='info'){const secs=shuffle(STOCKS.slice()).sort((a,b)=>p.sh[b]-p.sh[a]).slice(0,2);apply(pid,{a:'info',s:secs})}
+  const P=pol(pid),p=S.players[pid],sub=S.sub;if(!sub)return;
+  if(sub.type==='info')apply(pid,{a:'info',s:infoSecs(pid)});
   else if(sub.type==='rumor'){const plan=rumorPlan(pid);for(const x of plan.pushes){if(S.sub&&S.sub.pid===pid)apply(pid,{a:'rumor',s:x.s,d:x.d})}if(S.sub&&S.sub.pid===pid)apply(pid,{a:'rumorDone'})}
-  else if(sub.type==='qb'){let guard=3;while(S.sub&&S.sub.pid===pid&&S.sub.type==='qb'&&guard--){let best=null;for(const c of S.market){const v=keepVal(pid,c)+Math.random()*.3;if(!best||v>best.v)best={c,v}}if(!best)break;apply(pid,{a:'qbTake',id:best.c.uid})}if(S.sub&&S.sub.pid===pid)finishPick(pid)}
-  else if(sub.type==='tf'){let best=null;for(const t of TYPES){const n=p.sh[t];if(!n)continue;const g=n*(tval(t)-ev(pid,t));if(!best||g>best.g)best={t,n,g}}if(best&&best.g>0)apply(pid,{a:'tfSell',t:best.t,n:best.n});else apply(pid,{a:'tfSkip'})}
-  else if(sub.type==='akq'){let best=null;for(const o of akqOptions(pid)){const g=ev(pid,o.s)+Math.random()*.2;if(!best||g>best.g)best={o,g}}if(best)apply(pid,{a:'akq',s:best.o.s,t:best.o.t});else finishPick(pid)}
+  else if(sub.type==='qb'){let guard=3;while(S.sub&&S.sub.pid===pid&&S.sub.type==='qb'&&guard--){let best=null;for(const c of S.market){const v=keepVal(pid,c)+Math.random()*P.noise*.5;if(!best||v>best.v)best={c,v}}if(!best)break;apply(pid,{a:'qbTake',id:best.c.uid})}if(S.sub&&S.sub.pid===pid)finishPick(pid)}
+  else if(sub.type==='tf'){let best=null;for(const t of TYPES){const n=p.sh[t];if(!n)continue;const g=n*(tval(t)-cont(pid,t));if(!best||g>best.g)best={t,n,g}}if(best&&best.g>0)apply(pid,{a:'tfSell',t:best.t,n:best.n});else apply(pid,{a:'tfSkip'})}
+  else if(sub.type==='akq'){let best=null;for(const o of akqOptions(pid)){const g=ev(pid,o.s)+Math.random()*P.noise*.3;if(!best||g>best.g)best={o,g}}if(best)apply(pid,{a:'akq',s:best.o.s,t:best.o.t});else finishPick(pid)}
 }
 function botDraft(pid){
   if(S.sub){botSub(pid);return}
+  const P=pol(pid);
+  if(Math.random()<P.mistake&&S.market.length){const c=S.market[rnd(S.market.length)];apply(pid,{a:'keep',id:c.uid});return}
   let best=null;
   for(const c of S.market){
-    const kv=keepVal(pid,c)+Math.random()*.6;if(!best||kv>best.v)best={c,mode:'keep',v:kv};
-    const av=actValue(pid,c)+Math.random()*.6;if(av>best.v)best={c,mode:'use',v:av};
+    const kv=keepVal(pid,c)+Math.random()*P.noise;if(!best||kv>best.v)best={c,mode:'keep',v:kv};
+    const av=actValue(pid,c)+Math.random()*P.noise;if(av>best.v)best={c,mode:'use',v:av};
   }
   if(!best)return;
   apply(pid,{a:best.mode,id:best.c.uid});
   if(S.sub&&S.sub.pid===pid)botSub(pid);
 }
 function botSell(pid){
-  const p=S.players[pid];let best=null;
-  for(const t of TYPES){const n=p.sh[t];if(!n)continue;const g=n*(tval(t)-ev(pid,t));if(!best||g>best.g)best={t,n,g}}
-  if(best&&best.g>.8)apply(pid,{a:'sell',t:best.t,n:best.n});else apply(pid,{a:'sellSkip'});
+  const P=pol(pid),p=S.players[pid];
+  if(Math.random()<P.mistake){apply(pid,{a:'sellSkip'});return}
+  let best=null;
+  for(const t of TYPES){const n=p.sh[t];if(!n)continue;const g=n*(tval(t)-cont(pid,t));if(!best||g>best.g)best={t,n,g}}
+  if(best&&best.g>P.sellTh)apply(pid,{a:'sell',t:best.t,n:best.n});else apply(pid,{a:'sellSkip'});
 }
 function nextBot(){
   if(!S)return null;
@@ -1029,11 +1165,11 @@ function remoteJoiners(){
 function lobbySeats(){
   const all=[{name:myName(),cid:NET.cid,bot:false},...remoteJoiners()];
   const humansCap=Math.max(1,5-NET.lobbyBots.length);
-  return [...all.slice(0,humansCap),...NET.lobbyBots.map(n=>({name:n,bot:true,cid:''}))].slice(0,5);
+  return [...all.slice(0,humansCap),...NET.lobbyBots.map(b=>({name:b.name,bot:true,cid:'',lvl:b.lvl||3}))].slice(0,5);
 }
 function hostLobbySync(){
   if(!NET.r||!NET.host||S)return;
-  NET.r.presence({app:'sl',host:1,cid:NET.cid,name:myName(),st:null,lobby:{code:NET.code,seats:lobbySeats().map(s=>({n:s.name,b:s.bot?1:0}))}}).catch(()=>{});
+  NET.r.presence({app:'sl',host:1,cid:NET.cid,name:myName(),st:null,lobby:{code:NET.code,seats:lobbySeats().map(s=>({n:s.name,b:s.bot?1:0,l:s.lvl||0}))}}).catch(()=>{});
 }
 function onHostPeers(peers){
   if(!S){hostLobbySync();render();return}
@@ -1139,6 +1275,125 @@ function step(){
 }
 function pause(){if(!S||UI.screen!=='game')return;UI.paused=true;UI.confirmRestart=false;clearTimeout(botTimer);renderOverlay()}
 
+
+/* ================= gamification: XP, investor rank, badges, missions, career ================= */
+// Learning-first design: XP rewards good investing habits, no streaks, no random rewards, records compare only with yourself.
+const PK='stocklab.profile.v1';
+const RANKS=[[0,'Investor Pemula'],[150,'Investor Muda'],[400,'Trader Teliti'],[800,'Analis Pasar'],[1400,'Manajer Investasi'],[2200,'Fund Manager'],[3200,'Legenda Bursa']];
+function loadProfile(){return Object.assign({xp:0,games:0,wins:0,best:0,badges:{},done:{},beat:{},readHelp:false,gids:[],top:[]},store.get(PK)||{})}
+let PROF=loadProfile();
+const saveProf=()=>store.set(PK,PROF);
+function rankOf(xp){let i=0;while(i+1<RANKS.length&&xp>=RANKS[i+1][0])i++;const cur=RANKS[i][0],next=RANKS[i+1]?RANKS[i+1][0]:null;return {i,name:RANKS[i][1],cur,next,pct:next?Math.round((xp-cur)/(next-cur)*100):100}}
+const BADGES=[
+  {id:'first',name:'Langkah Pertama',how:'Selesaikan 1 game.',lesson:'Belajar investasi paling aman dimulai dari simulasi dengan risiko kecil.',test:g=>true},
+  {id:'win',name:'Investor Terbaik',how:'Menang 1 game.',lesson:'Menang bukan soal untung sekali, tapi total aset di akhir.',test:g=>g.pos===0},
+  {id:'divers',name:'Diversifikasi',how:'Akhiri game dengan saham di 4 sektor.',lesson:'Jangan taruh semua telur di satu keranjang: satu sektor jatuh, yang lain menahan.',test:g=>g.stocks>=4},
+  {id:'dodge',name:'Penjual Cerdas',how:'Jual saham tepat sebelum sektornya crash.',lesson:'Disiplin keluar (cut loss) melindungi modal saat risiko naik.',test:g=>g.st.dodge>0},
+  {id:'survivor',name:'Tahan Banting',how:'Kena Stock Crash tapi tetap finis 1 atau 2.',lesson:'Satu kerugian bukan akhir portofolio kalau risikonya tersebar.',test:g=>g.st.crash>0&&g.pos<=1},
+  {id:'dividend',name:'Pemburu Dividen',how:'Dapat 8 koin atau lebih dari Dividen dalam 1 game.',lesson:'Dividen adalah bagian laba perusahaan untuk pemegang saham.',test:g=>g.st.div>=8},
+  {id:'split',name:'Saham Ganda',how:'Pegang saham saat terjadi Stock Split.',lesson:'Di StockLab, split menggandakan jumlah lembarmu. Sabar memegang saham bisa berbuah.',test:g=>g.st.split>0},
+  {id:'analyst',name:'Analis',how:'Pakai Info Bursa 3 kali dalam 1 game.',lesson:'Keputusan yang didukung informasi lebih baik daripada tebakan.',test:g=>g.st.info>=3},
+  {id:'noloan',name:'Bebas Utang',how:'Menang tanpa Kartu Utang.',lesson:'Pinjam 10 bayar 13 artinya bunga 30%. Utang mahal menggerus hasil.',test:g=>g.pos===0&&!g.loan},
+  {id:'fund',name:'Manajer Reksa Dana',how:'Akhiri game dengan 4 Reksa Dana atau lebih.',lesson:'Reksa dana mengikuti beberapa saham sekaligus, jadi naik turunnya lebih halus.',test:g=>g.rd>=4},
+  {id:'online',name:'Teman Bursa',how:'Selesaikan 1 game online.',lesson:'Belajar bareng teman membuat diskusi strategi lebih kaya.',test:g=>g.online},
+  {id:'beat5',name:'Penakluk Bursa',how:'Menang melawan bot yang semuanya Level 5.',lesson:'Bot Level 5 menghitung peluang sampai akhir permainan. Kamu sudah berpikir seperti analis.',test:g=>g.pos===0&&g.allBots&&g.minBot>=5},
+  {id:'rich',name:'Sultan Saham',how:'Akhiri game dengan total aset 90 atau lebih.',lesson:'Hasil besar biasanya datang dari kombinasi sabar, informasi, dan manajemen risiko.',test:g=>g.total>=90},
+  {id:'veteran',name:'Veteran',how:'Selesaikan 10 game.',lesson:'Latihan berulang membangun intuisi membaca risiko.',test:(g,P)=>P.games>=10}
+];
+const MISSIONS=[
+  {id:'m_read',text:'Baca petunjuk Cara Main',xp:20,test:(g,P)=>P.readHelp},
+  {id:'m_l1',text:'Menang melawan bot Level 1 atau lebih',xp:40,test:g=>g.pos===0&&g.allBots&&g.minBot>=1},
+  {id:'m_info2',text:'Pakai Info Bursa 2 kali dalam 1 game',xp:40,test:g=>g.st.info>=2},
+  {id:'m_div3',text:'Akhiri game dengan saham di 3 sektor atau lebih',xp:40,test:g=>g.stocks>=3},
+  {id:'m_l2',text:'Menang melawan bot Level 2 atau lebih',xp:60,test:g=>g.pos===0&&g.allBots&&g.minBot>=2},
+  {id:'m_divid',text:'Dapat 5 koin dari Dividen dalam 1 game',xp:50,test:g=>g.st.div>=5},
+  {id:'m_top2',text:'Finis 1 atau 2 tanpa Kartu Utang',xp:60,test:g=>g.pos<=1&&!g.loan},
+  {id:'m_l3',text:'Menang melawan bot Level 3 atau lebih',xp:80,test:g=>g.pos===0&&g.allBots&&g.minBot>=3},
+  {id:'m_dodge',text:'Jual saham sebelum sektornya crash',xp:80,test:g=>g.st.dodge>0},
+  {id:'m_70',text:'Akhiri game dengan total aset 70 atau lebih',xp:80,test:g=>g.total>=70},
+  {id:'m_l4',text:'Menang melawan bot Level 4 atau lebih',xp:120,test:g=>g.pos===0&&g.allBots&&g.minBot>=4},
+  {id:'m_rd',text:'Akhiri game dengan 3 Reksa Dana atau lebih',xp:60,test:g=>g.rd>=3},
+  {id:'m_l5',text:'Menang melawan bot Level 5',xp:200,test:g=>g.pos===0&&g.allBots&&g.minBot>=5},
+  {id:'m_90',text:'Akhiri game dengan total aset 90 atau lebih',xp:150,test:g=>g.total>=90}
+];
+const activeMissions=()=>MISSIONS.filter(m=>!PROF.done[m.id]).slice(0,3);
+const nextChallenge=()=>{for(let l=1;l<=5;l++)if(!PROF.beat[l])return l;return 5};
+function myResult(){
+  if(!S)return null;const me=S.online?mySeat():(humans()===1?S.players.find(p=>!p.bot).id:-1);if(me<0)return null;
+  const res=results();const pos=res.findIndex(r=>r.p.id===me);const r=res[pos],p=S.players[me],st=(S.st&&S.st[me])||{};
+  const bots=S.players.filter(q=>q.bot),hum=S.players.filter(q=>!q.bot&&q.id!==me).length;
+  return {me,pos,total:r.total,st,loan:p.loan,rd:p.sh.rd,stocks:STOCKS.filter(t=>p.sh[t]>0).length,online:!!S.online,allBots:hum===0&&bots.length>0,
+    minBot:bots.length?Math.min(...bots.map(b=>b.lvl||3)):0,avgOpp:(bots.reduce((a,b)=>a+(b.lvl||3),0)+hum*4)/Math.max(1,S.players.length-1)};
+}
+function tipFor(g){
+  const st=g.st;
+  if(st.lost>=3)return `Kamu kehilangan ${st.lost} lembar karena Stock Crash. Saham di anak tangga paling bawah punya peluang crash sekitar 25% di ronde berikutnya: pertimbangkan menjualnya.`;
+  if(g.loan&&g.pos>0)return 'Kartu Utang memberi 10 koin tapi memotong 13 di akhir. Pakai hanya kalau benar-benar perlu untuk bidding penting.';
+  if(!st.info)return 'Coba Info Bursa: melihat Kartu Ekonomi dua sektor membantu memutuskan kapan menjual atau menahan.';
+  if(g.stocks<=1)return 'Portofoliomu terpusat di satu sektor. Menyebar saham ke beberapa sektor mengurangi dampak satu crash.';
+  if(g.pos===0)return 'Mantap! Coba naikkan level bot di tantangan berikutnya supaya terus tertantang.';
+  return 'Saham di harga 5 pada ronde 1 rata-rata bernilai sekitar 6,5–7 koin di akhir kalau ditahan. Sabar menahan saham sehat sering menguntungkan.';
+}
+function recordGame(){
+  if(!S||S.phase!=='end')return null;
+  if(UI.lastReport&&UI.lastReport.gid===S.gid)return UI.lastReport;
+  const g=myResult();if(!g){UI.lastReport={gid:S.gid,none:true};return UI.lastReport}
+  if(PROF.gids.includes(S.gid)){UI.lastReport={gid:S.gid,dup:true};return UI.lastReport}
+  const before=rankOf(PROF.xp),lines=[];let xp=0;const add=(t,v)=>{if(v){xp+=v;lines.push([t,v])}};
+  add('Menyelesaikan game',50);
+  add(`Peringkat ${g.pos+1}`,Math.round(([60,30,15][g.pos]||0)*(.6+.2*g.avgOpp)));
+  add('Memakai Info Bursa',(g.st.info||0)*5);
+  add('Menjual sebelum crash',(g.st.dodge||0)*15);
+  add('Portofolio beragam',g.stocks>=3?10:0);
+  PROF.games++;if(g.pos===0)PROF.wins++;PROF.best=Math.max(PROF.best,g.total);
+  if(g.pos===0&&g.allBots)for(let l=1;l<=g.minBot;l++)PROF.beat[l]=true;
+  const newB=BADGES.filter(b=>!PROF.badges[b.id]&&b.test(g,PROF));newB.forEach(b=>{PROF.badges[b.id]=Date.now()});add(`Lencana baru ×${newB.length}`,newB.length*40);
+  const doneM=activeMissions().filter(m=>m.test(g,PROF));doneM.forEach(m=>{PROF.done[m.id]=Date.now()});add(`Misi selesai ×${doneM.length}`,doneM.reduce((a,m)=>a+m.xp,0));
+  PROF.xp+=xp;PROF.gids=[...PROF.gids.slice(-40),S.gid];
+  PROF.top=[...PROF.top,{t:g.total,pos:g.pos+1,lv:g.allBots?g.minBot:0,on:g.online?1:0,d:Date.now()}].sort((a,b)=>b.t-a.t).slice(0,5);
+  saveProf();
+  UI.lastReport={gid:S.gid,xp,lines,newB,doneM,before,after:rankOf(PROF.xp),tip:tipFor(g),g};
+  return UI.lastReport;
+}
+function grantHelpXP(){if(PROF.readHelp)return;PROF.readHelp=true;const m=MISSIONS[0];if(!PROF.done[m.id]){PROF.done[m.id]=Date.now();PROF.xp+=m.xp;toast(`+${m.xp} XP: kamu membaca Cara Main`)}saveProf()}
+const xpBar=(r,anim)=>`<div class="xpbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.pct}"><i style="width:${r.pct}%;${anim?`--from:${anim}%`:''}" class="${anim!=null?'grow':''}"></i></div>`;
+function profileCard(){
+  const r=rankOf(PROF.xp),nc=nextChallenge(),allBeat=PROF.beat[5];
+  return `<section class="panel prof" aria-label="Profil investor">
+    <div class="prow"><div class="medal r${r.i}">${r.i+1}</div><div class="pmeta"><b>${esc(clean(UI.myName,12)||'Investor')}</b><span>${r.name} · ${PROF.xp} XP${r.next?` · ${r.next-PROF.xp} XP lagi ke ${RANKS[r.i+1][1]}`:''}</span>${xpBar(r)}</div></div>
+    <div class="row"><span class="chip">${PROF.games} game</span><span class="chip">${PROF.wins} menang</span><span class="chip">${Object.keys(PROF.badges).length}/${BADGES.length} lencana</span><span class="chip">Rekor ${PROF.best}</span></div>
+    <div class="row"><button class="btn gold" data-do="challenge" data-l="${nc}">${allBeat?'Main lawan bot Level 5':`Tantangan: kalahkan bot Level ${nc}`}</button><button class="btn ghost" data-do="profile">Profil & lencana</button></div></section>`;
+}
+function profileHTML(){
+  const r=rankOf(PROF.xp);
+  const career=[1,2,3,4,5].map(l=>`<li class="${PROF.beat[l]?'ok':''}"><span class="medal sm r${l}">${l}</span>${LEVEL_NAMES[l]}${PROF.beat[l]?' ✓':''}</li>`).join('');
+  const mis=activeMissions().map(m=>`<li><b>+${m.xp} XP</b> ${m.text}</li>`).join('')||'<li>Semua misi selesai. Hebat!</li>';
+  const bad=BADGES.map(b=>{const on=!!PROF.badges[b.id];return `<div class="badge ${on?'on':''}"><span class="bico">${on?'★':'?'}</span><div><b>${b.name}</b><span>${on?b.lesson:b.how}</span></div></div>`}).join('');
+  const top=PROF.top.length?PROF.top.map((t,i)=>`<li><b>${t.t}</b> koin · peringkat ${t.pos}${t.on?' · online':t.lv?` · bot Level ${t.lv}`:''}</li>`).join(''):'<li>Belum ada rekor. Selesaikan 1 game.</li>';
+  return `<h2>Profil investor</h2>
+  <div class="prow"><div class="medal r${r.i}">${r.i+1}</div><div class="pmeta"><b>${r.name}</b><span>${PROF.xp} XP${r.next?` · ${r.next-PROF.xp} XP lagi ke ${RANKS[r.i+1][1]}`:' · peringkat tertinggi'}</span>${xpBar(r)}</div></div>
+  <h3>Misi aktif</h3><ul class="mis">${mis}</ul>
+  <h3>Karier Investor (menang melawan bot)</h3><ul class="career">${career}</ul>
+  <h3>Lencana (${Object.keys(PROF.badges).length}/${BADGES.length})</h3><div class="badges">${bad}</div>
+  <h3>Rekor terbaikmu</h3><ol class="mis">${top}</ol>
+  <p class="fine">Profil tersimpan di browser ini saja. XP diberikan untuk kebiasaan investor yang baik, bukan hanya untuk menang.</p>
+  <button class="btn gold" data-do="close-sheet" data-autofocus>Tutup</button>`;
+}
+function reportHTML(){
+  const R=UI.lastReport;if(!R||R.gid!==S.gid)return '';
+  if(R.none)return `<div class="prompt wide report"><p class="sub">Rapor Investor dan XP dihitung saat kamu main sendiri melawan bot atau online.</p></div>`;
+  if(R.dup)return '';
+  const up=R.after.i>R.before.i;
+  return `<div class="prompt hl wide report"><h3>Rapor Investor <span class="xpgain">+${R.xp} XP</span></h3>
+    ${up?`<p class="rankup">Naik peringkat: <b>${R.after.name}</b>!</p>`:''}
+    <div class="pmeta"><span>${R.after.name} · ${PROF.xp} XP</span>${xpBar(R.after,up?0:R.before.pct)}</div>
+    <ul class="xpl">${R.lines.map(([t,v])=>`<li><span>${t}</span><b>+${v}</b></li>`).join('')}</ul>
+    ${R.newB.length?`<div class="badges">${R.newB.map(b=>`<div class="badge on new"><span class="bico">★</span><div><b>${b.name}</b><span>${b.lesson}</span></div></div>`).join('')}</div>`:''}
+    ${R.doneM.length?`<p class="sub">Misi selesai: ${R.doneM.map(m=>esc(m.text)).join(' · ')}</p>`:''}
+    <p class="tipbox"><b>Tips:</b> ${esc(R.tip)}</p>
+    <div class="row c"><button class="btn ghost" data-do="profile">Lihat profil & lencana</button></div></div>`;
+}
+
 /* ================= render ================= */
 const PHASES=[['bid','1 Bidding'],['draft','2 Aksi'],['sell','3 Jual'],['news','4 Ekonomi']];
 const avHTML=(p,extra)=>`<div class="av" style="--pc:${SEAT_COLORS[p.id%SEAT_COLORS.length]}" aria-hidden="true">${esc((p.name||'?').slice(0,1).toUpperCase())}${extra||''}</div>`;
@@ -1155,6 +1410,8 @@ function headerHTML(){
   return `${logo}<span class="chip"><span class="lg">Ronde </span>${S.round}/${ROUNDS}</span>${net}<ol class="steps" aria-label="Fase">${ph}</ol>
   <div class="hbtns"><button class="hb feedbtn" data-do="feed" aria-label="Catatan permainan">≡</button><button class="hb" data-do="help" aria-label="Cara main">?</button><button class="hb" data-do="pause">${S.online?'Menu':'Jeda'}</button></div>`;
 }
+const lvlSelect=(attr,val,label)=>`<label class="vh" for="${attr.replace(/[^a-z0-9]/gi,'')}">${label}</label><select class="lvl" id="${attr.replace(/[^a-z0-9]/gi,'')}" ${attr}>${[1,2,3,4,5].map(l=>`<option value="${l}" ${+val===l?'selected':''}>${l} · ${LEVEL_NAMES[l]}</option>`).join('')}</select>`;
+const botTag=p=>p.bot?`<span class="tag l${p.lvl||3}" title="Bot level ${p.lvl||3}: ${LEVEL_NAMES[p.lvl||3]}">Bot ${p.lvl||3}</span>`:'';
 function menuHTML(){
   const saved=store.get(K.save),hs=store.get(K.host),last=store.get(K.last);const hasHuman=CFG.seats.some(s=>!s.bot);
   const fanCards=[['tam','rumor'],['kon','qb'],['agr','info'],['keu','akq'],['rd','tf']];
@@ -1166,12 +1423,14 @@ function menuHTML(){
     <div class="fan" aria-hidden="true">${fan}</div>
     ${saved&&saved.S?`<button class="btn gold big" data-do="resume">Lanjutkan permainan (ronde ${saved.S.round})</button>`:''}
   </section>
+  ${profileCard()}
   <div class="modes">
   <section class="panel" aria-labelledby="m-local">
     <h2 id="m-local">Main di perangkat ini</h2>
     <p class="sub">Atur 3–5 kursi. Satu orang + bot = main sendiri. Dua orang atau lebih = bergantian di satu perangkat.</p>
     <div class="seats">${CFG.seats.map((s,i)=>`<div class="seat">${avHTML({id:i,name:s.name||'?'})}<label class="vh" for="seat-${i}">Nama pemain ${i+1}</label><input class="field" id="seat-${i}" data-seat="${i}" maxlength="12" value="${esc(s.name)}" autocomplete="off">
       <div class="seg" role="group" aria-label="Jenis pemain ${i+1}"><button data-do="seat-type" data-i="${i}" data-v="0" aria-pressed="${!s.bot}">Orang</button><button data-do="seat-type" data-i="${i}" data-v="1" aria-pressed="${s.bot}">Bot</button></div>
+      ${s.bot?lvlSelect(`data-lvl="${i}"`,s.lvl||3,`Level bot ${i+1}`):''}
       ${CFG.seats.length>3?`<button class="x" data-do="seat-del" data-i="${i}" aria-label="Hapus pemain ${i+1}">×</button>`:''}</div>`).join('')}</div>
     ${CFG.seats.length<5?'<div><button class="btn ghost" data-do="seat-add">+ Tambah pemain</button></div>':''}
     <div class="toggle-row"><span>Kecepatan bot</span><div class="seg" role="group" aria-label="Kecepatan bot"><button data-do="speed" data-v="normal" aria-pressed="${PREF.speed==='normal'}">Normal</button><button data-do="speed" data-v="fast" aria-pressed="${PREF.speed==='fast'}">Cepat</button></div></div>
@@ -1200,16 +1459,16 @@ function lobbyHTML(){
     const seats=lobbySeats();const extra=remoteJoiners().length+1+NET.lobbyBots.length-5;
     return `<div class="menu">${head}<p class="pitch">Bagikan kode ini. Teman membuka halaman ini, pilih <b>Main online</b>, lalu masukkan kodenya.</p></section>
     <section class="panel" style="max-width:560px;width:100%;align-self:center"><h2>Pemain (${seats.length}/5)</h2>
-      <ul class="lob">${seats.map((s,i)=>`<li>${avHTML({id:i,name:s.name})}<span class="oname">${esc(s.name)}</span>${s.cid===NET.cid?'<span class="tag me">Kamu · host</span>':''}${s.bot?`<span class="tag">Bot</span><button class="x" data-do="bot-del" data-n="${esc(s.name)}" aria-label="Hapus bot ${esc(s.name)}">×</button>`:''}</li>`).join('')}</ul>
+      <ul class="lob">${seats.map((s,i)=>`<li>${avHTML({id:i,name:s.name})}<span class="oname">${esc(s.name)}</span>${s.cid===NET.cid?'<span class="tag me">Kamu · host</span>':''}${s.bot?`${lvlSelect(`data-botlvl="${esc(s.name)}"`,s.lvl,`Level bot ${esc(s.name)}`)}<button class="x" data-do="bot-del" data-n="${esc(s.name)}" aria-label="Hapus bot ${esc(s.name)}">×</button>`:''}</li>`).join('')}</ul>
       ${extra>0?`<p class="sub">${extra} orang lain menonton karena kursi penuh.</p>`:''}
-      <div class="row">${seats.length<5?'<button class="btn ghost" data-do="bot-add">+ Tambah bot</button>':''}<button class="btn gold big" data-do="room-start" ${seats.length>=3?'':'disabled'}>Mulai permainan</button></div>
+      <div class="row">${seats.length<5?`${lvlSelect('data-newlvl="1"',UI.newLvl||3,'Level bot baru')}<button class="btn ghost" data-do="bot-add">+ Tambah bot</button>`:''}<button class="btn gold big" data-do="room-start" ${seats.length>=3?'':'disabled'}>Mulai permainan</button></div>
       ${seats.length<3?'<p class="sub">Butuh minimal 3 pemain. Tunggu teman atau tambah bot.</p>':''}
       <div class="row"><button class="btn ghost warn" data-do="room-leave">Tutup room</button></div></section></div>`;
   }
   const lb=NET.lobby;
   return `<div class="menu">${head}<p class="pitch">${NET.hostSeen?'Kamu sudah masuk. Menunggu host memulai permainan.':(Date.now()-(NET.joinedAt||0)>8000?'Host belum ditemukan. Cek kode room, dan pastikan host masih membuka room.':'Mencari host room ini…')}</p></section>
     <section class="panel" style="max-width:560px;width:100%;align-self:center"><h2>Pemain</h2>
-    ${lb&&Array.isArray(lb.seats)?`<ul class="lob">${lb.seats.map((s,i)=>`<li>${avHTML({id:i,name:String(s.n||'?')})}<span class="oname">${esc(s.n)}</span>${s.b?'<span class="tag">Bot</span>':''}</li>`).join('')}</ul>`:'<p class="wait">Menunggu daftar pemain dari host</p>'}
+    ${lb&&Array.isArray(lb.seats)?`<ul class="lob">${lb.seats.map((s,i)=>`<li>${avHTML({id:i,name:String(s.n||'?')})}<span class="oname">${esc(s.n)}</span>${s.b?`<span class="tag l${+s.l||3}">Bot ${+s.l||3}</span>`:''}</li>`).join('')}</ul>`:'<p class="wait">Menunggu daftar pemain dari host</p>'}
     <p class="sub">Kalau namamu tidak muncul, kursi mungkin penuh. Kamu tetap bisa menonton.</p>
     <div class="row"><button class="btn ghost warn" data-do="room-leave">Keluar room</button></div></section></div>`;
 }
@@ -1242,19 +1501,27 @@ function oppsHTML(){
   const list=S.order.filter(id=>id!==me);
   return `<section class="opps" aria-label="Pemain lain">${list.map(id=>{const p=S.players[id];const [st,cls]=statusOf(p);const see=canSee(id);
     const active=(S.phase==='bid'?S.bids[id]===undefined&&(S.online||cur===id):cur===id&&['draft','sell'].includes(S.phase));
-    return `<div class="opp ${active?'cur':''}">${avHTML(p,`<span class="ordb" title="Kartu Urutan">${ordOf(id)}</span>`)}
-      <div class="oinfo"><div class="oname">${esc(p.name)} ${p.bot?'<span class="tag">Bot</span>':''}${p.loan?' <span class="tag loan">Utang</span>':''}</div>
+    return `<div class="opp ${active?'cur':''}" data-pid="${id}">${avHTML(p,`<span class="ordb" title="Kartu Urutan">${ordOf(id)}</span>`)}
+      <div class="oinfo"><div class="oname">${esc(p.name)} ${botTag(p)}${p.loan?' <span class="tag loan">Utang</span>':''}</div>
       <div class="orow">${see?`<span class="coin">${p.coins}</span>`:'<span class="coin hid">?</span>'}<span class="osh">${shareChips(p)}</span></div><div class="ost ${cls}">${st}</div></div></div>`}).join('')}</section>`;
+}
+const tokDelay=s=>S.phase==='news'&&UI.fx===S.round?(.55+S.so.indexOf(s)*.3):0;
+function tokenHTML(s,i,x,y){
+  const old=UI.lastPos[s];
+  if(old===undefined||old===i||!PREF.anim)return `<span class="token" style="left:${x}%;top:${y}%"></span>`;
+  const [ox,oy]=SECTORS[s].pos[old]||[x,y];
+  return `<span class="token moved" style="left:${x}%;top:${y}%;--ox:${ox}%;--oy:${oy}%;--d:${tokDelay(s)}s"></span>`;
 }
 function boardHTML(s){
   const sec=SECTORS[s],i=S.price[s],ln=S.lastNews&&S.lastNews[s];const [x,y]=sec.pos[i];
   let dl='';
   if(ln){dl=ln.ev==='crash'?'<span class="dl dn">CRASH</span>':ln.ev==='split'?'<span class="dl up">SPLIT</span>':ln.d>0?`<span class="dl up">▲${ln.d}</span>`:ln.d<0?`<span class="dl dn">▼${-ln.d}</span>`:'<span class="dl">±0</span>'}
   const left=S.econLeft!=null?S.econLeft:(S.news?S.news[s].length:0);
-  const fx=(S.phase==='news'&&UI.fx===S.round&&ln&&ln.ev)?(ln.ev==='crash'?' fxc':' fxs'):'';
+  const evNow=S.phase==='news'&&UI.fx===S.round&&ln&&ln.ev,firstFx=!UI.animDone.has('ec'+S.gid+S.round);
+  const fx=evNow&&firstFx?(ln.ev==='crash'?' fxc':' fxs'):'';
   const total=S.players.reduce((a,p)=>a+p.sh[s],0);
   return `<article class="board" style="--sc:var(--c-${s})" title="Crash jika turun ${i+1} poin lagi · Split jika naik ${sec.ladder.length-i} poin lagi">
-    <div class="bimg${fx}">${img(IMG.sec(s),'Saham '+sec.name,420,302)}<span class="token${UI.lastPos[s]!==undefined&&UI.lastPos[s]!==i?' moved':''}" style="left:${x}%;top:${y}%"></span><span class="ecoslot"><i></i>Kartu Ekonomi ×${left}</span></div>
+    <div class="bimg${fx}">${img(IMG.sec(s),'Saham '+sec.name,420,302)}${tokenHTML(s,i,x,y)}${evNow?`<span class="stamp ${ln.ev}${firstFx?'':' still'}" style="--d:${tokDelay(s)}s">${ln.ev==='crash'?'CRASH!':'SPLIT ×2'}</span>`:''}<span class="ecoslot"><i></i>Kartu Ekonomi ×${left}</span></div>
     <div class="binfo"><b>${val(s)}</b> koin ${dl}<span>· ${total} lembar</span></div></article>`;
 }
 function rdHTML(){
@@ -1270,8 +1537,8 @@ function marketHTML(mode){
     const click=!!mode&&!pending();
     const fee=c.act==='tf'&&me!=null?`<span class="fee">Bayar ${tfFee(me,c)}</span>`:'';
     const nw=UI.seen.has(c.uid)?'':' new';
-    return click?`<button class="gcard${nw}" style="--i:${i}" data-do="${mode}" data-id="${esc(c.uid)}" aria-label="${NAMES[c.sec]}, ${ACTS[c.act].name}">${actImg(c)}${fee}</button>`
-                :`<div class="gcard${nw}" style="--i:${i}">${actImg(c)}</div>`}).join('')}</div>`;
+    return click?`<button class="gcard${nw}" data-uid="${esc(c.uid)}" style="--i:${i}" data-do="${mode}" data-id="${esc(c.uid)}" aria-label="${NAMES[c.sec]}, ${ACTS[c.act].name}">${actImg(c)}${fee}</button>`
+                :`<div class="gcard${nw}" data-uid="${esc(c.uid)}" style="--i:${i}">${actImg(c)}</div>`}).join('')}</div>`;
 }
 const TIPS={
   bid:'Semua pemain melelang urutan jalan secara rahasia, minimal 1 koin. Bayar terbanyak = Kartu Urutan 1. Semua koin bidding dibayar ke Bank.',
@@ -1346,11 +1613,11 @@ function playHTML(){
       return phead(`Fase Ekonomi · ronde ${r.round}`)+`<div class="econrow">${cards}</div>${r.glob.map(g=>`<p class="glob">${esc(g)}</p>`).join('')}`+readyBtn(last?'Lihat hasil akhir':`Lanjut ke ronde ${S.round+1}`);
     }
     case 'end':{
-      const res=results();const w=res[0];
+      recordGame();const res=results();const w=res[0];
       const rows=res.map((r,i)=>`<div class="pr ${i===0?'win':''}"><span class="rank">${i+1}</span>${avHTML(r.p)}<div><b>${esc(r.p.name)}</b><div class="brk">Koin ${r.coins} · Saham ${r.saham} · Reksa ${r.rd}${r.ut?` · Utang −${r.ut}`:''}</div></div><span class="tot">${r.total}</span></div>`).join('');
       const again=(!S.online||NET.host)?`<button class="btn gold big" data-do="again" data-autofocus>Main lagi</button>`:'<p class="wait">Menunggu host memulai lagi</p>';
       return `<p class="champ">${esc(w.p.name)} investor terbaik!</p><p class="sub" style="text-align:center">Total aset ${w.total} koin. Seri dimenangkan urutan jalan lebih kecil di ronde terakhir.</p>
-        <div class="podium">${rows}</div><div class="row c">${again}<button class="btn ghost" data-do="${S.online?'room-leave':'to-menu'}">${S.online?'Keluar room':'Ganti pemain'}</button></div>`;
+        <div class="podium">${rows}</div>${reportHTML()}<div class="row c">${again}<button class="btn ghost" data-do="${S.online?'room-leave':'to-menu'}">${S.online?'Keluar room':'Ganti pemain'}</button></div>`;
     }
   }
   return '';
@@ -1362,14 +1629,14 @@ function meHTML(){
   const see=S.online||humans()===1||myTurn()===id||S.phase==='end';
   const types=TYPES.filter(t=>p.sh[t]);
   const n=types.length;
-  const hand=n?types.map((t,i)=>{const r=(i-(n-1)/2)*7;const y=Math.abs(i-(n-1)/2)*5;return `<div class="hc" style="--r:${r}deg;--y:${y}px">${img(IMG.act(t,artOf(p,t)),'Saham '+NAMES[t],300,415)}<span class="cnt">×${p.sh[t]}</span><span class="hv">${NAMES[t]} · ${tval(t)}</span></div>`}).join(''):'<p class="empty-hand">Saham yang kamu simpan akan muncul di sini.</p>';
+  const hand=n?types.map((t,i)=>{const r=(i-(n-1)/2)*7;const y=Math.abs(i-(n-1)/2)*5;const nw=UI.prevSnap&&UI.prevSnap.gid===S.gid&&UI.prevSnap.sh[id]&&UI.prevSnap.sh[id][t]<p.sh[t]&&PREF.anim?' new':'';return `<div class="hc${nw}" data-t="${t}" style="--r:${r}deg;--y:${y}px">${img(IMG.act(t,artOf(p,t)),'Saham '+NAMES[t],300,415)}<span class="cnt">×${p.sh[t]}</span><span class="hv">${NAMES[t]} · ${tval(t)}</span></div>`}).join(''):'<p class="empty-hand">Saham yang kamu simpan akan muncul di sini.</p>';
   const cur=myTurn()===id||(S.phase==='bid'&&S.bids[id]===undefined&&(S.online||actor()===id));
   const canAct=S.phase!=='end'&&(S.online?true:myTurn()===id||(S.phase==='bid'&&actor()===id&&(humans()<2||UI.revealedTo===id)));
   const btns=[];
   if(canAct&&!p.loan)btns.push(`<button class="btn act" data-do="loan">Kartu Utang</button>`);
   if(canAct&&Object.keys(p.peek||{}).length)btns.push(`<button class="btn" data-do="peek">Info rahasia</button>`);
   return `<section class="me ${cur?'cur':''}" aria-label="Kartu saham kamu">
-    <div class="mecard">${avHTML(p,`<span class="ordb" title="Kartu Urutan">${ordOf(id)}</span>`)}<div class="meta"><span class="oname">${esc(p.name)}${p.loan?' <span class="tag loan">Utang</span>':''}</span>
+    <div class="mecard" data-pid="${id}">${avHTML(p,`<span class="ordb" title="Kartu Urutan">${ordOf(id)}</span>`)}<div class="meta"><span class="oname">${esc(p.name)}${p.loan?' <span class="tag loan">Utang</span>':''}</span>
       ${see?`<span class="coin">${p.coins}</span><span class="sub">Aset ${worth(p)}</span>`:'<span class="coin hid">rahasia</span>'}</div></div>
     <div class="hand">${hand}</div><div class="mebtns">${btns.join('')}</div></section>`;
 }
@@ -1425,6 +1692,7 @@ function subHTML(sub){
 }
 function sheetHTML(sh){
   if(sh.kind==='help')return helpHTML();
+  if(sh.kind==='profile')return profileHTML();
   if(!S)return null;
   if(sh.kind==='peek')return peekHTML(sh.pid,sh.fresh);
   if(sh.kind==='feed')return `<h2>Catatan permainan</h2><ol style="list-style:none;padding:0;display:flex;flex-direction:column;gap:6px">${S.log.slice(-40).reverse().map(l=>`<li><span class="sub">R${l.r}</span> ${esc(l.m)}</li>`).join('')}</ol><button class="btn gold" data-do="close-sheet" data-autofocus>Tutup</button>`;
@@ -1445,6 +1713,7 @@ const fsBtn=()=>document.fullscreenEnabled?`<button class="btn ghost" data-do="f
 function pauseHTML(){
   const rows=`<div class="toggle-row"><span>Suara</span><div class="seg"><button data-do="sound-set" data-v="1" aria-pressed="${PREF.sound}">Nyala</button><button data-do="sound-set" data-v="0" aria-pressed="${!PREF.sound}">Mati</button></div></div>
   <div class="toggle-row"><span>Kecepatan bot</span><div class="seg"><button data-do="speed" data-v="normal" aria-pressed="${PREF.speed==='normal'}">Normal</button><button data-do="speed" data-v="fast" aria-pressed="${PREF.speed==='fast'}">Cepat</button></div></div>
+  <div class="toggle-row"><span>Animasi</span><div class="seg"><button data-do="anim" data-v="1" aria-pressed="${PREF.anim}">Nyala</button><button data-do="anim" data-v="0" aria-pressed="${!PREF.anim}">Mati</button></div></div>
   <div class="toggle-row"><span>Tips tiap fase</span><div class="seg"><button data-do="tips" data-v="1" aria-pressed="${PREF.tips}">Nyala</button><button data-do="tips" data-v="0" aria-pressed="${!PREF.tips}">Mati</button></div></div>`;
   if(S.online)return `<h2>Menu · room ${esc(NET.code)}</h2><p class="sub">Permainan online tetap berjalan.</p><button class="btn gold big" data-do="unpause" data-autofocus>Kembali ke meja</button>${rows}
     <div class="row">${fsBtn()}<button class="btn ghost" data-do="help">Cara main</button><button class="btn ghost warn" data-do="room-leave">${NET.host?'Tutup room (permainan berhenti)':'Keluar room'}</button></div>`;
@@ -1469,6 +1738,7 @@ function renderOverlay(){
 function render(){
   renderTop();
   const scr=UI.screen==='game'&&S?gameHTML():UI.screen==='lobby'?lobbyHTML():menuHTML();
+  const rects={};document.querySelectorAll&&document.querySelectorAll('.gcard[data-uid]').forEach(e=>{rects[e.dataset.uid]=e.getBoundingClientRect()});
   const keepSel=['.market','.play','.opps','.hand','.feed ol'];
   const kept=keepSel.map(q=>{const e=document.querySelector(q);return e&&e.scrollLeft!==undefined?[e.scrollLeft,e.scrollTop]:null});
   const sameView=S&&UI.viewKey===(S.round+S.phase);
@@ -1477,11 +1747,13 @@ function render(){
   if(S){
     UI.viewKey=S.round+S.phase;
     if(UI.seenGid!==S.gid){UI.seenGid=S.gid;UI.seen=new Set();UI.lastPos={};UI.animDone=new Set()}
+    try{if(UI.screen==='game')playEffects(UI.prevSnap,rects)}catch(e){}
+    UI.prevSnap=snap();
     S.market.forEach(c=>UI.seen.add(c.uid));STOCKS.forEach(x=>UI.lastPos[x]=S.price[x]);
     if(S.phase==='bidReveal')UI.animDone.add('rv'+S.gid+S.round);
     if(S.phase==='news'&&S.newsRes)UI.animDone.add('ec'+S.gid+S.newsRes.round);
   }
-  if(document.body&&document.body.classList)document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);
+  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim)}
   renderOverlay();
   if(UI.screen==='game'&&S){
     const pid=actor();
@@ -1500,6 +1772,63 @@ function render(){
   }
 }
 
+
+/* ---- in-game animation effects (overlays only, so the layout never moves) ---- */
+const reduced=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const animOn=()=>PREF.anim&&!reduced()&&typeof document.body.animate==='function';
+const rectOf=el=>el&&el.getBoundingClientRect?el.getBoundingClientRect():null;
+function fly(src,from,to,fade){
+  if(!from||!to)return;
+  const el=document.createElement('img');el.src=src;el.className='flyer';el.alt='';
+  Object.assign(el.style,{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px'});
+  document.body.appendChild(el);
+  const dx=to.left+to.width/2-(from.left+from.width/2),dy=to.top+to.height/2-(from.top+from.height/2),sc=Math.max(.25,Math.min(1.2,to.width/from.width));
+  const a=el.animate([{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},{transform:`translate(${dx*.55}px,${dy*.55-40}px) scale(${(1+sc)/2}) rotate(10deg)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(${sc}) rotate(${fade?-20:0}deg)`,opacity:fade?0:.85}],{duration:fade?650:700,easing:'cubic-bezier(.3,.6,.3,1)'});
+  a.onfinish=()=>el.remove();setTimeout(()=>el.remove(),1500);
+}
+function popNum(target,text,cls){
+  const r=rectOf(target);if(!r)return;
+  const d=document.createElement('div');d.className='popnum '+cls;d.textContent=text;
+  d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top-4)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1400);
+}
+function banner(text,turn){
+  if(!animOn())return;const b=$('#banner');if(!b)return;
+  b.textContent=text;b.className='';void b.offsetWidth;b.className='show'+(turn?' turn':'');
+}
+function confetti(){
+  if(!animOn())return;const cols=['#ffb21e','#43e08a','#1f7ae0','#e2312d','#b89af0','#fff'];
+  for(let i=0;i<70;i++){const c=document.createElement('div');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];
+    c.style.setProperty('--x',(Math.random()*160-80)+'px');c.style.setProperty('--rot',(Math.random()*900-450)+'deg');c.style.setProperty('--t',(2+Math.random()*1.6)+'s');
+    c.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}
+}
+const seatEl=pid=>document.querySelector(`.opp[data-pid="${pid}"] .av`)||document.querySelector(`.mecard[data-pid="${pid}"] .av`);
+function snap(){return S?{gid:S.gid,coins:S.players.map(p=>p.coins),sh:S.players.map(p=>Object.assign({},p.sh)),market:S.market.map(c=>({uid:c.uid,sec:c.sec,act:c.act})),actor:actor(),phase:S.phase,round:S.round,me:myTurn()}:null}
+function playEffects(prev,rects){
+  if(!prev||!S||prev.gid!==S.gid||!animOn())return;
+  // cards that left the table
+  const gone=prev.market.filter(c=>!S.market.some(x=>x.uid===c.uid));
+  const gained=S.players.map((p,i)=>TYPES.filter(t=>p.sh[t]>(prev.sh[i]?prev.sh[i][t]:0)));
+  gone.forEach(c=>{
+    const from=rects[c.uid];if(!from)return;
+    let pid=gained.findIndex(g=>g.includes(c.sec));
+    if(pid>=0){
+      gained[pid]=gained[pid].filter(t=>t!==c.sec);
+      const hand=document.querySelector(`.mecard[data-pid="${pid}"]`)?document.querySelector(`.hc[data-t="${c.sec}"]`):null;
+      fly(IMG.act(c.sec,c.act),from,rectOf(hand||seatEl(pid)),false);
+    }else{const play=rectOf($('#play'));if(play)fly(IMG.act(c.sec,c.act),from,{left:play.left+play.width/2-40,top:play.top+play.height/2-55,width:80,height:110},true)}
+  });
+  // coins
+  S.players.forEach((p,i)=>{const d=p.coins-(prev.coins[i]??p.coins);if(d)setTimeout(()=>popNum(seatEl(i),(d>0?'+':'−')+Math.abs(d),d>0?'plus':'minus'),S.phase==='news'?1500:150)});
+  // phase and turn banners
+  const pk=prev.round+prev.phase,nk=S.round+S.phase;
+  if(pk!==nk){
+    const t={bid:`Ronde ${S.round} · Bidding`,draft:'Fase Aksi',sell:'Fase Jual',news:'Fase Ekonomi',end:'Permainan selesai!'}[S.phase];
+    if(t)banner(t,false);
+    if(S.phase==='end'&&!UI.animDone.has('end'+S.gid)){UI.animDone.add('end'+S.gid);setTimeout(confetti,400)}
+  }else{const mt=myTurn();if(mt!=null&&prev.me!==mt&&(S.phase==='draft'||S.phase==='sell'))banner('Giliranmu!',true)}
+}
+
 /* ================= input ================= */
 async function goFullscreen(land){
   try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){}
@@ -1511,36 +1840,39 @@ function handle(d,b){
     case 'portrait-ok':document.body.classList.add('portrait-ok');return;
     case 'fs-toggle':if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}else goFullscreen(false);UI.paused=false;UI.sheet=null;step();return;
     case 'seat-type':CFG.seats[+b.dataset.i].bot=b.dataset.v==='1';saveCfg();render();return;
-    case 'seat-add':{const used=CFG.seats.map(s=>s.name);CFG.seats.push({name:BOT_NAMES.find(n=>!used.includes(n))||'Bot',bot:true});saveCfg();render();return}
+    case 'seat-add':{const used=CFG.seats.map(s=>s.name);CFG.seats.push({name:BOT_NAMES.find(n=>!used.includes(n))||'Bot',bot:true,lvl:3});saveCfg();render();return}
     case 'seat-del':CFG.seats.splice(+b.dataset.i,1);saveCfg();render();return;
     case 'speed':PREF.speed=b.dataset.v;savePref();render();return;
     case 'tips':PREF.tips=b.dataset.v==='1';savePref();render();return;
+    case 'anim':PREF.anim=b.dataset.v==='1';savePref();render();return;
     case 'sound':PREF.sound=!PREF.sound;savePref();render();return;
     case 'sound-set':PREF.sound=b.dataset.v==='1';savePref();render();return;
-    case 'help':UI.sheet={kind:'help'};renderOverlay();return;
+    case 'help':UI.sheet={kind:'help'};renderOverlay();grantHelpXP();return;
+    case 'profile':UI.sheet={kind:'profile'};renderOverlay();return;
+    case 'challenge':{const l=clamp(+b.dataset.l||1,1,5);const me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:l}))];saveCfg();handle('start',b);return}
     case 'feed':if(matchMedia('(min-width:1024px) and (min-height:600px)').matches){UI.feedOpen=!UI.feedOpen;render()}else{UI.sheet={kind:'feed'};renderOverlay()}return;
     case 'close-sheet':UI.sheet=null;step();return;
     case 'backdrop':if(UI.sheet){UI.sheet=null;step()}else if(UI.paused){UI.paused=false;step()}return;
     case 'start':{
       if(!CFG.seats.some(s=>!s.bot))return;
-      const seats=CFG.seats.map((s,i)=>({name:clean(s.name,12)||(s.bot?'Bot '+(i+1):'Pemain '+(i+1)),bot:s.bot}));
+      const seats=CFG.seats.map((s,i)=>({name:clean(s.name,12)||(s.bot?'Bot '+(i+1):'Pemain '+(i+1)),bot:s.bot,lvl:s.lvl||3}));
       S=null;newGame(seats,false);UI.screen='game';window.scrollTo(0,0);step();return}
     case 'resume':{const sv=store.get(K.save);if(sv&&sv.S){S=sv.S;UI.screen='game';UI.paused=false;UI.sheet=null;UI.revealedTo=null;UI.lastKey='';window.scrollTo(0,0);step()}return}
     case 'pause':pause();return;
     case 'unpause':UI.paused=false;UI.confirmRestart=false;step();return;
-    case 'restart':if(UI.confirmRestart){UI.confirmRestart=false;newGame(S.players.map(p=>({name:p.name,bot:p.bot})),false);step()}else{UI.confirmRestart=true;renderOverlay()}return;
+    case 'restart':if(UI.confirmRestart){UI.confirmRestart=false;newGame(S.players.map(p=>({name:p.name,bot:p.bot,lvl:p.lvl})),false);step()}else{UI.confirmRestart=true;renderOverlay()}return;
     case 'to-menu':clearTimeout(botTimer);UI.paused=false;UI.sheet=null;UI.screen='menu';if(S&&S.phase==='end')S=null;window.scrollTo(0,0);render();return;
     case 'again':
       if(S.online&&!NET.host)return;
-      newGame(S.players.map(p=>({name:p.name,bot:p.bot,cid:p.cid})),S.online);window.scrollTo(0,0);step();return;
+      newGame(S.players.map(p=>({name:p.name,bot:p.bot,cid:p.cid,lvl:p.lvl})),S.online);window.scrollTo(0,0);step();return;
     case 'noop':renderOverlay();return;
     case 'room-create':if(!clean(UI.myName,12)){UI.netErr='Isi namamu dulu.';render();return}store.set(K.name,UI.myName);connect(genCode(),true);return;
     case 'room-join':{const c=clean(UI.codeDraft,4).toUpperCase();if(!clean(UI.myName,12)){UI.netErr='Isi namamu dulu.';render();return}if(!/^[A-Z0-9]{4}$/.test(c)){UI.netErr='Kode room terdiri dari 4 huruf/angka.';render();return}store.set(K.name,UI.myName);connect(c,false);return}
     case 'room-resume':{const hs=store.get(K.host);if(hs&&hs.S&&/^[A-Z0-9]{4}$/.test(hs.code))connect(hs.code,true,hs.S);return}
     case 'room-rejoin':{const l=store.get(K.last);if(l&&/^[A-Z0-9]{4}$/.test(l.code))connect(l.code,false);return}
     case 'room-leave':if(NET.host&&S&&S.phase!=='end'&&!UI.confirmLeave){UI.confirmLeave=true;b.textContent='Yakin? Ketuk lagi';return}UI.confirmLeave=false;UI.paused=false;if(NET.host)store.del(K.host);leaveRoom(false);return;
-    case 'bot-add':{const used=lobbySeats().map(s=>s.name);NET.lobbyBots.push(BOT_NAMES.find(n=>!used.includes(n))||'Bot');hostLobbySync();render();return}
-    case 'bot-del':{const i=NET.lobbyBots.indexOf(b.dataset.n);if(i>=0)NET.lobbyBots.splice(i,1);hostLobbySync();render();return}
+    case 'bot-add':{const used=lobbySeats().map(s=>s.name);NET.lobbyBots.push({name:BOT_NAMES.find(n=>!used.includes(n))||'Bot',lvl:UI.newLvl||3});hostLobbySync();render();return}
+    case 'bot-del':{const i=NET.lobbyBots.findIndex(x=>x.name===b.dataset.n);if(i>=0)NET.lobbyBots.splice(i,1);hostLobbySync();render();return}
     case 'room-start':{const seats=lobbySeats();if(seats.length<3)return;S=null;newGame(seats,true);UI.screen='game';window.scrollTo(0,0);step();return}
   }
   if(!S)return;
@@ -1575,6 +1907,12 @@ document.addEventListener('click',e=>{
   audioInit();UI.kbd=false;
   const b=e.target.closest('[data-do]');if(!b||b.disabled)return;
   handle(b.dataset.do,b);
+});
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t||!t.dataset||t.tagName!=='SELECT')return;const v=clamp(+t.value||3,1,5);
+  if(t.dataset.lvl!==undefined&&CFG.seats[+t.dataset.lvl]){CFG.seats[+t.dataset.lvl].lvl=v;saveCfg()}
+  else if(t.dataset.botlvl!==undefined){const b=NET.lobbyBots.find(x=>x.name===t.dataset.botlvl);if(b){b.lvl=v;hostLobbySync();render()}}
+  else if(t.dataset.newlvl!==undefined){UI.newLvl=v}
 });
 document.addEventListener('input',e=>{
   const t=e.target;if(!t||!t.dataset)return;
