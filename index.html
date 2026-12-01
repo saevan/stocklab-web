@@ -428,6 +428,14 @@ div.gcard{filter:saturate(.85) brightness(.92)}
   .empty-hand{font-size:.66rem;padding:4px 8px}
   .mebtns{flex-direction:row}.mebtns .btn{min-height:30px;font-size:.72rem;padding:.25rem .6rem}
   #toast{top:36px}.tt{font-size:.72rem;padding:4px 10px}
+  /* stable layout (v0.8): the card row never moves when prompts or results change; fixed-height heading and hand row;
+     the page itself is locked so the browser bar cannot shift it */
+  body.ingame{position:fixed;inset:0;width:100%;overflow:hidden;touch-action:manipulation}
+  .play>.phead{order:-2;flex:0 0 100%;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;height:22px;min-height:22px}
+  .play>.market{order:-1}
+  .play>:not(.phead):not(.market){order:1}
+  .me{height:58px;min-height:58px;max-height:58px;overflow:hidden;align-items:center}
+  .hand{overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;max-height:56px}
   #overlay{align-items:center}
   .sheet{max-width:min(680px,94vw);max-height:94vh;padding:10px 14px;gap:8px;border-radius:16px}
   .sheet h2{font-size:1.05rem}
@@ -518,6 +526,9 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 body.noanim *,body.noanim *::before{animation:none!important;transition:none!important}
 body.noanim #banner{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.eln.batal{color:#ff8a8a;font-weight:800}
+.coinsum{list-style:none;margin:6px auto;padding:6px 10px;max-width:640px;font-size:.82rem;background:rgba(0,0,0,.18);border-radius:10px}
+.coinsum li{margin:2px 0}.coinsum li.h{font-weight:700;opacity:.85}.coinsum .sub{opacity:.75}
 </style>
 
 
@@ -677,7 +688,7 @@ function newGame(seats,online){
 function evt(t,pid,o){if(SIM)return;S.evId=(S.evId||0)+1;(S.evs=S.evs||[]).push(Object.assign({id:S.evId,t,p:pid},o||{}));if(S.evs.length>8)S.evs.shift()}
 const stat=(pid,k,v)=>{if(S.st&&S.st[pid])S.st[pid][k]=(S.st[pid][k]||0)+(v==null?1:v)};
 function startRound(){
-  S.sold={};S.phase='bid';S.bids={};S.sub=null;S.draft=null;S.sell=null;S.ready={};
+  S.sold={};S.infoUsed={};S.phase='bid';S.bids={};S.sub=null;S.draft=null;S.sell=null;S.ready={};
   S.market=dealMarket(S.players.length*2);evt('deal',-1,{n:S.market.length});
   log(`Ronde ${S.round}: ${S.market.length} Kartu Aksi dibuka.`,'round');
   UI.revealedTo=null;UI.bid=1;
@@ -686,7 +697,7 @@ function actor(){
   if(!S)return null;
   if(S.phase==='bid'){const pid=S.order.find(id=>S.bids[id]===undefined);return pid===undefined?null:pid}
   if(S.phase==='draft')return S.sub?S.sub.pid:drafter();
-  if(S.phase==='sell')return S.order[S.sell.ptr];
+  if(S.phase==='sell')return sellOrder()[S.sell.ptr];
   return null;
 }
 function placeBid(pid,amt){
@@ -710,8 +721,15 @@ function checkDraftEnd(){
   if(S.phase!=='draft'||S.sub)return;
   if(!S.market.length||drafter()===null){
     if(S.market.length){S.discard.push(...S.market);log(`${S.market.length} kartu sisa dibuang.`);S.market=[]}
-    S.phase='sell';S.sell={ptr:0};if(!SIM)UI.sellType=null;
+    S.phase='sell';S.sell={ptr:0,order:sellOrder()};if(!SIM)UI.sellType=null;
+    const iu=S.order.filter(id=>(S.infoUsed||{})[id]);
+    if(iu.length)log(`Fase jual: ${iu.map(id=>S.players[id].name).join(', ')} memakai Info Bursa, jadi menjual paling akhir.`);
   }
+}
+// Sell phase order: the bid order, but players who used Info Bursa this round sell last (in bid order among themselves).
+function sellOrder(){
+  if(S.sell&&Array.isArray(S.sell.order)&&S.sell.order.length===S.order.length)return S.sell.order;
+  const iu=S.infoUsed||{};return S.order.filter(id=>!iu[id]).concat(S.order.filter(id=>iu[id]));
 }
 function takeCard(uid){const i=S.market.findIndex(c=>c.uid===uid);return i<0?null:S.market.splice(i,1)[0]}
 const tfFee=(pid,c)=>S.players[pid].sh[c.sec]+1;
@@ -751,7 +769,7 @@ function doUse(pid,uid){
 }
 function isLocalHuman(p){return !p.bot&&(!S.online||(NET.host&&p.id===mySeat()))}
 function resolveInfo(pid,secs){
-  const p=S.players[pid];if(!SIM)secs.forEach(s=>{p.peek[s]=S.news[s][0]});p.coins+=2;stat(pid,'info');evt('info',pid,{ss:secs.join(',')});
+  const p=S.players[pid];if(!SIM)secs.forEach(s=>{p.peek[s]=S.news[s][0]});p.coins+=2;(S.infoUsed=S.infoUsed||{})[pid]=1;stat(pid,'info');evt('info',pid,{ss:secs.join(',')});
   note(`${p.name} melihat Kartu Ekonomi ${secs.map(s=>NAMES[s]).join(' & ')} dan dapat 2 koin.`,p);
   if(!SIM&&isLocalHuman(p))UI.sheet={kind:'peek',pid,fresh:true};
   finishPick(pid);
@@ -783,7 +801,7 @@ function doSell(pid,t,n){
   if(t&&n>0){const v=tval(t);p.sh[t]-=n;p.coins+=n*v;evt('sell',pid,{s:t,n,v:n*v,a:artOf(p,t)});if(S.sold)S.sold[pid]=(S.sold[pid]||'')+t+',';note(`${p.name} menjual ${n} ${NAMES[t]} @${v} = ${n*v} koin.`,p);sfx('coin')}
   else log(`${p.name} tidak menjual.`,'',pid);
   S.sell.ptr++;UI.sellType=null;
-  if(S.sell.ptr>=S.order.length)startEconomy();
+  if(S.sell.ptr>=sellOrder().length)startEconomy();
 }
 
 /* ---- economy phase ---- */
@@ -806,26 +824,27 @@ function moveSteps(s,m,R){
   }
   return crashed;
 }
+function cpart(R,pid,k,n){if(!n||!R.cp)return;const o=R.cp[pid]=R.cp[pid]||{};o[k]=(o[k]||0)+n}
 function applyKey(s,k,bonus,R,fromMerger){
   const d=EDEF[k];
   if(typeof d.move==='number'){let m=d.move;if(m>0&&bonus){m+=bonus;R.lines[s].push('Tax Amnesty: kenaikan +1 poin.')}if(m)moveSteps(s,m,R);return}
   switch(k){
-    case 'div':{const g=holders(s).map(p=>{const n=p.sh[s];p.coins+=n;stat(p.id,'div',n);return `${p.name} +${n}`});R.lines[s].push(g.length?'Dividen: '+g.join(', ')+'.':'Tidak ada pemilik.');break}
-    case 'extra':{const g=holders(s).map(p=>{const n=Math.min(p.coins,p.sh[s]);p.coins-=n;return `${p.name} −${n}`});R.lines[s].push(g.length?'Bayar: '+g.join(', ')+'.':'Tidak ada pemilik.');break}
-    case 'pajak':{if(fromMerger)break;const g=S.order.map((id,i)=>{const p=S.players[id];const n=Math.min(p.coins,i+1);p.coins-=n;return `${p.name} −${n}`});R.lines[s].push('Pajak Jalan: '+g.join(', ')+'.');break}
+    case 'div':{const g=holders(s).map(p=>{const n=p.sh[s];p.coins+=n;cpart(R,p.id,'Dividen',n);stat(p.id,'div',n);return `${p.name} +${n}`});R.lines[s].push(g.length?'Dividen: '+g.join(', ')+'.':'Tidak ada pemilik.');break}
+    case 'extra':{const g=holders(s).map(p=>{const n=Math.min(p.coins,p.sh[s]);p.coins-=n;cpart(R,p.id,'Extra Fee',-n);return `${p.name} −${n}`});R.lines[s].push(g.length?'Bayar: '+g.join(', ')+'.':'Tidak ada pemilik.');break}
+    case 'pajak':{if(fromMerger)break;const g=S.order.map((id,i)=>{const p=S.players[id];const n=Math.min(p.coins,i+1);p.coins-=n;cpart(R,p.id,'Pajak Jalan',-n);return `${p.name} −${n}`});R.lines[s].push('Pajak Jalan: '+g.join(', ')+'.');break}
     case 'psb':{const crashed=moveSteps(s,-1,R);if(!crashed){const g=holders(s).map(p=>{p.sh[s]++;return p.name});if(g.length)R.lines[s].push('Saham tambahan: '+g.join(', ')+' +1.')}break}
     case 'wor':if(bonus)R.lines[s].push('Tax Amnesty: kenaikan +1 poin.');moveSteps(s,1+bonus,R);break;
     case 'tax':moveSteps(s,1+(fromMerger?bonus:0),R);break;
-    case 'buyback':{moveSteps(s,1,R);/* Tax Amnesty bonus does not apply to Buyback */const v=val(s);const g=holders(s).map(p=>{const n=p.sh[s];p.coins+=n*v;p.sh[s]=0;return `${p.name} ${n}×${v}`});R.lines[s].push(g.length?'Buyback: '+g.join(', ')+'.':'Tidak ada pemilik.');S.price[s]=SECTORS[s].start;break}
+    case 'buyback':{moveSteps(s,1,R);/* Tax Amnesty bonus does not apply to Buyback */const v=val(s);const g=holders(s).map(p=>{const n=p.sh[s];p.coins+=n*v;cpart(R,p.id,'Buyback',n*v);p.sh[s]=0;return `${p.name} ${n}×${v}`});R.lines[s].push(g.length?'Buyback: '+g.join(', ')+'.':'Tidak ada pemilik.');S.price[s]=SECTORS[s].start;break}
     default:break;
   }
 }
 function startEconomy(){
   const so=S.so;const before={};STOCKS.forEach(s=>before[s]=val(s));
   const cards={};so.forEach(s=>cards[s]=S.news[s].shift());
-  if(!S.seen)S.seen={};so.forEach(s=>{const k=cards[s].k;S.seen[k]=(S.seen[k]||0)+1});
+  if(!S.seen)S.seen={};so.forEach(s=>{const k=cards[s].k;S.seen[k]=(S.seen[k]||0)+1});S.seenSig=null;
   const eff={};so.forEach(s=>eff[s]=cards[s].k);
-  const R={lines:{},ev:{},glob:[],via:{}};so.forEach(s=>{R.lines[s]=[];R.ev[s]=[]});
+  const R={lines:{},ev:{},glob:[],via:{},cp:{}};so.forEach(s=>{R.lines[s]=[];R.ev[s]=[]});
   if(so.some(s=>cards[s].k==='restruk')){
     STOCKS.forEach(s=>{S.price[s]=SECTORS[s].start;R.lines[s].push('Restrukturisasi: harga kembali ke 5, kartu lain batal.')});
     R.glob.push('Restrukturisasi Ekonomi: semua harga kembali ke Harga Awal. Kartu Ekonomi lain dibatalkan.');
@@ -841,7 +860,8 @@ function startEconomy(){
     });
     if(so.some(s=>eff[s]==='stim')){STOCKS.forEach(s=>{if(S.price[s]<SECTORS[s].start){S.price[s]++;R.lines[s].push('Stimulus: naik 1 poin (di bawah Harga Awal).')}});R.glob.push('Stimulus Ekonomi: semua saham di bawah Harga Awal naik 1 poin.')}
   }
-  S.newsRes={round:S.round,glob:R.glob,cards:so.map(s=>({sec:s,k:cards[s].k,via:R.via[s]||null,before:before[s],after:val(s),ev:R.ev[s].length?R.ev[s][R.ev[s].length-1]:null,lines:R.lines[s]}))};
+  const restruk=so.some(s=>cards[s].k==='restruk');
+  S.newsRes={round:S.round,glob:R.glob,restruk:restruk?1:0,coins:S.players.map(p=>R.cp[p.id]||null),cards:so.map(s=>({sec:s,k:cards[s].k,via:R.via[s]||null,before:before[s],after:val(s),ev:R.ev[s].length?R.ev[s][R.ev[s].length-1]:null,lines:R.lines[s]}))};
   S.lastNews={};S.newsRes.cards.forEach(c=>S.lastNews[c.sec]={d:c.after-c.before,ev:c.ev});
   S.players.forEach(p=>p.peek={});
   S.phase='news';S.ready={};
@@ -900,18 +920,20 @@ function apply(pid,x){
 // voiK: value the information from Info Bursa, mistake: chance of a careless move, noise: random wobble in judgement.
 const DEF_POL={bias:{},mcMs:900,mcN:0,mcK:4,mcB:1,winK:4,srch:0,sB:1,sD:1,sS:1,roll:1,rel:.5,lead:.6,posK:.5,lam0:0,voiS:1,sellS:.3,dp:0,count:0,voiK:0,adapt:0,noise:.6,mistake:0,risk:0,bidBase:1,bidK:.5,bidCap:.5,bidLate:.5,sellTh:.8,infoV:2.8,rumorK:1,akqK:.3,qbK:.75};
 const BOT_LEVELS={
-  // v0.7 (2026-11-30): every level moved up about one step.
-  // 1 = old Mudah, 2 = old Sedang, 3 = old Sangat Sulit (value tables + card counting + bold bids),
-  // 4 = tries every move and scores the position (search) + a short Monte Carlo check,
-  // 5 = search + a longer Monte Carlo check (plays the best moves and bids to the end many times)
-  1:{name:'Sangat Mudah',mistake:.08,noise:1.6,bidK:.35,bidCap:.4,sellTh:1.5,infoV:2.2},
-  2:{name:'Mudah'},
-  3:{name:'Sedang',dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.25,adapt:1},
-  4:{name:'Sulit',srch:1,sB:0,rel:1,bias:{rumor:-2,akq:1.5},mcN:4,mcK:3,dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.2,adapt:1},
-  5:{name:'Sangat Sulit',srch:1,sB:0,rel:1,bias:{rumor:-2,akq:1.5},mcN:8,mcK:4,dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.1,adapt:1}
+  // v0.8 (2026-12-01): every level moved up one more step (user request).
+  // 1 = old Mudah, 2 = old Sedang (value tables + card counting + bold bids),
+  // 3 = search + short Monte Carlo check, 4 = search + opponent reading + longer Monte Carlo check,
+  // 5 = level 4 + successive halving: 6 best moves, drop the worse half after a few test games, more games for the rest
+  1:{name:'Sangat Mudah'},
+  2:{name:'Mudah',dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.25,adapt:1},
+  3:{name:'Sedang',oppAd:1,srch:1,sB:0,rel:1,bias:{rumor:-2,akq:1.5},mcN:4,mcK:3,dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.2,adapt:1},
+  4:{name:'Sulit',oppAd:1,oppM:1,srch:1,sB:0,rel:1,bias:{rumor:-2,akq:1.5},mcN:16,mcK:4,mcMs:1200,dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.1,adapt:1},
+  5:{name:'Sangat Sulit',oppAd:1,oppM:1,srch:1,sB:0,rel:1,bias:{rumor:-2,akq:1.5},mcSH:[8,12,20],mcK:5,mcN:40,mcMs:1800,dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.1,adapt:1}
 };
 const LEVEL_NAMES={1:'Sangat Mudah',2:'Mudah',3:'Sedang',4:'Sulit',5:'Sangat Sulit'};
-function pol(pid){const p=S.players[pid];return Object.assign({},DEF_POL,p.bp||BOT_LEVELS[p.lvl||3]||{})}
+const POLC=new WeakMap();
+function pol(pid){const p=S.players[pid];const src=p.bp||BOT_LEVELS[p.lvl||3]||BOT_LEVELS[3];let P=POLC.get(src);if(!P){P=Object.freeze(Object.assign({},DEF_POL,src,{__id:++POLC.n}));POLC.set(src,P)}return P}
+POLC.n=0;
 const ECON_COUNT=Object.fromEntries(ECON.map(e=>[e[0],e[3]]));
 const coinOf=k=>k==='div'?1:k==='extra'?-1:0;
 function econDist(pid,P){
@@ -922,13 +944,16 @@ function econDist(pid,P){
   const m={};for(const k in cnt){if(!cnt[k])continue;const key=emove(k)+'|'+coinOf(k);m[key]=(m[key]||0)+cnt[k]/tot}
   return Object.entries(m).map(([key,pr])=>{const [mv,cn]=key.split('|').map(Number);return [mv,cn,pr]});
 }
-function walk(s,i,m){const n=SECTORS[s].ladder.length,st=SECTORS[s].start;let j=i,cr=false,sp=0;const d=Math.sign(m);for(let k=0;k<Math.abs(m);k++){j+=d;if(j<0){cr=true;sp=0;j=st}else if(j>=n){sp++;j=st}}return [j,cr,sp]}
+const WALKC={};
+function walk(s,i,m){const c=WALKC[s]||(WALKC[s]=[]),k=i*32+m+16;return c[k]||(c[k]=walk0(s,i,m))}
+function walk0(s,i,m){const n=SECTORS[s].ladder.length,st=SECTORS[s].start;let j=i,cr=false,sp=0;const d=Math.sign(m);for(let k=0;k<Math.abs(m);k++){j+=d;if(j<0){cr=true;sp=0;j=st}else if(j>=n){sp++;j=st}}return [j,cr,sp]}
 const BC=new Map();
 // Value tables per sector, for every price step: W = value of 1 share now (may still sell), C = expected value if held, PE = expected price.
 function tables(pid){
-  const pk0=S.players[pid].peek||{},seen=S.seen||{};
-  const key=pid+':'+S.gid+':'+S.round+':'+Object.keys(seen).map(k=>k+seen[k]).join()+':'+Object.keys(pk0).map(k=>k+(pk0[k]?pk0[k].k:'')).join();
-  if(BC.has(key))return BC.get(key);if(BC.size>300)BC.clear();
+  const pk0=S.players[pid].peek||{},P0=pol(pid);let ps='';for(const k in pk0)ps+=k+(pk0[k]?pk0[k].k:'');
+  if(S.seenSig==null){const seen=S.seen||{};S.seenSig=Object.keys(seen).sort().map(k=>k+seen[k]).join()}
+  const key=pid+':'+P0.__id+':'+S.gid+':'+S.round+':'+S.seenSig+':'+ps;
+  const hit=BC.get(key);if(hit)return hit;if(BC.size>4000)BC.clear();
   const P=pol(pid),dist=econDist(pid,P),pk=S.players[pid].peek||{},R=Math.max(1,ROUNDS-S.round+1);
   const out={key,P,dist,sec:{}};
   for(const s of STOCKS){
@@ -1064,9 +1089,9 @@ function botSell(pid){
 function simRun(fn){
   const real=S;
   const copy=JSON.parse(JSON.stringify(Object.assign({},S,{log:[],evs:[],deck:[],discard:[]})));
-  const ui={sellType:UI.sellType,infoSel:UI.infoSel,sheet:UI.sheet};
-  SIM++;S=copy;
-  try{return fn()}finally{S=real;SIM--;Object.assign(UI,ui)}
+  const ui={sellType:UI.sellType,infoSel:UI.infoSel,sheet:UI.sheet},R=Math.random;
+  SIM++;S=copy;Math.random=mulberry(4242+SIM);
+  try{return fn()}finally{S=real;SIM--;Math.random=R;Object.assign(UI,ui)}
 }
 function rdEst(T,hold){const a=S.so[1],b=S.so[2];const pe=(T.sec[a].PE[S.price[a]]+T.sec[b].PE[S.price[b]])/2-.4;return hold?pe:Math.max(rdVal(),pe)}
 // expected end value [mean, spread] of player q, using the bot's own value tables T
@@ -1089,8 +1114,18 @@ function posScore(me,P,lam,hold){
   const best=Math.max(...opp),avg=opp.reduce((a,b)=>a+b,0)/opp.length;
   return mine[0]-lam*mine[1]-P.rel*(P.lead*best+(1-P.lead)*avg);
 }
-// fast guess of the rest of the draft: each player keeps the card worth most to them
+// guess of the rest of the draft.
+// oppM (level 5): every player makes their most likely move from THEIR OWN position (their shares, coins,
+// Akuisisi targets, Rumor plans), so the bot sees what opponents want and can block or use it.
+// Opponents' secret Info Bursa cards are removed first: the bot never uses them.
+// Without oppM: each player keeps the share worth most (fast).
 function rollDraft(me){
+  if(tables(me).P.oppM){
+    S.players.forEach(q=>{q.bp=ROLL_DET;q.bot=true;if(q.id!==me)q.peek={}});
+    let g=60;
+    while(S.phase==='draft'&&g-->0){const a=actor();if(a==null)break;botDraft(a)}
+    return;
+  }
   const T=tables(me);let g=40;
   while(S.phase==='draft'&&!S.sub&&g-->0){
     const a=drafter();if(a==null)break;
@@ -1147,6 +1182,16 @@ function searchDraft(me,P,lam,quick){
    uses secret information. Everybody then plays with the simple brain. The same shuffles are used for
    every move (fair comparison). Score = my end total vs the leader/others + a bonus for winning. */
 const ROLL_POL=Object.assign({},DEF_POL,{dp:1,count:1,risk:.3,bidK:1.3,bidCap:.6,bidBase:2,sellTh:.8,infoV:1.5,rumorK:.5,akqK:1,noise:.3,adapt:1});
+const ROLL_DET=Object.assign({},ROLL_POL,{noise:0});
+// opponent bidding style, read from their real (public) past bids: shy, normal or bold
+const ROLL_SHY=Object.assign({},ROLL_POL,{bidBase:1,bidK:.35,bidCap:.4,adapt:0});
+const ROLL_MID=Object.assign({},ROLL_POL,{bidBase:1,bidK:.5,bidCap:.5,adapt:0});
+function oppPol(id){
+  const h=(S.bidHist||[]).map(b=>b[id]).filter(v=>typeof v==='number');
+  if(!h.length)return ROLL_POL;
+  const m=h.reduce((a,b)=>a+b,0)/h.length;
+  return m<=1.5?ROLL_SHY:m<2.6?ROLL_MID:ROLL_POL;
+}
 function mulberry(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function simFull(me,seed,fn){
   const real=S,R=Math.random;
@@ -1158,7 +1203,8 @@ function simFull(me,seed,fn){
     for(const s of STOCKS){const keep=mine[s]?1:0;cnt[s]=S.news[s].length-keep;pool.push(...S.news[s].slice(keep));S.news[s]=S.news[s].slice(0,keep)}
     shuffle(pool);for(const s of STOCKS)S.news[s].push(...pool.splice(0,cnt[s]));
     shuffle(S.deck);
-    S.players.forEach(q=>{q.bp=ROLL_POL;if(q.id!==me)q.peek={};q.bot=true});
+    const ad=pol(me).oppAd;
+    S.players.forEach(q=>{q.bp=(ad&&q.id!==me)?oppPol(q.id):ROLL_POL;if(q.id!==me)q.peek={};q.bot=true});
     return fn();
   }finally{S=real;Math.random=R;SIM--;Object.assign(UI,ui)}
 }
@@ -1181,11 +1227,24 @@ function mcPick(me,P,cands,prep){
   // every move gets the same shuffles; stop early (after at least 3 each) if a slow device runs out of time
   const now=()=>(typeof performance!=='undefined'?performance:Date).now(),t0=now();
   cands.forEach(c=>{c.mc=0;c.mcn=0});
+  const run=(pool,k)=>{for(const c of pool){c.mc+=simFull(me,base+k*7919,()=>prep(c)===false?-1e9:(rollGame(),endScore(me,P)));c.mcn++}};
+  const avg=c=>c.mc/Math.max(1,c.mcn);
+  if(P.mcSH){
+    // successive halving (level 5): a few test games for every move, drop the worse half, more games for the rest
+    let pool=cands.slice(),k=0,out=false;
+    for(const add of P.mcSH){
+      for(let i=0;i<add;i++,k++){if(k>=3&&now()-t0>P.mcMs){out=true;break}run(pool,k)}
+      pool.sort((x,y)=>avg(y)-avg(x));
+      if(out||pool.length<=1)break;
+      pool=pool.slice(0,Math.max(1,Math.ceil(pool.length/2)));
+    }
+    return pool.reduce((b,c)=>!b||avg(c)>avg(b)?c:b,null);
+  }
   for(let k=0;k<P.mcN;k++){
     if(k>=3&&now()-t0>P.mcMs)break;
-    for(const c of cands){c.mc+=simFull(me,base+k*7919,()=>prep(c)===false?-1e9:(rollGame(),endScore(me,P)));c.mcn++}
+    run(cands,k);
   }
-  let best=null;for(const c of cands){c.mc/=Math.max(1,c.mcn);if(!best||c.mc>best.mc)best=c}
+  let best=null;for(const c of cands){if(!best||avg(c)>avg(best))best=c}
   return best;
 }
 function srchDraft(pid,P){
@@ -1224,7 +1283,7 @@ function srchBid(pid,P){
 // sell: try every sector and every amount (also partial sales when playing safe)
 function srchSell(pid,P){
   const lam=riskLam(pid,P);const p=S.players[pid];
-  const hold={};S.order.forEach((id,i)=>{if(i<=S.sell.ptr)hold[id]=1});
+  const hold={};sellOrder().forEach((id,i)=>{if(i<=S.sell.ptr)hold[id]=1});
   let best={t:null,n:0,v:simRun(()=>posScore(pid,P,lam,hold))+P.sellS};
   for(const t of TYPES)for(let n=1;n<=p.sh[t];n++){
     const v=simRun(()=>{const q=S.players[pid];q.coins+=n*tval(t);q.sh[t]-=n;return posScore(pid,P,lam,hold)});
@@ -1359,7 +1418,7 @@ async function connect(code,asHost,resumeS){
   NET.unsub.push(r.onPeers(ch=>asHost?onHostPeers(ch.peers):onClientPeers(ch.peers),e=>{UI.netErr='Koneksi room terputus ('+e.code+').';render()}));
   NET.unsub.push(r.onConnection(c=>{NET.connected=c;renderTop()}));
   if(asHost){
-    if(resumeS){S=resumeS;UI.screen='game';r.presence({app:'sl',host:1,cid:NET.cid,name:myName(),lobby:null});step()}
+    NET.lobbySig='';if(resumeS){S=resumeS;UI.screen='game';r.presence({app:'sl',host:1,cid:NET.cid,name:myName(),lobby:null});step()}
     else{S=null;NET.lobbyBots=[];UI.screen='lobby';hostLobbySync();render()}
   }else{S=null;UI.screen='lobby';r.presence({app:'sl',cid:NET.cid,name:myName()}).catch(()=>{});render()}
   return true;
@@ -1386,7 +1445,9 @@ function lobbySeats(){
 }
 function hostLobbySync(){
   if(!NET.r||!NET.host||S)return;
-  NET.r.presence({app:'sl',host:1,cid:NET.cid,name:myName(),st:null,lobby:{code:NET.code,seats:lobbySeats().map(s=>({n:s.name,b:s.bot?1:0,l:s.lvl||0}))}}).catch(()=>{});
+  const pr={app:'sl',host:1,cid:NET.cid,name:myName(),st:null,lobby:{code:NET.code,seats:lobbySeats().map(s=>({n:s.name,b:s.bot?1:0,l:s.lvl||0}))}};
+  const sig=JSON.stringify(pr);if(sig===NET.lobbySig)return;NET.lobbySig=sig; // unchanged: do not resend (it made the lobby redraw every few seconds)
+  NET.r.presence(pr).catch(()=>{NET.lobbySig=''});
 }
 function onHostPeers(peers){
   if(!S){hostLobbySync();render();return}
@@ -1402,7 +1463,7 @@ function onHostPeers(peers){
   if(changed)step();else render();
 }
 function view(){
-  const v={};for(const k in S)if(!['deck','discard','news'].includes(k))v[k]=S[k];
+  const v={};for(const k in S)if(!['deck','discard','news','seenSig'].includes(k))v[k]=S[k];
   v.econLeft=S.news[S.so[0]].length;
   if(S.phase==='bid'){v.bids={};for(const id in S.bids)v.bids[id]=-1}
   v.log=S.log.slice(-6);v.evs=(S.evs||[]).slice(-6);
@@ -1413,7 +1474,7 @@ function view(){
 }
 function hostSync(){
   if(!NET.r||!NET.host||!S)return;
-  NET.r.presence({st:view(),lobby:null}).catch(e=>{if(e&&e.code==='invalid_argument'){S.log=S.log.slice(-2);NET.r.presence({st:view()}).catch(()=>{})}});
+  NET.lobbySig='';NET.r.presence({st:view(),lobby:null}).catch(e=>{if(e&&e.code==='invalid_argument'){S.log=S.log.slice(-2);NET.r.presence({st:view()}).catch(()=>{})}});
 }
 function sanitize(o,depth){
   if(depth>8)return null;
@@ -1615,7 +1676,7 @@ function reportHTML(){
 /* ================= render ================= */
 const PHASES=[['bid','1 Bidding'],['draft','2 Aksi'],['sell','3 Jual'],['news','4 Ekonomi']];
 const avHTML=(p,extra)=>`<div class="av" style="--pc:${SEAT_COLORS[p.id%SEAT_COLORS.length]}" aria-hidden="true">${esc((p.name||'?').slice(0,1).toUpperCase())}${extra||''}</div>`;
-const ordOf=id=>S.order.indexOf(id)+1;
+const ordOf=id=>(S.phase==='sell'?sellOrder():S.order).indexOf(id)+1;
 const img=(src,alt,w,h,cls)=>`<img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" ${cls?`class="${cls}"`:''} loading="lazy" decoding="async">`;
 const actImg=(c,cls)=>img(IMG.act(c.sec,c.act),`${NAMES[c.sec]} – ${ACTS[c.act].name}`,300,415,cls);
 function renderTop(){$('#top').innerHTML=headerHTML()}
@@ -1826,9 +1887,12 @@ function playHTML(){
         <span class="elab">${NAMES[x.sec]}</span>
         <div class="ecard${ea}">${img(IMG.eco(shown),EDEF[shown].name,300,415)}<div class="back eco"><img src="${IMG.logo}" alt="" width="104" height="30"></div></div>
         <span class="eres">${x.before} → ${x.after}${x.ev?` <span class="${x.ev==='crash'?'c':'s'}">${x.ev==='crash'?'CRASH':'SPLIT'}</span>`:''}</span>
-        ${x.via?`<span class="eln">Kartu asli: ${d.name} (ditukar)</span>`:''}${x.lines.map(l=>`<span class="eln">${esc(l)}</span>`).join('')}</div>`}).join('');
+        ${r.restruk&&x.k!=='restruk'?`<span class="eln batal">DIBATALKAN oleh Restrukturisasi</span>`:''}${x.via?`<span class="eln">Kartu asli: ${d.name} (ditukar)</span>`:''}${x.lines.map(l=>`<span class="eln">${esc(l)}</span>`).join('')}</div>`}).join('');
       const last=S.round>=ROUNDS;
-      return phead(`Fase Ekonomi · ronde ${r.round}`)+`<div class="econrow">${cards}</div>${r.glob.map(g=>`<p class="glob">${esc(g)}</p>`).join('')}`+readyBtn(last?'Lihat hasil akhir':`Lanjut ke ronde ${S.round+1}`);
+      const fmt=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
+      const coinRows=(r.coins||[]).map((c,pid)=>{if(!c||!S.players[pid])return '';const parts=Object.entries(c);const tot=parts.reduce((a,[,n])=>a+n,0);
+        return `<li><b>${esc(S.players[pid].name)}</b> ${fmt(tot)||'0'} koin <span class="sub">(${parts.map(([k,n])=>`${k} ${fmt(n)}`).join(', ')})</span></li>`}).join('');
+      return phead(`Fase Ekonomi · ronde ${r.round}`)+`<div class="econrow">${cards}</div>${r.glob.map(g=>`<p class="glob">${esc(g)}</p>`).join('')}${coinRows?`<ul class="coinsum"><li class="h">Koin dari Kartu Ekonomi ronde ini:</li>${coinRows}</ul>`:''}`+readyBtn(last?'Lihat hasil akhir':`Lanjut ke ronde ${S.round+1}`);
     }
     case 'end':{
       recordGame();const res=results();const w=res[0];
@@ -1954,6 +2018,9 @@ function renderOverlay(){
   if(UI.kbd){const f=ov.querySelector('[data-autofocus]')||ov.querySelector('button:not(:disabled)');if(f)f.focus({preventScroll:true})}
 }
 function render(){
+  const ae=document.activeElement;
+  if(UI.screen==='lobby'&&ae&&ae.tagName==='SELECT'){UI.renderLater=true;return} // keep an open level menu open
+  UI.renderLater=false;
   renderTop();
   const scr=UI.screen==='game'&&S?gameHTML():UI.screen==='lobby'?lobbyHTML():menuHTML();
   const rects={};document.querySelectorAll&&document.querySelectorAll('.gcard[data-uid]').forEach(e=>{rects[e.dataset.uid]=e.getBoundingClientRect()});
@@ -2194,7 +2261,9 @@ document.addEventListener('change',e=>{
   if(t.dataset.lvl!==undefined&&CFG.seats[+t.dataset.lvl]){CFG.seats[+t.dataset.lvl].lvl=v;saveCfg()}
   else if(t.dataset.botlvl!==undefined){const b=NET.lobbyBots.find(x=>x.name===t.dataset.botlvl);if(b){b.lvl=v;hostLobbySync();render()}}
   else if(t.dataset.newlvl!==undefined){UI.newLvl=v}
+  if(UI.renderLater)setTimeout(()=>{if(document.activeElement===t)t.blur();render()},0);
 });
+document.addEventListener('focusout',e=>{if(e.target&&e.target.tagName==='SELECT'&&UI.renderLater)setTimeout(render,0)});
 document.addEventListener('input',e=>{
   const t=e.target;if(!t||!t.dataset)return;
   if(t.dataset.seat!==undefined){CFG.seats[+t.dataset.seat].name=t.value;saveCfg()}
