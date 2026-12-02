@@ -700,7 +700,14 @@ function actor(){
   if(S.phase==='sell')return sellOrder()[S.sell.ptr];
   return null;
 }
+// Minimum bid is 1. With 0 coins the Kartu Utang is taken automatically (like Trading Fee).
+// Only a player with 0 coins whose Kartu Utang is already used bids 0 (they cannot pay 1).
+const bidMax=p=>p.coins>0?p.coins:(p.loan?0:LOAN_GET);
+const bidMin=p=>bidMax(p)>0?1:0;
 function placeBid(pid,amt){
+  const p=S.players[pid];
+  if(p.coins<1&&!p.loan){note(`${p.name} kehabisan koin; bidding minimal 1, jadi otomatis mengambil Kartu Utang.`,p,'bad');takeLoan(pid)}
+  amt=clamp(Math.floor(+amt)||0,p.coins>0?1:0,p.coins);
   S.bids[pid]=amt;
   if(!S.players[pid].bot)UI.revealedTo=null;
   if(S.order.every(id=>S.bids[id]!==undefined))resolveBids();
@@ -896,8 +903,7 @@ function apply(pid,x){
     case 'bid':{
       if(S.phase!=='bid'||S.bids[pid]!==undefined)return false;
       if(!S.online&&!turn)return false;
-      const min=p.coins>0?1:0;const v=clamp(Math.floor(+x.v)||0,min,p.coins);
-      placeBid(pid,v);return true;
+      placeBid(pid,x.v);return true;
     }
     case 'keep':if(S.phase!=='draft'||!turn||S.sub||!S.market.some(c=>c.uid===x.id))return false;doKeep(pid,x.id);return true;
     case 'use':{if(S.phase!=='draft'||!turn||S.sub)return false;const c=S.market.find(c=>c.uid===x.id);if(!c||actBlock(pid,c))return false;doUse(pid,c.uid);return true}
@@ -1027,7 +1033,7 @@ function actValue(pid,c){
   return 0;
 }
 function botBid(pid){
-  const P=pol(pid),p=S.players[pid];if(p.coins<=0)return 0;
+  const P=pol(pid),p=S.players[pid];if(p.coins<=0)return p.loan?0:1;
   if(Math.random()<P.mistake)return clamp(1+rnd(3),1,p.coins);
   if(P.srch&&P.sB)return srchBid(pid,P);
   const vals=S.market.map(c=>Math.max(keepVal(pid,c),actValue(pid,c))).sort((a,b)=>b-a);
@@ -1828,9 +1834,10 @@ const TIPS={
 };
 const phead=(title)=>`<div class="phead"><h2>${title}</h2>${pending()?'<p class="pending">Mengirim ke host…</p>':''}</div>${PREF.tips&&TIPS[S.phase]?`<p class="tip">${TIPS[S.phase]}</p>`:''}`;
 function bidBox(p){
-  const min=p.coins>0?1:0;UI.bid=clamp(UI.bid,min,p.coins);
-  return `<div class="prompt hl bidp"><h3>Kepalan tanganmu, ${esc(p.name)}</h3><p class="sub">Koinmu ${p.coins}. ${p.coins>0?'Minimal 1 koin.':'Koinmu habis: ambil Kartu Utang atau bidding 0.'} Seri: Kartu Urutan lebih kecil di ronde lalu menang.</p>
-    <div class="fist"><button class="coinbtn" data-do="bid-dec" aria-label="Kurangi" ${UI.bid<=min?'disabled':''}>−</button><output class="bidv" aria-live="polite">${UI.bid}</output><button class="coinbtn" data-do="bid-inc" aria-label="Tambah" ${UI.bid>=p.coins?'disabled':''}>+</button></div>
+  const min=bidMin(p),max=bidMax(p);UI.bid=clamp(UI.bid,min,max);
+  const why=p.coins>0?'Minimal 1 koin.':!p.loan?`Koinmu habis. Bidding minimal 1, jadi Kartu Utang otomatis diambil (+${LOAN_GET} sekarang, −${LOAN_BACK} di akhir).`:'Koinmu habis dan Kartu Utang sudah dipakai, jadi kamu bidding 0.';
+  return `<div class="prompt hl bidp"><h3>Kepalan tanganmu, ${esc(p.name)}</h3><p class="sub">Koinmu ${p.coins}. ${why} Seri: Kartu Urutan lebih kecil di ronde lalu menang.</p>
+    <div class="fist"><button class="coinbtn" data-do="bid-dec" aria-label="Kurangi" ${UI.bid<=min?'disabled':''}>−</button><output class="bidv" aria-live="polite">${UI.bid}</output><button class="coinbtn" data-do="bid-inc" aria-label="Tambah" ${UI.bid>=max?'disabled':''}>+</button></div>
     <div class="row c"><button class="btn gold big" data-do="bid-lock" data-autofocus ${pending()?'disabled':''}>Buka tangan: ${UI.bid} koin</button></div></div>`;
 }
 function readyBtn(label){
@@ -2283,8 +2290,8 @@ document.addEventListener('keydown',e=>{
     const me=S.online?mySeat():actor();if(me==null||me<0||S.players[me].bot||S.bids[me]!==undefined)return;
     if(!S.online&&humans()>=2&&UI.revealedTo!==me)return;
     const p=S.players[me];
-    if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();UI.bid=Math.min(UI.bid+1,p.coins);render()}
-    if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();UI.bid=Math.max(UI.bid-1,p.coins>0?1:0);render()}
+    if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();UI.bid=Math.min(UI.bid+1,bidMax(p));render()}
+    if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();UI.bid=Math.max(UI.bid-1,bidMin(p));render()}
   }
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&UI.screen==='game'&&S&&!S.online&&S.phase!=='end'&&!UI.paused)pause()});
