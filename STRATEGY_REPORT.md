@@ -141,3 +141,82 @@ we used mostly "white hat" drivers (progress, meaning, feedback) and avoided pre
 - Bot strength was measured against bots, not people. Human players may find different levels hard.
 - In 3 of 3,600 simulated table deals, the cards left in the deck could not meet the colour/action limit.
   The game then uses the remaining cards so it never gets stuck.
+
+## 7. Grid search 2 (2026-12-04, minimum bid 1)
+
+Method: 500 random play styles (simple bots without search), 120 games each against level 2 and level 1 tables;
+then the best 31 styles, 600 games each (400 vs level 2, 200 vs level 1). Fair win rate 25%.
+
+What mattered most (stage 1 averages over 500 styles, margin = coins ahead of the table average):
+
+| Setting | Bad | Good |
+|---|---|---|
+| Bid boldness (bidK) | 0.3: −10.6 coins | 1.3: −2.4 (best); 1.8 too bold: −4.2 |
+| Base bid | 1 coin: −8.0 | 2–3 coins: −3.8 / −3.2 |
+| Max bid share of coins | 40%: −7.0 | 80%: −3.4 |
+| Caution about price swings (risk) | 0.6: −6.6 | 0: −3.5 |
+| Quickbuy value | high (1.0): −8.2 | low (0.5): −3.0 |
+| Info Bursa value, Akuisisi value, sell threshold | almost no effect | |
+
+Stage 2 (600 games each): the best style made +4.5 coins and won 31–33%; the current level 2 brain made +3.6 and won 33%.
+So the current simple brain is already close to the best a simple brain can do (about 1 coin per game left).
+Two styles stood out:
+- Bold and steady (base 2, boldness 1.3, max 80%, no risk caution, does not copy opponents' bids):
+  36% wins against level 2 tables but only 26% against shy level 1 tables (it overpays against shy bidders).
+- Adaptive (caps its bid near the opponents' recent top bid): 40–49% against level 1 tables, about 25–27% against level 2.
+
+Lessons for players:
+1. Bidding decides most games. Bid at least 2 when one card on the table is clearly better; never bid only the minimum every round.
+2. Do not bid more than about 60–80% of your coins.
+3. Watch the other players' past bids: against shy bidders, bid just above their usual top bid; against bold bidders, do not try to outbid them every round.
+4. Do not overvalue Quickbuy; two average shares are often worth less than one good card plus a good turn order.
+5. Do not sell too early just to avoid risk: on average, holding through normal price swings pays.
+
+## 8. Grid search 3: the best way to play (2026-12-05, minimum bid 1)
+
+Method: 600 random play styles including new choices (concentrate vs spread, Reksa Dana preference, taking the
+Kartu Utang on purpose, bid size by round, using actions more, selling in the last round), 120 games each;
+best 31 × 600 games; then the winner and 23 one-step changes around it × 1,200 games (800 vs level 2, 400 vs level 1).
+
+Best style found (wins 38.6% overall, +6.1 coins; 46% against level 2 tables; the current level 2 brain: 30.9%, +2.7):
+- Base bid 3 coins every round, plus about 1 coin for each coin the best card is worth more than an average card.
+- Bid 1.5× bigger in rounds 1–2 and only half as much extra in the last round. Never more than 60% of your coins.
+- Do not simply copy the opponents' recent top bid (against bold bidders this loses: 27.7% instead of 38.6%).
+- Keep some caution about crashes (risk 0.3): both less (0.15) and more (0.45) were worse.
+- Sell when the sale price beats the expected hold value by about 1 coin (selling more eagerly or later were both worse).
+- Prefer an action card when it is about as good as keeping a share.
+
+Most sensitive settings (one step away from the best): base bid 2 or 4 (26.7% each, versus 38.6%), copying opponents'
+bids (27.7%), bidding 2× in early rounds (33.5%), boldness 0.8 (33.6%).
+Choices that did not help: concentrating in one sector (strong concentration −2.6 coins), taking the Kartu Utang on purpose,
+preferring Reksa Dana, selling everything in the last round.
+
+Limit: this style is tuned against level 2-like opponents. Against shy bidders (level 1) it wins only 24%; there the
+"copy the opponents' top bid +1" style wins about 38–40%. The best play still depends on who you play against.
+
+## 9. Agile bidding (2026-12-05)
+
+Agile bidder: guesses each opponent's bid from their last 3 bids (latest counts most) and their coins, values each
+turn position from the cards on the table, and picks the bid with the best expected position value minus its cost.
+
+Against fixed tables (1,200 games each, fair 25%):
+
+| Bidder | vs level 2 tables | vs level 1 tables |
+|---|---|---|
+| Fixed formula (grid search 3 best) | 45.9% | 24.0% |
+| Agile only (best cost setting) | 29.4% | 37.0% |
+| Blend 25% agile | 47.6% | 29.0% |
+| Blend 75% agile | 38.9% | 40.8% |
+
+At a mixed table with all 5 levels (200 games, points per game, 1st = 5 ... 5th = 1):
+
+| Level | Before (v0.8, min bid 1) | 75% agile + grid style | 25% agile + old bid style (kept) |
+|---|---|---|---|
+| 5 | 3.54 | 3.42 | 3.72 |
+| 4 | 3.60 | 3.52 | 3.71 |
+| 3 | 3.44 | 3.10 | 3.48 |
+| 2 | 2.52 | 2.87 | 2.35 |
+| 1 | 1.89 | 2.09 | 1.73 |
+
+Lesson: a style tuned against one kind of table can fail at a mixed table. The kept version (levels 3–5: the old
+tuned bid formula blended with 25% agile bidding) made the top levels stronger and widened the gap to levels 1–2.
