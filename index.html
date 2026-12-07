@@ -678,10 +678,7 @@ body[data-cloth="malam"] .play .phead h2,body[data-cloth="malam"] .play>.tip{col
 @media (orientation:landscape) and (max-height:540px) and (min-width:560px){.me{background:var(--grain),var(--color-paper)}}
 
 /* bigger action cards on a roomy screen, so the table is the picture */
-@media (min-width:1100px) and (min-height:760px){
-  .market .gcard{width:clamp(124px,11.5vw,178px)}
-  .play{min-height:0}
-}
+/* (card sizes on the table are set in the card-game table block below) */
 
 /* ---------- home: who you are, one way in, the journey ---------- */
 .home{display:grid;gap:var(--space-lg);grid-template-columns:minmax(0,1fr);align-items:center;padding-block:var(--space-lg) var(--space-md)}
@@ -770,6 +767,18 @@ body[data-cloth="malam"] .play .phead h2,body[data-cloth="malam"] .play>.tip{col
   .play .phead h2,.play>.tip,.play>.tip b{color:var(--color-paper)}
   .play .prompt,.play .prompt .sub{color:var(--color-ink)}
   .me{grid-area:me;position:relative;z-index:1}
+  /* sizes: the Action Cards always sit in ONE row, sized from the screen height; with many cards they overlap like a hand */
+  .play{--cardh:clamp(112px,21vh,212px);overflow:visible}
+  .play>.market{flex:1 1 0;flex-wrap:nowrap!important;overflow:visible!important;justify-content:center;align-items:flex-start;padding:var(--space-xs) var(--space-2xs) var(--space-sm)}
+  .play>.prompt{flex:0 0 290px}
+  .market .gcard{--cw:calc(var(--cardh) * .723);height:var(--cardh);width:var(--cw);aspect-ratio:auto;flex:none}
+  .market .gcard img{width:100%;height:100%;object-fit:contain}
+  .market .gcard+.gcard{margin-left:min(var(--space-sm),calc((100% - var(--n,5) * var(--cw)) / (var(--n,5) - 1)))}
+  .me .hc img{height:clamp(96px,15vh,168px);width:auto}
+  .me .hc{margin-left:-18px}.me .hc:first-child{margin-left:0}
+  .mecard{padding:var(--space-xs) var(--space-md) var(--space-xs) var(--space-xs);gap:var(--space-sm)}
+  .mecard .av{width:56px;height:56px;font-size:1.4rem}
+  .opp .av{width:52px;height:52px}
   .feed{display:none}
   .tbl.feed-open .feed{display:flex;position:fixed;right:var(--space-md);top:72px;bottom:var(--space-md);width:300px;z-index:40}
   .feedbtn{display:inline-flex}
@@ -2185,7 +2194,7 @@ function rdHTML(){
 function marketHTML(mode){
   if(!S.market.length)return '<p class="sub">Tidak ada Kartu Aksi di meja.</p>';
   const me=myTurn();
-  return `<div class="market">${S.market.map((c,i)=>{
+  return `<div class="market" style="--n:${S.market.length}">${S.market.map((c,i)=>{
     const click=!!mode&&!pending();
     const fee=c.act==='tf'&&me!=null?`<span class="fee">Bayar ${tfFee(me,c)}</span>`:'';
     const nw=UI.dealHidden&&UI.dealHidden.has(c.uid)?'" style="visibility:hidden':'';
