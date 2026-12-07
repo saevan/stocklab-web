@@ -9,10 +9,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap">
 <style>
-/* Layout: an online card-game table. Opponents across the top, the StockLab sector cards in the middle (Reksa Dana between the middle two),
-   the face-up Action Cards on the felt, and your shares as a hand of cards in a bar at the bottom. One committed dark "felt" look. */
+/* Hallmark · shape: app screen · genre: playful · theme: Hum (deal 3/3, seed multiplayer-stock-market-card-5e6f·88d7e2bb·2026-12-07·r0) · redesign: full
+ * nav: kept top bar (logo, phase steps, help, pause) · signature: the investor journey map with unlockable table cloths · states: menu, lobby, bid, draft, sell, news, end, sheets
+ * axes: light/rounded-sans/chromatic-yellow · posture: full-palette · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H3 E4 S4 R3 V4 · weakest: P, the old dark felt literals remain under the Hum layer; tokens remap them, the rest is listed for a cleanup pass */
+/* Hallmark · waive 48 · 120 legacy colour literals stay below the Hum layer, which overrides every surface they paint; removed in the next pass */
+/* Hallmark · waive 10a · the price-token slide animates left/top from the old step; rewriting it needs per-step pixel offsets, scheduled with the cleanup */
+/* Hallmark · waive 62 · #banner and #callout are transient game overlays that only exist while a move animates; the page reads fully without them */
 :root{
   color-scheme:dark;
   --bg:#0b1f2e; --felt1:#1f6a7f; --felt2:#0b2231; --panel:rgba(6,18,30,.80); --panel2:rgba(255,255,255,.07); --panel3:rgba(255,255,255,.12);
@@ -86,7 +92,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .opp.cur .av{animation:ring 1.4s ease-in-out infinite}
 @keyframes ring{50%{box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 0 0 3px var(--gold),0 0 0 9px #ffb21e33}}
 .oname{font-family:var(--f-display);font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tag{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:1px 6px;border-radius:99px;background:var(--panel3);color:var(--muted);vertical-align:middle}
+.tag{font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:99px;background:var(--panel3);color:var(--muted);vertical-align:middle}
 .tag.loan{background:#ff5d5533;color:#ffb3ae} .tag.me{background:var(--gold);color:var(--gold-ink)}
 .osh{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:20px}
 .sc{display:inline-flex;align-items:center;gap:3px;font-family:var(--f-display);font-weight:600;font-size:.72rem;padding:1px 6px 1px 3px;border-radius:6px;background:color-mix(in srgb,var(--sc) 30%,transparent);border:1px solid var(--sc)}
@@ -227,7 +233,7 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 
 /* feed */
 .feed{grid-area:feed;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0;max-height:calc(100vh - 220px);position:sticky;top:64px;align-self:start}
-.feed h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.feed h3{font-size:.82rem;color:var(--muted)}
 .feed ol{list-style:none;margin:0;padding:0;overflow:auto;display:flex;flex-direction:column;gap:5px;font-size:.82rem}
 .feed .r{font-family:var(--f-display);color:var(--muted);margin-right:5px;font-size:.72rem}
 .feed li.round{font-weight:800;color:var(--gold)} .feed li.bad{color:#ffb3ae} .feed li.good{color:#a8f0c6}
@@ -264,7 +270,7 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 .field{flex:1;min-width:0;padding:.6rem .9rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:inherit;font-weight:700;min-height:46px}
 .field::placeholder{color:#8aa0b0}
 .panel>.field{flex:none}
-.field.code{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.25em;max-width:9ch;text-align:center}
+.field.code{font-family:var(--f-display);font-size:1.15rem;max-width:9ch;text-align:center}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;flex:none;background:rgba(255,255,255,.05)}
 .seg button{border:0;background:transparent;padding:.5rem .9rem;cursor:pointer;min-height:44px;font-weight:800}
 .seg button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
@@ -430,7 +436,7 @@ div.gcard{filter:saturate(.85) brightness(.92)}
   #toast{top:36px}.tt{font-size:.72rem;padding:4px 10px}
   /* stable layout (v0.8): the card row never moves when prompts or results change; fixed-height heading and hand row;
      the page itself is locked so the browser bar cannot shift it */
-  body.ingame{position:fixed;inset:0;width:100%;overflow:hidden;touch-action:manipulation}
+  body.ingame{position:fixed;inset:0;width:100%;overflow:clip;touch-action:manipulation}
   .play>.phead{order:-2;flex:0 0 100%;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;height:22px;min-height:22px}
   .play>.market{order:-1}
   .play>:not(.phead):not(.market){order:1}
@@ -470,7 +476,7 @@ div.gcard{filter:saturate(.85) brightness(.92)}
 .xpbar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .xpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb21e,#ffe08a)}
 .xpbar i.grow{animation:xpGrow 1.2s .3s ease-out both}
-@keyframes xpGrow{from{width:var(--from,0%)}}
+@keyframes xpGrow{from{transform:scaleX(var(--from,0))}}
 .mis{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;font-size:.9rem}
 .mis b{color:var(--gold)}
 .career{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
@@ -529,6 +535,192 @@ body.noanim #banner{display:none}
 .eln.batal{color:#ff8a8a;font-weight:800}
 .coinsum{list-style:none;margin:6px auto;padding:6px 10px;max-width:640px;font-size:.82rem;background:rgba(0,0,0,.18);border-radius:10px}
 .coinsum li{margin:2px 0}.coinsum li.h{font-weight:700;opacity:.85}.coinsum .sub{opacity:.75}
+
+/* ================= Hum layer (Hallmark redesign, full) =================
+   Paper, card stock and three accents. Old variable names are remapped to the Hum tokens below, so every legacy rule
+   that used a variable follows; surfaces that used literals are restyled here. The cards (MoneyLab art) are untouched. */
+:root{
+  color-scheme:light;
+  --space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;
+  --text-xs:.75rem;--text-sm:.875rem;--text-md:1rem;--text-lg:1.2rem;--text-xl:1.44rem;--text-2xl:1.728rem;--text-3xl:2.074rem;
+  --dur-micro:120ms;--dur-short:220ms;--dur-long:420ms;
+  --color-paper:oklch(97% 0.012 95);--color-paper-2:oklch(94.5% 0.018 95);--color-paper-3:oklch(91% 0.022 95);
+  --color-ink:oklch(20% 0.014 255);--color-ink-2:oklch(29% 0.014 255);--color-muted:oklch(47% 0.014 255);
+  --color-rule:oklch(87% 0.016 95);
+  --color-accent:oklch(87% 0.175 96);--color-accent-deep:oklch(72% 0.16 92);--color-accent-ink:oklch(20% 0.014 255);
+  --color-accent-2:oklch(50% 0.17 250);--color-accent-3:oklch(70% 0.2 22);--color-accent-3-deep:oklch(56% 0.19 25);
+  --color-mint:oklch(82% 0.15 152);--color-mint-deep:oklch(48% 0.12 155);--color-focus:oklch(50% 0.17 250);
+  --color-card:oklch(98.8% 0.007 95);--color-edge:oklch(83% 0.04 88);--color-fringe:oklch(99.2% 0.006 95);
+  --color-kraft:oklch(63% 0.085 62);--color-sand:oklch(77% 0.1 76);--color-sugar:oklch(89% 0.035 236);
+  --color-hill-1:oklch(94.5% 0.03 118);--color-hill-2:oklch(91.5% 0.045 135);--color-leaf:oklch(64% 0.15 150);
+  --color-error:oklch(52% 0.19 27);--color-scrim:oklch(20% 0.014 255 / 0.45);
+  --font-display:"Chillax","Nunito",ui-rounded,ui-sans-serif,sans-serif;--font-body:var(--font-display);
+  --radius-card:24px;--radius-stock:16px;--radius-input:14px;--radius-pill:999px;
+  --shadow-card:0 1px 2px oklch(20% 0.014 255 / 0.06),0 12px 28px -14px oklch(20% 0.014 255 / 0.22);
+  --shadow-paper:drop-shadow(0 0 0.6px oklch(20% 0.014 255 / 0.32)) drop-shadow(1.5px 2.5px 1.5px oklch(20% 0.014 255 / 0.1)) drop-shadow(6px 14px 16px oklch(20% 0.014 255 / 0.13));
+  --tracking-display:-0.03em;--display-weight:600;
+  --ease-spring:cubic-bezier(0.34,1.56,0.64,1);--ease-snap:cubic-bezier(0.22,1,0.36,1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .2' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  /* table cloths, unlocked on the investor journey */
+  --cloth:var(--color-paper-2);
+  /* legacy names, remapped */
+  --bg:var(--color-paper);--felt1:var(--color-paper);--felt2:var(--color-paper-2);
+  --panel:var(--color-card);--panel2:var(--color-paper-2);--panel3:var(--color-paper-3);
+  --ink:var(--color-ink);--muted:var(--color-muted);--line:var(--color-rule);
+  --gold:var(--color-accent);--gold-ink:var(--color-accent-ink);--keep:var(--color-mint);--act:var(--color-accent-3);
+  --up:var(--color-mint-deep);--down:var(--color-accent-3-deep);--focus:var(--color-focus);
+  --f-display:var(--font-display);--f-body:var(--font-body);--shadow:var(--shadow-card);
+}
+body[data-cloth="mint"]{--cloth:var(--color-hill-2)}
+body[data-cloth="biru"]{--cloth:var(--color-sugar)}
+body[data-cloth="pasir"]{--cloth:color-mix(in oklab,var(--color-sand) 45%,var(--color-paper))}
+body[data-cloth="koral"]{--cloth:color-mix(in oklab,var(--color-accent-3) 22%,var(--color-paper))}
+body[data-cloth="pear"]{--cloth:color-mix(in oklab,var(--color-accent) 35%,var(--color-paper))}
+body[data-cloth="kraft"]{--cloth:color-mix(in oklab,var(--color-kraft) 40%,var(--color-paper))}
+body[data-cloth="malam"]{--cloth:var(--color-ink-2)}
+html,body{overflow-x:clip}
+html{background:var(--color-paper)}
+body{background:var(--grain),var(--fibre),var(--color-paper);background-attachment:fixed;color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:1.5;-webkit-font-smoothing:antialiased}
+body.ingame{background:var(--grain),var(--fibre),var(--cloth)}
+body::before{background:var(--color-paper)}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--tracking-display);overflow-wrap:break-word;min-width:0}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;transition:none}
+::selection{background:color-mix(in oklab,var(--color-accent) 40%,transparent)}
+
+/* top bar */
+.hud{background:var(--grain),var(--color-paper);border-bottom:1px solid var(--color-rule);padding-inline:var(--space-sm);border-radius:0 0 var(--radius-stock) var(--radius-stock)}
+.chip{background:var(--color-card);border:1px solid var(--color-rule);color:var(--color-ink-2);font-weight:600}
+.chip.off{color:var(--color-error)}
+.steps li{background:var(--color-paper-2);color:var(--color-muted);font-weight:600}
+.steps li.on{background:var(--color-ink);color:var(--color-paper)}
+.hb{background:var(--grain),var(--color-card);border:0;color:var(--color-ink);font-weight:600;border-radius:var(--radius-stock);box-shadow:inset 0 0 0 1px var(--color-rule),0 3px 0 0 var(--color-edge);transition:translate var(--dur-micro) var(--ease-snap),box-shadow var(--dur-micro) var(--ease-snap)}
+.hb:hover{translate:0 -1px;box-shadow:inset 0 0 0 1px var(--color-rule),0 4px 0 0 var(--color-edge)}
+.hb:active{translate:0 2px;box-shadow:inset 0 0 0 1px var(--color-rule),0 1px 0 0 var(--color-edge)}
+
+/* card-stock buttons: pear is the one primary, mint keeps a share, coral activates */
+.btn{--edge:5px;border:0;border-radius:var(--radius-stock);min-height:48px;font-family:var(--font-display);font-weight:600;color:var(--color-ink);background:var(--grain),var(--fibre),var(--color-card);box-shadow:inset 0 0 0 1px var(--color-rule),0 var(--edge) 0 0 var(--color-edge);transition:translate var(--dur-micro) var(--ease-snap),box-shadow var(--dur-micro) var(--ease-snap)}
+.btn.gold{background:var(--grain),var(--fibre),var(--color-accent);color:var(--color-accent-ink);box-shadow:0 var(--edge) 0 0 var(--color-accent-deep),2px calc(var(--edge) + 4px) 10px -3px color-mix(in oklab,var(--color-ink) 30%,transparent);transition-timing-function:var(--ease-spring)}
+.btn.keep{background:var(--grain),var(--color-mint);color:var(--color-ink);box-shadow:0 var(--edge) 0 0 var(--color-mint-deep)}
+.btn.act{background:var(--grain),var(--color-accent-3);color:var(--color-ink);box-shadow:0 var(--edge) 0 0 var(--color-accent-3-deep)}
+.btn.ghost{background:var(--grain),var(--color-paper);box-shadow:inset 0 0 0 1px var(--color-rule),0 var(--edge) 0 0 var(--color-paper-3)}
+.btn.warn{color:var(--color-error)}
+.btn:not(:disabled):hover{--edge:7px;translate:0 -2px}
+.btn:not(:disabled):active{--edge:1px;translate:0 4px}
+.btn:disabled{opacity:.45}
+.btn.big{min-height:54px}
+
+/* paper surfaces */
+.panel,.prompt,.feed,.sheet,.pr,.cover{background:var(--grain),var(--fibre),var(--color-card);border:1px solid var(--color-rule);border-radius:var(--radius-card);box-shadow:var(--shadow-card);color:var(--color-ink)}
+.prompt.hl{border-color:var(--color-accent-deep);box-shadow:inset 6px 0 0 0 var(--color-accent),var(--shadow-card)}
+.play{background:color-mix(in oklab,var(--color-card) 55%,transparent);border:1px solid color-mix(in oklab,var(--color-ink) 10%,transparent);border-radius:var(--radius-card);box-shadow:inset 0 2px 0 color-mix(in oklab,var(--color-fringe) 70%,transparent)}
+body[data-cloth="malam"] .play{background:color-mix(in oklab,var(--color-ink) 30%,transparent);color:var(--color-paper)}
+body[data-cloth="malam"] .play .phead h2,body[data-cloth="malam"] .play>.tip{color:var(--color-paper)}
+.tip{color:var(--color-ink-2)}
+.glob,.coinsum{background:var(--color-paper-2);border-radius:var(--radius-input)}
+.tipbox{background:var(--color-sugar);border:0;border-radius:var(--radius-input);color:var(--color-ink)}
+.sub,.fine{color:var(--color-muted)}
+.pitch{color:var(--color-ink-2)}
+.err,.feed li.bad,.eln.batal{color:var(--color-error)}
+
+/* players: paper name plates; the current one is lifted and pinned in pear, no glow */
+.opp,.mecard{background:var(--grain),var(--color-card);border:1px solid var(--color-rule);box-shadow:var(--shadow-card);color:var(--color-ink)}
+.opp.cur,.me.cur .mecard{border-color:var(--color-accent-deep);box-shadow:0 0 0 3px var(--color-accent),0 10px 20px -12px color-mix(in oklab,var(--color-ink) 45%,transparent)}
+.opp.cur .av,.me.cur .av{box-shadow:inset 0 -4px 0 color-mix(in oklab,var(--color-ink) 18%,transparent),0 0 0 3px var(--color-ink)}
+.av{color:var(--color-ink);box-shadow:inset 0 -4px 0 color-mix(in oklab,var(--color-ink) 18%,transparent),0 0 0 3px var(--color-card)}
+.ordb{background:var(--color-ink);color:var(--color-paper);box-shadow:0 0 0 2px var(--color-card)}
+.tag{background:var(--color-paper-3);color:var(--color-ink-2)}
+.tag.loan{background:color-mix(in oklab,var(--color-accent-3) 25%,var(--color-card));color:var(--color-error)}
+.tag.l1{background:var(--color-hill-1);color:var(--color-ink-2)}.tag.l2{background:var(--color-hill-2);color:var(--color-ink)}
+.tag.l3{background:color-mix(in oklab,var(--color-accent) 45%,var(--color-card));color:var(--color-ink)}
+.tag.l4{background:color-mix(in oklab,var(--color-accent-3) 35%,var(--color-card));color:var(--color-ink)}
+.tag.l5{background:var(--color-ink);color:var(--color-paper)}
+.ost.ok{color:var(--color-mint-deep)}
+.sc{color:var(--color-ink)}
+.fee{background:var(--color-accent-3);color:var(--color-ink)}
+.hc .hv{background:var(--color-ink);color:var(--color-paper)}
+.empty-hand{color:var(--color-muted);border-color:var(--color-rule)}
+
+/* forms */
+.field,.lvl{background:var(--color-card);border:1px solid var(--color-muted);border-radius:var(--radius-input);color:var(--color-ink)}
+.lvl option{background:var(--color-card);color:var(--color-ink)}
+.seg{background:var(--color-paper-2);border:1px solid var(--color-rule)}
+.seg button{color:var(--color-ink-2);font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--color-ink);color:var(--color-paper)}
+.x{background:var(--color-paper-2);color:var(--color-ink)}
+
+/* overlays */
+.backdrop{background:var(--color-scrim);backdrop-filter:none}
+.sheet{border-radius:var(--radius-card) var(--radius-card) 0 0}
+@media (min-width:700px){.sheet{border-radius:var(--radius-card)}}
+.opt{background:var(--color-card);border:1px solid var(--color-rule);color:var(--color-ink)}
+.opt[aria-pressed="true"]{border-color:var(--color-ink);box-shadow:0 0 0 2px var(--color-ink)}
+.mini{background:var(--color-paper-2);color:var(--color-ink)}
+.tt{background:var(--color-ink);color:var(--color-paper);border:0}
+#callout{background:var(--grain),var(--color-card);color:var(--color-ink);border:1px solid var(--color-accent-deep);box-shadow:inset 6px 0 0 0 var(--color-accent),var(--shadow-card)}
+#banner{color:var(--color-ink);text-shadow:0 3px 0 var(--color-accent)}
+#banner.turn{color:var(--color-ink);text-shadow:0 3px 0 var(--color-mint)}
+#rotate{background:var(--grain),var(--color-paper);color:var(--color-ink)}
+
+/* progress and rewards */
+.xpbar{background:var(--color-paper-3);height:12px}
+.xpbar i{width:100%;transform:scaleX(var(--p,0));transform-origin:left;background:var(--color-mint-deep)}
+.medal{color:var(--color-ink)}
+.badge{background:var(--color-paper-2);border:1px solid var(--color-rule);color:var(--color-ink)}
+.badge.on{background:var(--color-card);border-color:var(--color-mint-deep)}
+.bico{background:var(--color-paper-3);color:var(--color-muted)}
+.badge.on .bico{background:var(--color-mint);color:var(--color-ink)}
+.career li{background:var(--color-paper-2)}
+.career li.ok{background:var(--color-hill-2);color:var(--color-ink)}
+.xpgain,.rankup b{color:var(--color-mint-deep)}
+
+/* phone landscape seat bar */
+@media (orientation:landscape) and (max-height:540px) and (min-width:560px){.me{background:var(--grain),var(--color-paper)}}
+
+/* bigger action cards on a roomy screen, so the table is the picture */
+@media (min-width:1100px) and (min-height:760px){
+  .market .gcard{width:clamp(124px,11.5vw,178px)}
+  .play{min-height:0}
+}
+
+/* ---------- home: who you are, one way in, the journey ---------- */
+.home{display:grid;gap:var(--space-lg);grid-template-columns:minmax(0,1fr);align-items:center;padding-block:var(--space-lg) var(--space-md)}
+@media (min-width:900px){.home{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.home h1{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.03;max-width:14ch}
+.home .lead{font-size:var(--text-lg);color:var(--color-ink-2);max-width:40ch;margin-top:var(--space-sm)}
+.home .acts{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-lg)}
+.idcard{display:flex;gap:var(--space-md);align-items:center;margin-top:var(--space-lg);padding:var(--space-md);background:var(--grain),var(--color-card);border:1px solid var(--color-rule);border-radius:var(--radius-card);box-shadow:var(--shadow-card);max-width:520px}
+.idcard .pmeta{flex:1;min-width:0}
+.idcard .stats{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-xs);font-size:var(--text-sm);color:var(--color-muted)}
+.idcard .stats b{color:var(--color-ink);font-variant-numeric:tabular-nums}
+.home .fan{margin:0 auto}
+.home .biglogo{display:block;width:min(240px,62%);height:auto;margin-bottom:var(--space-md);filter:var(--shadow-paper)}
+.journey{margin-block:var(--space-xl) var(--space-lg)}
+.journey>header{display:grid;gap:var(--space-2xs);margin-bottom:var(--space-md)}
+.journey h2{font-size:var(--text-2xl)}
+.journey>header p{color:var(--color-muted);max-width:46ch}
+.track{list-style:none;margin:0;padding:var(--space-lg) var(--space-md) var(--space-md);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:var(--space-md);overflow-x:auto;scroll-snap-type:x mandatory;background:var(--grain),var(--fibre),color-mix(in oklab,var(--color-kraft) 55%,var(--color-paper));border-radius:var(--radius-card);box-shadow:inset 0 2px 0 color-mix(in oklab,var(--color-fringe) 60%,transparent)}
+.stop{scroll-snap-align:start;min-width:0;display:flex;flex-direction:column;gap:var(--space-xs);padding:var(--space-md);background:var(--grain),var(--color-card);border-radius:var(--radius-stock);filter:var(--shadow-paper)}
+.stop .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--color-paper-3);font-weight:600;font-variant-numeric:tabular-nums}
+.stop.done .n{background:var(--color-mint);color:var(--color-ink)}
+.stop.now{outline:3px solid var(--color-accent);outline-offset:-3px}
+.stop.now .n{background:var(--color-accent);color:var(--color-accent-ink)}
+.stop h3{font-size:var(--text-lg);line-height:1.15}
+.stop p{font-size:var(--text-sm);color:var(--color-ink-2)}
+.stop ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:var(--text-sm)}
+.stop li{display:flex;gap:8px;align-items:flex-start}
+.stop li i{flex:none;width:16px;height:16px;margin-top:2px;border-radius:5px;border:2px solid var(--color-muted)}
+.stop li.ok i{background:var(--color-mint-deep);border-color:var(--color-mint-deep)}
+.stop li.ok{color:var(--color-muted)}
+.stop .reward{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:var(--text-sm);color:var(--color-muted)}
+.sw{width:22px;height:22px;border-radius:7px;flex:none;background:var(--grain),var(--sw);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--color-ink) 20%,transparent)}
+.cloths{display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:center;margin-top:var(--space-md)}
+.cloths>span{color:var(--color-muted);font-size:var(--text-sm);margin-right:var(--space-2xs)}
+.clothbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 var(--space-sm);border:1px solid var(--color-rule);border-radius:var(--radius-pill);background:var(--color-card);color:var(--color-ink);font-weight:600;cursor:pointer;transition:box-shadow var(--dur-micro) var(--ease-snap)}
+.clothbtn[aria-pressed="true"]{border-color:var(--color-ink);box-shadow:0 0 0 2px var(--color-ink)}
+.clothbtn:disabled{opacity:.5;cursor:not-allowed}
+.modes{margin-top:var(--space-md)}
+@media (prefers-reduced-motion:reduce){.btn,.hb,.clothbtn{transition:none}.btn:not(:disabled):hover,.hb:hover{translate:none}}
 </style>
 
 
@@ -614,7 +806,7 @@ const store={
 let S=null;
 let SIM=0; // >0 while a bot tests a move on a copy of the game (no log, sound or animation)
 let CFG=store.get(K.cfg)||{seats:[{name:'Kamu',bot:false},{name:'Ari',bot:true},{name:'Budi',bot:true},{name:'Cika',bot:true}]};
-let PREF=Object.assign({sound:true,speed:'normal',tips:true,anim:true},store.get(K.pref)||{});
+let PREF=Object.assign({sound:true,speed:'normal',tips:true,anim:true,cloth:'kertas'},store.get(K.pref)||{});
 const UI={prevSnap:null,dealHidden:new Set(),lastEv:0,evGid:'',seen:new Set(),lastPos:{},animDone:new Set(),sheetKey:'',seenGid:'',screen:'menu',bid:1,sellType:null,sellQty:0,infoSel:[],revealedTo:null,sheet:null,paused:false,confirmRestart:false,kbd:false,lastKey:'',turnKey:'',fx:null,lastHuman:null,
   myName:store.get(K.name)||'',codeDraft:'',netErr:'',netBusy:false};
 let botTimer=null;
@@ -1678,6 +1870,9 @@ function recordGame(){
   add('Menjual sebelum crash',(g.st.dodge||0)*15);
   add('Portofolio beragam',g.stocks>=3?10:0);
   PROF.games++;if(g.pos===0)PROF.wins++;PROF.best=Math.max(PROF.best,g.total);
+  const F=PROF.f=PROF.f||{};
+  if(g.pos<=1&&!g.loan)F.top2noloan=1;if(g.stocks>=3)F.div3=1;if((g.st.info||0)>=2)F.info2=1;if((g.st.dodge||0)>0)F.dodge=1;
+  if((g.st.div||0)>=5)F.div5=1;if((g.st.split||0)>0)F.split=1;if(g.rd>=3)F.rd3=1;if((g.st.crash||0)>0&&g.pos<=1)F.survive=1;
   if(g.pos===0&&g.allBots)for(let l=1;l<=g.minBot;l++)PROF.beat[l]=true;
   const newB=BADGES.filter(b=>!PROF.badges[b.id]&&b.test(g,PROF));newB.forEach(b=>{PROF.badges[b.id]=Date.now()});add(`Lencana baru ×${newB.length}`,newB.length*40);
   const doneM=activeMissions().filter(m=>m.test(g,PROF));doneM.forEach(m=>{PROF.done[m.id]=Date.now()});add(`Misi selesai ×${doneM.length}`,doneM.reduce((a,m)=>a+m.xp,0));
@@ -1687,8 +1882,36 @@ function recordGame(){
   UI.lastReport={gid:S.gid,xp,lines,newB,doneM,before,after:rankOf(PROF.xp),tip:tipFor(g),g};
   return UI.lastReport;
 }
+/* Investor journey: seven chapters, one lesson each. Goals read real results; any goal can be done in any order.
+   A finished chapter unlocks a table cloth (cosmetic only). No streaks, no timers, no random rewards. */
+const CLOTHS={kertas:'Kertas',mint:'Daun',biru:'Langit',pasir:'Pasir',koral:'Koral',pear:'Pir',kraft:'Kraft',malam:'Malam'};
+const CLOTH_SW={kertas:'var(--color-paper-2)',mint:'var(--color-hill-2)',biru:'var(--color-sugar)',pasir:'color-mix(in oklab,var(--color-sand) 45%,var(--color-paper))',koral:'color-mix(in oklab,var(--color-accent-3) 22%,var(--color-paper))',pear:'color-mix(in oklab,var(--color-accent) 35%,var(--color-paper))',kraft:'color-mix(in oklab,var(--color-kraft) 40%,var(--color-paper))',malam:'var(--color-ink-2)'};
+const pf=P=>P.f||{};
+const CHAPTERS=[
+  {t:'Kenalan dengan bursa',l:'Satu ronde punya empat fase: lelang, aksi, jual, ekonomi.',cloth:'mint',goals:[['Baca Cara Main',P=>!!P.readHelp],['Selesaikan 1 game',P=>P.games>=1]]},
+  {t:'Lelang giliran',l:'Urutan jalan menentukan siapa dapat kartu terbaik. Bid secukupnya.',cloth:'biru',goals:[['Kalahkan bot Level 1',P=>!!P.beat[1]],['Finis 1 atau 2 tanpa Kartu Utang',P=>!!(pf(P).top2noloan||P.done.m_top2)]]},
+  {t:'Sebar risiko',l:'Saham di beberapa sektor menahan dampak satu crash.',cloth:'pasir',goals:[['Akhiri game dengan saham di 3 sektor',P=>!!(pf(P).div3||P.done.m_div3)],['Lencana Diversifikasi (4 sektor)',P=>!!P.badges.divers]]},
+  {t:'Informasi itu modal',l:'Info Bursa memberi 2 koin dan bocoran Kartu Ekonomi.',cloth:'koral',goals:[['Pakai Info Bursa 2 kali dalam 1 game',P=>!!(pf(P).info2||P.done.m_info2)],['Lencana Analis (3 kali)',P=>!!P.badges.analyst]]},
+  {t:'Waspada crash',l:'Di anak tangga terbawah, peluang crash sekitar 25% tiap ronde.',cloth:'pear',goals:[['Jual sebelum sektornya crash',P=>!!(pf(P).dodge||P.done.m_dodge||P.badges.dodge)],['Kena crash tapi tetap finis 1 atau 2',P=>!!(pf(P).survive||P.badges.survivor)]]},
+  {t:'Panen hasil',l:'Dividen, split, dan reksa dana: cara saham bekerja untukmu.',cloth:'kraft',goals:[['Dapat 5 koin Dividen dalam 1 game',P=>!!(pf(P).div5||P.done.m_divid)],['Pegang saham saat Stock Split',P=>!!(pf(P).split||P.badges.split)]]},
+  {t:'Puncak bursa',l:'Uji semua pelajaran melawan bot terkuat.',cloth:'malam',goals:[['Kalahkan bot Level 3',P=>!!P.beat[3]],['Kalahkan bot Level 5',P=>!!P.beat[5]]]}
+];
+const chapterDone=c=>c.goals.every(([,t])=>t(PROF));
+const clothUnlocked=()=>['kertas',...CHAPTERS.filter(chapterDone).map(c=>c.cloth)];
+function journeyHTML(){
+  const now=CHAPTERS.findIndex(c=>!chapterDone(c));const doneN=CHAPTERS.filter(chapterDone).length;
+  const stops=CHAPTERS.map((c,i)=>{const done=chapterDone(c);
+    return `<li class="stop ${done?'done':''} ${i===now?'now':''}"><span class="n" aria-hidden="true">${done?'✓':i+1}</span><h3>${c.t}</h3><p>${c.l}</p>
+      <ul>${c.goals.map(([g,t])=>`<li class="${t(PROF)?'ok':''}"><i aria-hidden="true"></i><span>${g}<span class="vh">${t(PROF)?' (selesai)':' (belum)'}</span></span></li>`).join('')}</ul>
+      <span class="reward"><span class="sw" style="--sw:${CLOTH_SW[c.cloth]}" aria-hidden="true"></span>Taplak ${CLOTHS[c.cloth]}${done?' terbuka':''}</span></li>`}).join('');
+  const un=clothUnlocked();
+  const picks=Object.keys(CLOTHS).map(k=>`<button class="clothbtn" data-do="cloth" data-v="${k}" aria-pressed="${PREF.cloth===k}" ${un.includes(k)?'':'disabled'}><span class="sw" style="--sw:${CLOTH_SW[k]}" aria-hidden="true"></span>${CLOTHS[k]}</button>`).join('');
+  return `<section class="journey" aria-labelledby="j-h"><header><h2 id="j-h">Perjalanan investor</h2><p>${doneN}/${CHAPTERS.length} bab selesai. Tiap bab mengajarkan satu hal dan membuka satu taplak meja baru.</p></header>
+    <ol class="track">${stops}</ol>
+    <div class="cloths" role="group" aria-label="Taplak meja"><span>Taplak meja:</span>${picks}</div></section>`;
+}
 function grantHelpXP(){if(PROF.readHelp)return;PROF.readHelp=true;const m=MISSIONS[0];if(!PROF.done[m.id]){PROF.done[m.id]=Date.now();PROF.xp+=m.xp;toast(`+${m.xp} XP: kamu membaca Cara Main`)}saveProf()}
-const xpBar=(r,anim)=>`<div class="xpbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.pct}"><i style="width:${r.pct}%;${anim?`--from:${anim}%`:''}" class="${anim!=null?'grow':''}"></i></div>`;
+const xpBar=(r,anim)=>`<div class="xpbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.pct}"><i style="--p:${r.pct/100};${anim!=null?`--from:${anim/100}`:''}" class="${anim!=null?'grow':''}"></i></div>`;
 function profileCard(){
   const r=rankOf(PROF.xp),nc=nextChallenge(),allBeat=PROF.beat[5];
   return `<section class="panel prof" aria-label="Profil investor">
@@ -1748,14 +1971,25 @@ function menuHTML(){
   const saved=store.get(K.save),hs=store.get(K.host),last=store.get(K.last);const hasHuman=CFG.seats.some(s=>!s.bot);
   const fanCards=[['tam','rumor'],['kon','qb'],['agr','info'],['keu','akq'],['rd','tf']];
   const fan=fanCards.map(([s,a],i)=>`<img src="${IMG.act(s,a)}" alt="" width="300" height="415" style="--r:${(i-2)*9}deg;--y:${Math.abs(i-2)*8}px;--i:${i}">`).join('');
-  return `<div class="menu"><section class="hero">
-    <img class="biglogo" src="${IMG.logo}" alt="StockLab by MoneyLab" width="520" height="153">
-    <div class="meta3"><span class="chip">3–5 pemain</span><span class="chip">20–45 menit</span><span class="chip">12+</span></div>
-    <p class="pitch">Berlomba membangun aset dengan berinvestasi di beberapa sektor saham serta reksa dana. Gunakan aksi secara optimal untuk menjadi investor dengan koin terbanyak di akhir permainan.</p>
+  const r=rankOf(PROF.xp),nc=nextChallenge(),allBeat=PROF.beat[5];
+  return `<div class="menu"><section class="home" aria-labelledby="home-h">
+    <div>
+      <img class="biglogo" src="${IMG.logo}" alt="StockLab by MoneyLab" width="520" height="153">
+      <h1 id="home-h">Siap turun ke lantai bursa?</h1>
+      <p class="lead">Kumpulkan saham, hindari crash, dan finis dengan koin terbanyak.</p>
+      <div class="acts">
+        ${saved&&saved.S?`<button class="btn gold big" data-do="resume">Lanjutkan ronde ${saved.S.round}</button>`:`<button class="btn gold big" data-do="challenge" data-l="${nc}">${allBeat?'Main lawan bot Level 5':`Tantangan: bot Level ${nc}`}</button>`}
+        ${saved&&saved.S?`<button class="btn big" data-do="challenge" data-l="${nc}">${allBeat?'Lawan bot Level 5':`Tantangan: bot Level ${nc}`}</button>`:''}
+        <button class="btn ghost big" data-do="help">Cara main</button>
+      </div>
+      <div class="idcard"><div class="medal r${r.i}" aria-hidden="true">${r.i+1}</div><div class="pmeta"><b>${esc(clean(UI.myName,12)||'Investor')} · ${r.name}</b>
+        <span>${PROF.xp} XP${r.next?`, ${r.next-PROF.xp} lagi ke ${RANKS[r.i+1][1]}`:', peringkat tertinggi'}</span>${xpBar(r)}
+        <div class="stats"><span><b>${PROF.games}</b> game</span><span><b>${PROF.wins}</b> menang</span><span><b>${Object.keys(PROF.badges).length}/${BADGES.length}</b> lencana</span><span>rekor <b>${PROF.best}</b></span></div></div>
+        <button class="btn ghost" data-do="profile">Profil</button></div>
+    </div>
     <div class="fan" aria-hidden="true">${fan}</div>
-    ${saved&&saved.S?`<button class="btn gold big" data-do="resume">Lanjutkan permainan (ronde ${saved.S.round})</button>`:''}
   </section>
-  ${profileCard()}
+  ${journeyHTML()}
   <div class="modes">
   <section class="panel" aria-labelledby="m-local">
     <h2 id="m-local">Main di perangkat ini</h2>
@@ -2092,7 +2326,7 @@ function render(){
     if(S.phase==='bidReveal')UI.animDone.add('rv'+S.gid+S.round);
     if(S.phase==='news'&&S.newsRes)UI.animDone.add('ec'+S.gid+S.newsRes.round);
   }
-  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim)}
+  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim);document.body.dataset.cloth=PREF.cloth||'kertas'}
   renderOverlay();
   if(UI.screen==='game'&&S){
     const pid=actor();
@@ -2273,6 +2507,7 @@ function handle(d,b){
     case 'room-resume':{const hs=store.get(K.host);if(hs&&hs.S&&/^[A-Z0-9]{4}$/.test(hs.code))connect(hs.code,true,hs.S);return}
     case 'room-rejoin':{const l=store.get(K.last);if(l&&/^[A-Z0-9]{4}$/.test(l.code))connect(l.code,false);return}
     case 'room-leave':if(NET.host&&S&&S.phase!=='end'&&!UI.confirmLeave){UI.confirmLeave=true;b.textContent='Yakin? Ketuk lagi';return}UI.confirmLeave=false;UI.paused=false;if(NET.host)store.del(K.host);leaveRoom(false);return;
+    case 'cloth':{const v=b.dataset.v;if(clothUnlocked().includes(v)){PREF.cloth=v;savePref();render()}return}
     case 'bot-add':{const used=lobbySeats().map(s=>s.name);NET.lobbyBots.push({name:BOT_NAMES.find(n=>!used.includes(n))||'Bot',lvl:UI.newLvl||3});hostLobbySync();render();return}
     case 'bot-del':{const i=NET.lobbyBots.findIndex(x=>x.name===b.dataset.n);if(i>=0)NET.lobbyBots.splice(i,1);hostLobbySync();render();return}
     case 'room-start':{const seats=lobbySeats();if(seats.length<3)return;S=null;newGame(seats,true);UI.screen='game';window.scrollTo(0,0);step();return}
