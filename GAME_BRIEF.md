@@ -176,3 +176,9 @@ Known limit:
 - The full table layout now starts at 600 px tall (was 700), so it works in laptop browsers; short screens use smaller cards and seats.
 - Card skins for your own share cards (Biasa, Emas, Neon, Holo, Api), unlocked by XP, wins and badges. Looks only: no bonus or buff, the card picture never changes. Picker in Koleksi.
 - Rules, MoneyLab card art and the 10-second turn clock are unchanged.
+
+## v1.6 (2026-12-08): Heroes and a table that matches the design
+- Six original heroes (Nadia, Rani, Dimas free; Sinta at 400 XP, Bimo at 5 badges, Laras at 800 XP). Looks only, no bonus.
+- Pick your hero in "Hero & Koleksi". Bots get a hero by seat. Online players send their hero with their name, so everyone sees it.
+- 3D table: side players are big hero figures, your shares lie on the felt, and the felt reaches your edge.
+- Action Cards sit in two rows on tall screens. On short laptop screens (under 780 px) they stay in one row so the bid and sell boxes fit.

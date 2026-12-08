@@ -1144,6 +1144,59 @@ body.noanim .hc::after,body.noanim .hc img{animation:none!important}
   .play>.tip{font-size:.72rem;margin-block:2px}
   .play>.market{padding-top:var(--space-xs)}
 }
+
+/* ---------- v1.6: heroes (original characters) ---------- */
+.av,.lav{position:relative}
+.hav{position:absolute;inset:0;display:block;border-radius:inherit;overflow:hidden}
+.hav svg{display:block;width:100%;height:100%}
+.av,.lav{color:transparent}
+.herolist{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:var(--space-sm)}
+.heropick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 10px;border-radius:16px;border:2px solid transparent;background:var(--color-card);color:var(--color-ink);font:inherit;cursor:pointer;text-align:center}
+.heropick .hpic{position:relative;display:block;width:72px;height:72px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px #fff,0 6px 12px -6px rgb(0 0 0 / .5)}
+.heropick b{font-size:.95rem}
+.heropick>span:last-child{font-size:.72rem;font-weight:600;color:var(--color-muted);line-height:1.2}
+.heropick[aria-pressed="true"]{border-color:var(--color-ink);box-shadow:0 0 0 3px var(--color-accent)}
+.heropick:disabled{cursor:not-allowed;opacity:.55}
+.heropick:disabled .hpic{filter:grayscale(.8)}
+/* ---------- v1.6: 3D table closer to the design ---------- */
+@media (min-width:1100px) and (min-height:600px){
+  /* side players as big characters, not tiles */
+  body.t3d .opp .av{width:118px;height:118px;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 10px 12px rgb(0 0 0 / .45))}
+  body.t3d .opp .hav{border-radius:0}
+  body.t3d .opp .hbg{display:none}
+  body.t3d .opp.cur .av{box-shadow:none;filter:drop-shadow(0 0 10px #ffd23f) drop-shadow(0 0 3px #ffd23f)}
+  body.t3d .opp .oname{position:relative;z-index:1;margin-top:-14px}
+  /* big heroes must not make your row taller: side seats sit high, front seats reach up into the empty side space */
+  body.t3d .opp.seat-l,body.t3d .opp.seat-r{align-self:start;margin-top:8px}
+  body.t3d .opp.seat-f,body.t3d .opp.seat-f2{margin-top:-130px}
+  /* the felt reaches your edge; your shares lie on the table, your name card and buttons stand up */
+  body.t3d .tbl::before{grid-area:2/2/5/3}
+  body.t3d .me{transform:none;transform-style:preserve-3d;background:none;pointer-events:none}
+  body.t3d .me>*{pointer-events:auto}
+  body.t3d .me .mecard,body.t3d .me .mebtns{transform-origin:50% 100%;transform:rotateX(calc(-1 * var(--tilt)))}
+  body.t3d .me .hc img{box-shadow:0 14px 18px -10px rgb(0 0 0 / .7)}
+  body.t3d .empty-hand{background:rgb(0 0 0 / .18);color:rgb(255 255 255 / .85);box-shadow:none}
+  /* market: Action Cards in two rows of five */
+  body.t3d .play{--cardh:clamp(86px,15vh,170px)}
+  body.t3d .play>.market{display:grid!important;grid-template-columns:repeat(auto-fill,calc(var(--cardh) * .723));justify-content:center;align-content:start;gap:10px 12px;
+    max-width:calc(5 * var(--cardh) * .723 + 60px);margin-inline:auto}
+  body.t3d .market .gcard+.gcard{margin-left:0}
+}
+@media (min-width:1100px) and (min-height:600px) and (max-height:779px){
+  body.t3d .opp .av{width:84px;height:84px}
+  body.t3d .opp.seat-f,body.t3d .opp.seat-f2{margin-top:-120px}
+  /* short laptop screens: two rows do not fit next to the bid/sell box, so keep one overlapping row */
+  body.t3d .play{--cardh:clamp(84px,15vh,136px)}
+  body.t3d .play>.market{display:flex!important;max-width:none;margin-inline:0;gap:0}
+  /* compact bid box so the "Buka tangan" button is not cut off */
+  .play>.prompt.bidp{padding:8px 12px;gap:4px 10px;flex-basis:340px}
+  .bidp>h3{font-size:1rem;margin:0}
+  .bidp>.sub{font-size:.72rem;line-height:1.25;margin:0}
+  .bidp .bidv{width:52px;height:52px;font-size:1.5rem}
+  .bidp .coinbtn{width:34px;height:34px;font-size:1.1rem}
+  .bidp .btn.big{padding:8px 14px;font-size:.95rem;min-height:0}
+  body.t3d .market .gcard+.gcard{margin-left:min(var(--space-sm),calc((100% - var(--n,5) * var(--cw)) / (var(--n,5) - 1)))}
+}
 </style>
 
 
@@ -1294,7 +1347,7 @@ function newGame(seats,online){
   const so=shuffle(STOCKS.slice());
   const ed=buildEcon();const news={};STOCKS.forEach(s=>news[s]=ed.splice(0,ROUNDS));
   const price={};STOCKS.forEach(s=>price[s]=SECTORS[s].start);
-  const players=seats.map((s,i)=>({id:i,name:s.name,bot:!!s.bot,lvl:s.bot?(+s.lvl||3):0,...(s.bp?{bp:s.bp}:{}),cid:s.cid||'',coins:START_COINS,sh:{keu:0,kon:0,agr:0,tam:0,rd:0},art:{},loan:false,peek:{}}));
+  const players=seats.map((s,i)=>({id:i,name:s.name,hero:validHero(s.hero),bot:!!s.bot,lvl:s.bot?(+s.lvl||3):0,...(s.bp?{bp:s.bp}:{}),cid:s.cid||'',coins:START_COINS,sh:{keu:0,kon:0,agr:0,tam:0,rd:0},art:{},loan:false,peek:{}}));
   const ack=S&&S.ack?S.ack:{};
   S={v:3,gid:Math.random().toString(36).slice(2,8),online:!!online,so,players,order:shuffle(players.map(p=>p.id)),price,news,deck:buildActions(),discard:[],market:[],
      round:1,phase:'bid',bids:{},sub:null,draft:null,sell:null,newsRes:null,lastNews:{},ready:{},ack,log:[],logId:0,seen:{},sold:{},
@@ -2105,9 +2158,9 @@ async function connect(code,asHost,resumeS){
   NET.unsub.push(r.onPeers(ch=>asHost?onHostPeers(ch.peers):onClientPeers(ch.peers),e=>{UI.netErr='Koneksi room terputus ('+e.code+').';render()}));
   NET.unsub.push(r.onConnection(c=>{NET.connected=c;renderTop()}));
   if(asHost){
-    NET.lobbySig='';if(resumeS){S=resumeS;UI.screen='game';r.presence({app:'sl',host:1,cid:NET.cid,name:myName(),lobby:null});step()}
+    NET.lobbySig='';if(resumeS){S=resumeS;UI.screen='game';r.presence({app:'sl',host:1,cid:NET.cid,name:myName(),hero:myHero(),lobby:null});step()}
     else{S=null;NET.lobbyBots=[];UI.screen='lobby';hostLobbySync();render()}
-  }else{S=null;UI.screen='lobby';r.presence({app:'sl',cid:NET.cid,name:myName()}).catch(()=>{});render()}
+  }else{S=null;UI.screen='lobby';r.presence({app:'sl',cid:NET.cid,name:myName(),hero:myHero()}).catch(()=>{});render()}
   return true;
 }
 function leaveRoom(quiet){
@@ -2121,18 +2174,18 @@ function remoteJoiners(){
   const seen=new Set();const out=[];
   for(const p of NET.r.peers()){
     const pr=p.presence||{};if(p.sameTab||pr.app!=='sl'||pr.host||typeof pr.cid!=='string'||pr.cid===NET.cid||seen.has(pr.cid))continue;
-    seen.add(pr.cid);out.push({name:clean(pr.name,12)||'Pemain',cid:clean(pr.cid,12),bot:false});
+    seen.add(pr.cid);out.push({name:clean(pr.name,12)||'Pemain',cid:clean(pr.cid,12),hero:validHero(pr.hero),bot:false});
   }
   return out;
 }
 function lobbySeats(){
-  const all=[{name:myName(),cid:NET.cid,bot:false},...remoteJoiners()];
+  const all=[{name:myName(),cid:NET.cid,hero:myHero(),bot:false},...remoteJoiners()];
   const humansCap=Math.max(1,5-NET.lobbyBots.length);
   return [...all.slice(0,humansCap),...NET.lobbyBots.map(b=>({name:b.name,bot:true,cid:'',lvl:b.lvl||3}))].slice(0,5);
 }
 function hostLobbySync(){
   if(!NET.r||!NET.host||S)return;
-  const pr={app:'sl',host:1,cid:NET.cid,name:myName(),st:null,lobby:{code:NET.code,seats:lobbySeats().map(s=>({n:s.name,b:s.bot?1:0,l:s.lvl||0}))}};
+  const pr={app:'sl',host:1,cid:NET.cid,name:myName(),st:null,lobby:{code:NET.code,seats:lobbySeats().map(s=>({n:s.name,h:s.hero||'',b:s.bot?1:0,l:s.lvl||0}))}};
   const sig=JSON.stringify(pr);if(sig===NET.lobbySig)return;NET.lobbySig=sig; // unchanged: do not resend (it made the lobby redraw every few seconds)
   NET.r.presence(pr).catch(()=>{NET.lobbySig=''});
 }
@@ -2514,7 +2567,17 @@ function reportHTML(){
 
 /* ================= render ================= */
 const PHASES=[['bid','1 Bidding'],['draft','2 Aksi'],['sell','3 Jual'],['news','4 Ekonomi']];
-const avHTML=(p,extra)=>`<div class="av" style="--pc:${SEAT_COLORS[p.id%SEAT_COLORS.length]}" aria-hidden="true">${esc((p.name||'?').slice(0,1).toUpperCase())}${extra||''}</div>`;
+// Heroes: original StockLab characters (looks only, no bonus). Unlocked by playing.
+const HERO_SVG={"nadia": "<svg class=\"hsvg\" viewBox=\"-10 -40 240 240\" preserveAspectRatio=\"xMidYMin slice\" aria-hidden=\"true\"><defs><radialGradient id=\"hbnadia\" cx=\"50%\" cy=\"35%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#ffd23f\"/><stop offset=\"1\" stop-color=\"#8c7322\"/></radialGradient><linearGradient id=\"hsnadia\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2fbf71\"/><stop offset=\"1\" stop-color=\"#20854f\"/></linearGradient></defs><rect class=\"hbg\" x=\"-10\" y=\"-40\" width=\"240\" height=\"240\" fill=\"url(#hbnadia)\"/><path d=\"M158,26H161.0A23.0,23.0 0 0 1 184,49.0V115.0A23.0,23.0 0 0 1 161.0,138H158A20,20 0 0 1 138,118V46A20,20 0 0 1 158,26Z\" fill=\"#6b3b1f\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\" transform=\"rotate(14 161 82)\"/><path d=\"M75.0,96H145.0A75.0,75.0 0 0 1 220,171.0V216A30,30 0 0 1 190,246H30A30,30 0 0 1 0,216V171.0A75.0,75.0 0 0 1 75.0,96Z\" fill=\"url(#hsnadia)\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"165\" cy=\"161\" r=\"14\" fill=\"#ff8fab\" stroke=\"#22262e\" stroke-width=\"4\"/><path d=\"M110,4H110A48,48 0 0 1 158,52V64A44,44 0 0 1 114,108H106A44,44 0 0 1 62,64V52A48,48 0 0 1 110,4Z\" fill=\"#e7b38d\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M80.0,0H140.0A20.0,20.0 0 0 1 160,20.0V30A10,10 0 0 1 150,40H70A10,10 0 0 1 60,30V20.0A20.0,20.0 0 0 1 80.0,0Z\" fill=\"#6b3b1f\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><ellipse cx=\"94.5\" cy=\"58\" rx=\"4.5\" ry=\"6\" fill=\"#22262e\"/><ellipse cx=\"126.5\" cy=\"58\" rx=\"4.5\" ry=\"6\" fill=\"#22262e\"/><ellipse cx=\"80\" cy=\"74.5\" rx=\"8\" ry=\"4.5\" fill=\"#ff8fab\" opacity=\".55\"/><ellipse cx=\"142\" cy=\"74.5\" rx=\"8\" ry=\"4.5\" fill=\"#ff8fab\" opacity=\".55\"/><path d=\"M98,74H122A0,0 0 0 1 122,74V79.5A5.5,5.5 0 0 1 116.5,85H103.5A5.5,5.5 0 0 1 98,79.5V74A0,0 0 0 1 98,74Z\" fill=\"#22262e\"/></svg>", "rani": "<svg class=\"hsvg\" viewBox=\"-10 -40 240 240\" preserveAspectRatio=\"xMidYMin slice\" aria-hidden=\"true\"><defs><radialGradient id=\"hbrani\" cx=\"50%\" cy=\"35%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#b388ff\"/><stop offset=\"1\" stop-color=\"#624a8c\"/></radialGradient><linearGradient id=\"hsrani\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8e6cf0\"/><stop offset=\"1\" stop-color=\"#634ba8\"/></linearGradient></defs><rect class=\"hbg\" x=\"-10\" y=\"-40\" width=\"240\" height=\"240\" fill=\"url(#hbrani)\"/><path d=\"M110,-6H110A60,60 0 0 1 170,54V114A30,30 0 0 1 140,144H80A30,30 0 0 1 50,114V54A60,60 0 0 1 110,-6Z\" fill=\"#5a3825\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M75.0,96H145.0A75.0,75.0 0 0 1 220,171.0V216A30,30 0 0 1 190,246H30A30,30 0 0 1 0,216V171.0A75.0,75.0 0 0 1 75.0,96Z\" fill=\"url(#hsrani)\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M78,101L142,101L110,171Z\" fill=\"#fff\"/><path d=\"M110,4H110A48,48 0 0 1 158,52V64A44,44 0 0 1 114,108H106A44,44 0 0 1 62,64V52A48,48 0 0 1 110,4Z\" fill=\"#f5c9a6\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M80.0,0H140.0A20.0,20.0 0 0 1 160,20.0V30A10,10 0 0 1 150,40H70A10,10 0 0 1 60,30V20.0A20.0,20.0 0 0 1 80.0,0Z\" fill=\"#5a3825\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><ellipse cx=\"94.5\" cy=\"58\" rx=\"4.5\" ry=\"6\" fill=\"#22262e\"/><ellipse cx=\"126.5\" cy=\"58\" rx=\"4.5\" ry=\"6\" fill=\"#22262e\"/><ellipse cx=\"80\" cy=\"74.5\" rx=\"8\" ry=\"4.5\" fill=\"#ff8fab\" opacity=\".55\"/><ellipse cx=\"142\" cy=\"74.5\" rx=\"8\" ry=\"4.5\" fill=\"#ff8fab\" opacity=\".55\"/><path d=\"M98,74H122A0,0 0 0 1 122,74V79.5A5.5,5.5 0 0 1 116.5,85H103.5A5.5,5.5 0 0 1 98,79.5V74A0,0 0 0 1 98,74Z\" fill=\"#22262e\"/><circle cx=\"91\" cy=\"57\" r=\"15\" fill=\"#fff\" fill-opacity=\".3\" stroke=\"#22262e\" stroke-width=\"4\"/><circle cx=\"129\" cy=\"57\" r=\"15\" fill=\"#fff\" fill-opacity=\".3\" stroke=\"#22262e\" stroke-width=\"4\"/><rect x=\"106\" y=\"54\" width=\"8\" height=\"4\" fill=\"#22262e\"/></svg>", "dimas": "<svg class=\"hsvg\" viewBox=\"-10 -40 240 240\" preserveAspectRatio=\"xMidYMin slice\" aria-hidden=\"true\"><defs><radialGradient id=\"hbdimas\" cx=\"50%\" cy=\"35%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#5ee7ff\"/><stop offset=\"1\" stop-color=\"#337f8c\"/></radialGradient><linearGradient id=\"hsdimas\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3a8ef0\"/><stop offset=\"1\" stop-color=\"#2863a8\"/></linearGradient></defs><rect class=\"hbg\" x=\"-10\" y=\"-40\" width=\"240\" height=\"240\" fill=\"url(#hbdimas)\"/><path d=\"M74.0,64H146.0A38.0,38.0 0 0 1 184,102.0V120A20,20 0 0 1 164,140H56A20,20 0 0 1 36,120V102.0A38.0,38.0 0 0 1 74.0,64Z\" fill=\"#2b6ab4\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M75.0,96H145.0A75.0,75.0 0 0 1 220,171.0V216A30,30 0 0 1 190,246H30A30,30 0 0 1 0,216V171.0A75.0,75.0 0 0 1 75.0,96Z\" fill=\"url(#hsdimas)\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M110,4H110A48,48 0 0 1 158,52V64A44,44 0 0 1 114,108H106A44,44 0 0 1 62,64V52A48,48 0 0 1 110,4Z\" fill=\"#e8b48c\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M79.0,0H141.0A19.0,19.0 0 0 1 160,19.0V24A14,14 0 0 1 146,38H74A14,14 0 0 1 60,24V19.0A19.0,19.0 0 0 1 79.0,0Z\" fill=\"#2b2b35\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><ellipse cx=\"94.5\" cy=\"58\" rx=\"4.5\" ry=\"6\" fill=\"#22262e\"/><ellipse cx=\"126.5\" cy=\"58\" rx=\"4.5\" ry=\"6\" fill=\"#22262e\"/><ellipse cx=\"80\" cy=\"74.5\" rx=\"8\" ry=\"4.5\" fill=\"#ff8fab\" opacity=\".55\"/><ellipse cx=\"142\" cy=\"74.5\" rx=\"8\" ry=\"4.5\" fill=\"#ff8fab\" opacity=\".55\"/><path d=\"M98,74H122A0,0 0 0 1 122,74V79.5A5.5,5.5 0 0 1 116.5,85H103.5A5.5,5.5 0 0 1 98,79.5V74A0,0 0 0 1 98,74Z\" fill=\"#22262e\"/><path d=\"M53,70V52A57,57 0 0 1 167,52V70\" fill=\"none\" stroke=\"#22262e\" stroke-width=\"7\"/><path d=\"M54,40H58A10,10 0 0 1 68,50V66A10,10 0 0 1 58,76H54A10,10 0 0 1 44,66V50A10,10 0 0 1 54,40Z\" fill=\"#ff5a4e\" stroke=\"#22262e\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M162,40H166A10,10 0 0 1 176,50V66A10,10 0 0 1 166,76H162A10,10 0 0 1 152,66V50A10,10 0 0 1 162,40Z\" fill=\"#ff5a4e\" stroke=\"#22262e\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M60,86L102,76\" stroke=\"#22262e\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>", "sinta": "<svg class=\"hsvg\" viewBox=\"-10 -40 240 240\" preserveAspectRatio=\"xMidYMin slice\" aria-hidden=\"true\"><defs><radialGradient id=\"hbsinta\" cx=\"50%\" cy=\"35%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#7cf0b0\"/><stop offset=\"1\" stop-color=\"#448460\"/></radialGradient><linearGradient id=\"hssinta\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#127c72\"/><stop offset=\"1\" stop-color=\"#0c564f\"/></linearGradient></defs><rect class=\"hbg\" x=\"-10\" y=\"-40\" width=\"240\" height=\"240\" fill=\"url(#hbsinta)\"/><path d=\"M110,-14H110A74,74 0 0 1 184,60V132A50,50 0 0 1 134,182H86A50,50 0 0 1 36,132V60A74,74 0 0 1 110,-14Z\" fill=\"#1fb5a6\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M75.0,96H145.0A75.0,75.0 0 0 1 220,171.0V216A30,30 0 0 1 190,246H30A30,30 0 0 1 0,216V171.0A75.0,75.0 0 0 1 75.0,96Z\" fill=\"url(#hssinta)\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M46,88H174A0,0 0 0 1 174,88V125.0A37.0,37.0 0 0 1 137.0,162H83.0A37.0,37.0 0 0 1 46,125.0V88A0,0 0 0 1 46,88Z\" fill=\"#1fb5a6\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M110,4H110A48,48 0 0 1 158,52V64A44,44 0 0 1 114,108H106A44,44 0 0 1 62,64V52A48,48 0 0 1 110,4Z\" fill=\"#d99e78\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M73.0,-6H147.0A15.0,15.0 0 0 1 162,9.0V16A8,8 0 0 1 154,24H66A8,8 0 0 1 58,16V9.0A15.0,15.0 0 0 1 73.0,-6Z\" fill=\"#1fb5a6\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><ellipse cx=\"94.5\" cy=\"58\" rx=\"4.5\" ry=\"6\" fill=\"#22262e\"/><ellipse cx=\"126.5\" cy=\"58\" rx=\"4.5\" ry=\"6\" fill=\"#22262e\"/><ellipse cx=\"80\" cy=\"74.5\" rx=\"8\" ry=\"4.5\" fill=\"#ff8fab\" opacity=\".55\"/><ellipse cx=\"142\" cy=\"74.5\" rx=\"8\" ry=\"4.5\" fill=\"#ff8fab\" opacity=\".55\"/><path d=\"M98,74H122A0,0 0 0 1 122,74V79.5A5.5,5.5 0 0 1 116.5,85H103.5A5.5,5.5 0 0 1 98,79.5V74A0,0 0 0 1 98,74Z\" fill=\"#22262e\"/></svg>", "bimo": "<svg class=\"hsvg\" viewBox=\"-10 -40 240 240\" preserveAspectRatio=\"xMidYMin slice\" aria-hidden=\"true\"><defs><radialGradient id=\"hbbimo\" cx=\"50%\" cy=\"35%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#ff9f6b\"/><stop offset=\"1\" stop-color=\"#8c573a\"/></radialGradient><linearGradient id=\"hsbimo\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff7a1a\"/><stop offset=\"1\" stop-color=\"#b25512\"/></linearGradient></defs><rect class=\"hbg\" x=\"-10\" y=\"-40\" width=\"240\" height=\"240\" fill=\"url(#hbbimo)\"/><path d=\"M75.0,96H145.0A75.0,75.0 0 0 1 220,171.0V216A30,30 0 0 1 190,246H30A30,30 0 0 1 0,216V171.0A75.0,75.0 0 0 1 75.0,96Z\" fill=\"url(#hsbimo)\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M163,140C177,156 177,176 163,176C149,176 149,156 163,140Z\" fill=\"#ffb703\" stroke=\"#e2364f\" stroke-width=\"3\"/><path d=\"M110,4H110A48,48 0 0 1 158,52V64A44,44 0 0 1 114,108H106A44,44 0 0 1 62,64V52A48,48 0 0 1 110,4Z\" fill=\"#c98d68\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M52.0,42.0L56.6,-4.2L72.9,12.3L84.5,-24.0L100.7,5.7L115.8,-20.7L128.6,7.7L144.8,-18.7L154.1,10.3L168.0,-7.5L168.0,42.0Z\" fill=\"#22262e\"/><path d=\"M58.0,38.0L62.2,0.2L76.7,13.7L87.1,-16.0L101.7,8.3L115.2,-13.3L126.6,9.9L141.2,-11.7L149.5,12.1L162.0,-2.5L162.0,38.0Z\" fill=\"#e2364f\"/><ellipse cx=\"94.5\" cy=\"58\" rx=\"4.5\" ry=\"6\" fill=\"#22262e\"/><ellipse cx=\"126.5\" cy=\"58\" rx=\"4.5\" ry=\"6\" fill=\"#22262e\"/><ellipse cx=\"80\" cy=\"74.5\" rx=\"8\" ry=\"4.5\" fill=\"#ff8fab\" opacity=\".55\"/><ellipse cx=\"142\" cy=\"74.5\" rx=\"8\" ry=\"4.5\" fill=\"#ff8fab\" opacity=\".55\"/><path d=\"M98,74H122A0,0 0 0 1 122,74V79.5A5.5,5.5 0 0 1 116.5,85H103.5A5.5,5.5 0 0 1 98,79.5V74A0,0 0 0 1 98,74Z\" fill=\"#22262e\"/></svg>", "laras": "<svg class=\"hsvg\" viewBox=\"-10 -40 240 240\" preserveAspectRatio=\"xMidYMin slice\" aria-hidden=\"true\"><defs><radialGradient id=\"hblaras\" cx=\"50%\" cy=\"35%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#ffd23f\"/><stop offset=\"1\" stop-color=\"#8c7322\"/></radialGradient><linearGradient id=\"hslaras\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c9962b\"/><stop offset=\"1\" stop-color=\"#8c691e\"/></linearGradient></defs><rect class=\"hbg\" x=\"-10\" y=\"-40\" width=\"240\" height=\"240\" fill=\"url(#hblaras)\"/><ellipse cx=\"110\" cy=\"-10\" rx=\"30\" ry=\"26\" fill=\"#2b1a12\" stroke=\"#22262e\" stroke-width=\"5\"/><path d=\"M75.0,96H145.0A75.0,75.0 0 0 1 220,171.0V216A30,30 0 0 1 190,246H30A30,30 0 0 1 0,216V171.0A75.0,75.0 0 0 1 75.0,96Z\" fill=\"url(#hslaras)\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M110,4H110A48,48 0 0 1 158,52V64A44,44 0 0 1 114,108H106A44,44 0 0 1 62,64V52A48,48 0 0 1 110,4Z\" fill=\"#f0c39f\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M80.0,0H140.0A20.0,20.0 0 0 1 160,20.0V30A10,10 0 0 1 150,40H70A10,10 0 0 1 60,30V20.0A20.0,20.0 0 0 1 80.0,0Z\" fill=\"#2b1a12\" stroke=\"#22262e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><ellipse cx=\"94.5\" cy=\"58\" rx=\"4.5\" ry=\"6\" fill=\"#22262e\"/><ellipse cx=\"126.5\" cy=\"58\" rx=\"4.5\" ry=\"6\" fill=\"#22262e\"/><ellipse cx=\"80\" cy=\"74.5\" rx=\"8\" ry=\"4.5\" fill=\"#ff8fab\" opacity=\".55\"/><ellipse cx=\"142\" cy=\"74.5\" rx=\"8\" ry=\"4.5\" fill=\"#ff8fab\" opacity=\".55\"/><path d=\"M98,74H122A0,0 0 0 1 122,74V79.5A5.5,5.5 0 0 1 116.5,85H103.5A5.5,5.5 0 0 1 98,79.5V74A0,0 0 0 1 98,74Z\" fill=\"#22262e\"/><path d=\"M74.0,8.0L74.0,-20.5L92.0,-6.4L110.0,-30.0L128.0,-6.4L146.0,-20.5L146.0,8.0Z\" fill=\"#22262e\"/><path d=\"M80.0,6.0L80.0,-15.0L95.0,-4.6L110.0,-22.0L125.0,-4.6L140.0,-15.0L140.0,6.0Z\" fill=\"#ffd23f\"/></svg>"};
+const HERO_META=[{"id": "nadia", "name": "Nadia", "title": "Si Hemat", "aura": "#ffd23f"}, {"id": "rani", "name": "Rani", "title": "Si Analis", "aura": "#b388ff"}, {"id": "dimas", "name": "Dimas", "title": "Si Trader", "aura": "#5ee7ff"}, {"id": "sinta", "name": "Sinta", "title": "Kak Mentor", "aura": "#7cf0b0"}, {"id": "bimo", "name": "Bimo", "title": "Si Nekat", "aura": "#ff9f6b"}, {"id": "laras", "name": "Laras", "title": "Sultan Saham", "aura": "#ffd23f"}];
+const HERO_IDS=HERO_META.map(h=>h.id);
+const HERO_NEED={sinta:['Jadi Trader Teliti (400 XP)',()=>PROF.xp>=400],bimo:['Dapat 5 lencana',()=>Object.keys(PROF.badges).length>=5],laras:['Jadi Analis Pasar (800 XP)',()=>PROF.xp>=800]};
+const heroUnlocked=id=>HERO_IDS.includes(id)&&(!HERO_NEED[id]||HERO_NEED[id][1]());
+const validHero=id=>HERO_IDS.includes(id)?id:'';
+const myHero=()=>heroUnlocked(PREF.hero)?PREF.hero:'nadia';
+const heroOf=p=>validHero(p&&p.hero)||HERO_IDS[((p&&+p.id)||0)%HERO_IDS.length];
+const heroSVG=p=>`<span class="hav">${HERO_SVG[heroOf(p)]}</span>`;
+const avHTML=(p,extra)=>`<div class="av" style="--pc:${SEAT_COLORS[p.id%SEAT_COLORS.length]}" aria-hidden="true">${heroSVG(p)}${extra||''}</div>`;
 const ordOf=id=>S.phase==='order'?(S.pick.got[id]?S.pick.got[id].num:'?'):(S.phase==='sell'?sellOrder():S.order).indexOf(id)+1;
 const img=(src,alt,w,h,cls)=>`<img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" ${cls?`class="${cls}"`:''} loading="lazy" decoding="async">`;
 const actImg=(c,cls)=>img(IMG.act(c.sec,c.act),`${NAMES[c.sec]} – ${ACTS[c.act].name}`,300,415,cls);
@@ -2552,7 +2615,7 @@ function setupHTML(){
   </section>`:`<section class="panel setup" aria-labelledby="m-local">
     <h2 id="m-local">${UI.mode==='bot'?'Lawan bot':'Bergantian di 1 perangkat'}</h2>
     <p class="sub">Atur 3–5 kursi. Satu orang + bot = main sendiri. Dua orang atau lebih = bergantian di satu perangkat.</p>
-    <div class="seats">${CFG.seats.map((s,i)=>`<div class="seat">${avHTML({id:i,name:s.name||'?'})}<label class="vh" for="seat-${i}">Nama pemain ${i+1}</label><input class="field" id="seat-${i}" data-seat="${i}" maxlength="12" value="${esc(s.name)}" autocomplete="off">
+    <div class="seats">${CFG.seats.map((s,i)=>`<div class="seat">${avHTML({id:i,name:s.name||'?',hero:!s.bot&&i===0?myHero():''})}<label class="vh" for="seat-${i}">Nama pemain ${i+1}</label><input class="field" id="seat-${i}" data-seat="${i}" maxlength="12" value="${esc(s.name)}" autocomplete="off">
       <div class="seg" role="group" aria-label="Jenis pemain ${i+1}"><button data-do="seat-type" data-i="${i}" data-v="0" aria-pressed="${!s.bot}">Orang</button><button data-do="seat-type" data-i="${i}" data-v="1" aria-pressed="${s.bot}">Bot</button></div>
       ${s.bot?lvlSelect(`data-lvl="${i}"`,s.lvl||3,`Level bot ${i+1}`):''}
       ${CFG.seats.length>3?`<button class="x" data-do="seat-del" data-i="${i}" aria-label="Hapus pemain ${i+1}">×</button>`:''}</div>`).join('')}</div>
@@ -2576,7 +2639,7 @@ function menuHTML(){
   const slots=[0,1,2].map(i=>recent[i]?`<span class="bslot on">${lico('badge',26)}<b>${esc(recent[i].name)}</b></span>`:`<span class="bslot">${lico('lock',22)}<b>Terkunci</b></span>`).join('');
   const un=clothUnlocked();
   return `<div class="lobby"><header class="lbar">
-    <button class="lprof" data-do="profile" aria-label="Profil ${nm}, ${r.name}"><span class="lav" aria-hidden="true">${esc((clean(UI.myName,12)||'K').slice(0,1).toUpperCase())}<i>${r.i+1}</i></span>
+    <button class="lprof" data-do="profile" aria-label="Profil ${nm}, ${r.name}"><span class="lav" aria-hidden="true">${heroSVG({hero:myHero()})}<i>${r.i+1}</i></span>
       <span class="lpm"><b>${nm}</b><span>${r.name}</span><span class="lxp"><i style="width:${pct}%"></i></span></span><span class="lxpn">${PROF.xp}${r.next?'/'+r.next:''} XP</span></button>
     <button class="lchip" data-do="profile">${lico('badge')}<b>Lencana ${nb}/${BADGES.length}</b></button>
     <span class="lsp"></span>
@@ -2595,7 +2658,7 @@ function menuHTML(){
     <button class="tile td" data-do="daily" aria-label="Tantangan hari ini: ${esc(dl.c.t)}"><span class="ribbon">${dl.done?'Selesai ✓':`+${DAILY_XP} XP`}</span><span class="art">${ART.daily}</span><b class="ttl">Tantangan</b><span class="sub2">${esc(dl.c.t)}</span><span class="pill">${dl.done?'Besok ada lagi':`${untilMidnight()} lagi`}</span></button>
   </div>
   ${saved&&saved.S?`<div class="lbottom"><div class="lcard lres"><span class="mini" aria-hidden="true"></span><span class="lct"><b>Lanjutkan game</b><span>Ronde ${saved.S.round}/${ROUNDS} · ${saved.S.players.length} pemain</span></span><button class="btn gold" data-do="resume">Lanjut</button></div></div>`:''}
-  <nav class="lnav" aria-label="Menu">${hb('sheet-settings','gear','Pengaturan')}<span class="lsp"></span>${hb('sheet-missions','mis','Misi',mis.length?`<i class="dot">${mis.length}</i>`:'')}${hb('sheet-records','rec','Rekor')}${hb('profile','badge','Lencana')}${hb('sheet-cloths','col','Koleksi')}${hb('help','help','Cara main')}<span class="lsp"></span>
+  <nav class="lnav" aria-label="Menu">${hb('sheet-settings','gear','Pengaturan')}<span class="lsp"></span>${hb('sheet-missions','mis','Misi',mis.length?`<i class="dot">${mis.length}</i>`:'')}${hb('sheet-records','rec','Rekor')}${hb('profile','badge','Lencana')}${hb('sheet-cloths','col','Hero & Koleksi')}${hb('help','help','Cara main')}<span class="lsp"></span>
     <div class="lcloth" role="group" aria-label="Taplak meja">${Object.keys(CLOTHS).map(k=>`<button class="csw" data-do="cloth" data-v="${k}" aria-pressed="${PREF.cloth===k}" aria-label="Taplak ${CLOTHS[k]}${un.includes(k)?'':' (terkunci)'}" ${un.includes(k)?'':'disabled'} style="--sw:${CLOTH_SW[k]}"></button>`).join('')}</div></nav>
 </div>`;
 }
@@ -2624,6 +2687,7 @@ function clothsHTML(){
   const cur=skinOk(PREF.skin)?PREF.skin:'biasa';
   const sk=SKINS.map(([k,n,need,ok])=>{const o=ok();return `<button class="skinpick" data-do="skin" data-v="${k}" data-skin="${k}" aria-pressed="${cur===k}" ${o?'':'disabled'}><span class="hc">${img(IMG.act('agr','info'),'Contoh kartu skin '+n,300,415)}</span><b>${n}</b><span>${o?(cur===k?'Dipakai':'Ketuk untuk pakai'):need}</span></button>`}).join('');
   return `<h2>Koleksi</h2><p class="sub">Hanya tampilan. Tidak ada bonus atau buff, dan tidak ada yang dijual.</p>
+  <h3 class="kh">Hero kamu</h3><div class="herolist">${HERO_META.map(h=>{const o=heroUnlocked(h.id),on=myHero()===h.id;return `<button class="heropick" data-do="hero" data-v="${h.id}" aria-pressed="${on}" ${o?'':'disabled'} style="--ha:${h.aura}"><span class="hpic">${heroSVG({hero:h.id})}</span><b>${h.name}</b><span>${o?(on?'Dipakai':h.title):HERO_NEED[h.id][0]}</span></button>`}).join('')}</div>
   <h3 class="kh">Skin kartu saham kamu</h3><div class="skinlist">${sk}</div>
   <h3 class="kh">Taplak meja</h3><div class="clothlist">${rows}</div><button class="btn gold" data-do="close-sheet" data-autofocus>Tutup</button>`;
 }
@@ -2644,7 +2708,7 @@ function lobbyHTML(){
     const seats=lobbySeats();const extra=remoteJoiners().length+1+NET.lobbyBots.length-5;
     return `<div class="menu">${head}<p class="pitch">Bagikan kode ini. Teman membuka halaman ini, pilih <b>Main online</b>, lalu masukkan kodenya.</p></section>
     <section class="panel" style="max-width:560px;width:100%;align-self:center"><h2>Pemain (${seats.length}/5)</h2>
-      <ul class="lob">${seats.map((s,i)=>`<li>${avHTML({id:i,name:s.name})}<span class="oname">${esc(s.name)}</span>${s.cid===NET.cid?'<span class="tag me">Kamu · host</span>':''}${s.bot?`${lvlSelect(`data-botlvl="${esc(s.name)}"`,s.lvl,`Level bot ${esc(s.name)}`)}<button class="x" data-do="bot-del" data-n="${esc(s.name)}" aria-label="Hapus bot ${esc(s.name)}">×</button>`:''}</li>`).join('')}</ul>
+      <ul class="lob">${seats.map((s,i)=>`<li>${avHTML({id:i,name:s.name,hero:s.hero})}<span class="oname">${esc(s.name)}</span>${s.cid===NET.cid?'<span class="tag me">Kamu · host</span>':''}${s.bot?`${lvlSelect(`data-botlvl="${esc(s.name)}"`,s.lvl,`Level bot ${esc(s.name)}`)}<button class="x" data-do="bot-del" data-n="${esc(s.name)}" aria-label="Hapus bot ${esc(s.name)}">×</button>`:''}</li>`).join('')}</ul>
       ${extra>0?`<p class="sub">${extra} orang lain menonton karena kursi penuh.</p>`:''}
       <div class="row">${seats.length<5?`${lvlSelect('data-newlvl="1"',UI.newLvl||3,'Level bot baru')}<button class="btn ghost" data-do="bot-add">+ Tambah bot</button>`:''}<button class="btn gold big" data-do="room-start" ${seats.length>=3?'':'disabled'}>Mulai permainan</button></div>
       ${seats.length<3?'<p class="sub">Butuh minimal 3 pemain. Tunggu teman atau tambah bot.</p>':''}
@@ -2653,7 +2717,7 @@ function lobbyHTML(){
   const lb=NET.lobby;
   return `<div class="menu">${head}<p class="pitch">${NET.hostSeen?'Kamu sudah masuk. Menunggu host memulai permainan.':(Date.now()-(NET.joinedAt||0)>8000?'Host belum ditemukan. Cek kode room, dan pastikan host masih membuka room.':'Mencari host room ini…')}</p></section>
     <section class="panel" style="max-width:560px;width:100%;align-self:center"><h2>Pemain</h2>
-    ${lb&&Array.isArray(lb.seats)?`<ul class="lob">${lb.seats.map((s,i)=>`<li>${avHTML({id:i,name:String(s.n||'?')})}<span class="oname">${esc(s.n)}</span>${s.b?`<span class="tag l${+s.l||3}">Bot ${+s.l||3}</span>`:''}</li>`).join('')}</ul>`:'<p class="wait">Menunggu daftar pemain dari host</p>'}
+    ${lb&&Array.isArray(lb.seats)?`<ul class="lob">${lb.seats.map((s,i)=>`<li>${avHTML({id:i,name:String(s.n||'?'),hero:validHero(s.h)})}<span class="oname">${esc(s.n)}</span>${s.b?`<span class="tag l${+s.l||3}">Bot ${+s.l||3}</span>`:''}</li>`).join('')}</ul>`:'<p class="wait">Menunggu daftar pemain dari host</p>'}
     <p class="sub">Kalau namamu tidak muncul, kursi mungkin penuh. Kamu tetap bisa menonton.</p>
     <div class="row"><button class="btn ghost warn" data-do="room-leave">Keluar room</button></div></section></div>`;
 }
@@ -3143,7 +3207,7 @@ function handle(d,b){
     case 'backdrop':if(UI.sheet){UI.sheet=null;step()}else if(UI.paused){UI.paused=false;step()}return;
     case 'start':{
       if(!CFG.seats.some(s=>!s.bot))return;
-      const seats=CFG.seats.map((s,i)=>({name:clean(s.name,12)||(s.bot?'Bot '+(i+1):'Pemain '+(i+1)),bot:s.bot,lvl:s.lvl||3}));
+      const seats=CFG.seats.map((s,i)=>({name:clean(s.name,12)||(s.bot?'Bot '+(i+1):'Pemain '+(i+1)),bot:s.bot,lvl:s.lvl||3,hero:!s.bot&&i===0?myHero():''}));
       S=null;newGame(seats,false);UI.screen='game';window.scrollTo(0,0);step();return}
     case 'resume':{const sv=store.get(K.save);if(sv&&sv.S){S=sv.S;if(S.clock===undefined)S.clock=+PREF.clock||0;UI.screen='game';UI.paused=false;UI.sheet=null;UI.revealedTo=null;UI.lastKey='';window.scrollTo(0,0);step()}return}
     case 'pause':pause();return;
@@ -3160,6 +3224,7 @@ function handle(d,b){
     case 'room-rejoin':{const l=store.get(K.last);if(l&&/^[A-Z0-9]{4}$/.test(l.code))connect(l.code,false);return}
     case 'room-leave':if(NET.host&&S&&S.phase!=='end'&&!UI.confirmLeave){UI.confirmLeave=true;b.textContent='Yakin? Ketuk lagi';return}UI.confirmLeave=false;UI.paused=false;if(NET.host)store.del(K.host);leaveRoom(false);return;
     case 'view':{PREF.view=b.dataset.v==='2d'?'2d':'3d';savePref();render();toast(PREF.view==='2d'?'Meja 2D (datar)':'Meja 3D');return}
+    case 'hero':{const v=b.dataset.v;if(heroUnlocked(v)){PREF.hero=v;savePref();render();sfx('pick')}return}
     case 'skin':{const v=b.dataset.v;if(skinOk(v)){PREF.skin=v;savePref();render();sfx('pick')}return}
     case 'cloth':{const v=b.dataset.v;if(clothUnlocked().includes(v)){PREF.cloth=v;savePref();render()}return}
     case 'bot-add':{const used=lobbySeats().map(s=>s.name);NET.lobbyBots.push({name:BOT_NAMES.find(n=>!used.includes(n))||'Bot',lvl:UI.newLvl||3});hostLobbySync();render();return}
