@@ -170,3 +170,9 @@ Known limit:
 - Laptop: keys 1–9 pick card, S keep, A activate, ←/→ bid or sell amount, Enter lock/sell/next, Space next, L log, F full screen, Esc pause; point at a card = big preview; full-screen button in the top bar.
 - Desktop table: front seats join the side columns (more room in the middle); bidding box is compact.
 - Tests: clocktest.js (human never acts: 12/12 games end, max wait 9 s), clock2.js (activation = 10 s).
+
+## v1.5 (2026-12-08): 3D table and card skins
+- 3D table view (default on screens at least 1100×600): the table tilts away from you, the Bankir stands behind it (original character), and the seats, banker tag and your own area stand up so they stay easy to read and click. Setting "Tampilan meja: 3D / 2D" in Pengaturan, the pause menu and the setup screen.
+- The full table layout now starts at 600 px tall (was 700), so it works in laptop browsers; short screens use smaller cards and seats.
+- Card skins for your own share cards (Biasa, Emas, Neon, Holo, Api), unlocked by XP, wins and badges. Looks only: no bonus or buff, the card picture never changes. Picker in Koleksi.
+- Rules, MoneyLab card art and the 10-second turn clock are unchanged.
