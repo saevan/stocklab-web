@@ -1111,7 +1111,9 @@ const store={
 let S=null;
 let SIM=0; // >0 while a bot tests a move on a copy of the game (no log, sound or animation)
 let CFG=store.get(K.cfg)||{seats:[{name:'Kamu',bot:false},{name:'Ari',bot:true},{name:'Budi',bot:true},{name:'Cika',bot:true}]};
-let PREF=Object.assign({sound:true,speed:'normal',tips:true,anim:true,cloth:'kertas',clock:5,qlvl:3},store.get(K.pref)||{});
+let PREF=Object.assign({sound:true,speed:'normal',tips:true,anim:true,cloth:'kertas',clock:10,qlvl:3},store.get(K.pref)||{});
+// v1.3b: default time per action is 10 s (5 s was too fast). Move players who still have the old 5 s default to 10 s, once.
+if(PREF.clockV!==2){if(+PREF.clock===5)PREF.clock=10;PREF.clockV=2;store.set(K.pref,PREF)}
 const UI={prevSnap:null,dealHidden:new Set(),lastEv:0,evGid:'',seen:new Set(),lastPos:{},animDone:new Set(),sheetKey:'',seenGid:'',screen:'menu',bid:1,sellType:null,sellQty:0,infoSel:[],revealedTo:null,sheet:null,paused:false,confirmRestart:false,kbd:false,lastKey:'',turnKey:'',fx:null,lastHuman:null,
   myName:store.get(K.name)||'',codeDraft:'',netErr:'',netBusy:false};
 let botTimer=null;
