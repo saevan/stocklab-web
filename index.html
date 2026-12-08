@@ -1068,6 +1068,53 @@ button.tile:hover,.tb:hover{translate:0 -6px;rotate:-1deg}
 }
 @media (max-width:699px){.tile .pill{white-space:nowrap;font-size:.72rem;padding:4px 9px}.tile .art svg{width:min(100%,150px)}.tile{min-height:210px}.tj,.tb,.td{min-height:230px}}
 @media (prefers-reduced-motion:reduce){button.tile:hover,.tb:hover{translate:none;rotate:none}.tile::after{display:none}}
+
+/* Hololive hero portraits */
+.av .hero-portrait,.lav .hero-portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.av .ordb,.lav i{z-index:1}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin:14px 0;max-height:52vh;overflow:auto;padding:4px}
+.hero-option{padding:7px;border:2px solid var(--color-ink);border-radius:14px;background:var(--color-card);color:var(--color-ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit}
+.hero-option[aria-pressed="true"]{background:var(--color-accent);outline:3px solid var(--color-ink);outline-offset:1px}
+.hero-option[hidden]{display:none}
+.hero-option:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+.hero-option img{width:76px;height:76px;border-radius:10px;object-fit:cover}
+.hero-option span{font-size:12px;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.hero-select{display:flex;align-items:center;gap:8px;text-align:left;white-space:normal}
+.hero-select img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.seat .hero-select{flex-basis:100%;margin-top:4px}
+.hero-credit{font-size:11px;opacity:.7}
+
+/* ---------- v1.5: 3D table (seen from your chair) ---------- */
+@media (min-width:1100px) and (min-height:700px){
+  body.t3d.ingame #screen{perspective:1500px;perspective-origin:50% -20%}
+  body.t3d .tbl{transform-origin:50% 100%;transform:rotateX(18deg);transform-style:preserve-3d;isolation:auto}
+  /* people, the banker tag, your own area and the history panel stand up, so they stay easy to read and click */
+  body.t3d .banker,body.t3d .opp,body.t3d .me,body.t3d .tbl.feed-open .feed{transform-origin:50% 100%;transform:rotateX(-18deg)}
+  body.t3d .tbl::before{box-shadow:inset 0 0 0 3px color-mix(in oklab,var(--felt) 80%,var(--color-paper)),inset 0 30px 60px color-mix(in oklab,var(--color-ink) 35%,transparent),0 50px 80px -30px color-mix(in oklab,var(--color-ink) 70%,transparent)}
+  body.t3d .market .gcard{box-shadow:0 14px 18px -10px color-mix(in oklab,var(--color-ink) 60%,transparent)}
+}
+/* ---------- v1.5: card skins (looks only) on YOUR share cards ---------- */
+.hc{position:relative}
+:is(body[data-skin="emas"] .me,.skinpick[data-skin="emas"]) .hc img{box-shadow:0 0 0 3px #ffc531,0 0 0 5px #8a5a00,0 0 18px 4px rgb(255 197 49 / .55)}
+:is(body[data-skin="neon"] .me,.skinpick[data-skin="neon"]) .hc img{box-shadow:0 0 0 3px #5ee7ff,0 0 14px 4px #5ee7ff,0 0 34px 8px rgb(58 142 240 / .7)}
+:is(body[data-skin="holo"] .me,.skinpick[data-skin="holo"]) .hc img{box-shadow:0 0 0 3px #fff,0 0 18px 4px rgb(179 136 255 / .65)}
+:is(body[data-skin="api"] .me,.skinpick[data-skin="api"]) .hc img{box-shadow:0 0 0 3px #ffb703,0 0 16px 5px #ff7a1a,0 -10px 26px 4px rgb(255 60 0 / .5);animation:skinfire 1.1s ease-in-out infinite}
+:is(body[data-skin="emas"] .me,.skinpick[data-skin="emas"]) .hc::after,:is(body[data-skin="holo"] .me,.skinpick[data-skin="holo"]) .hc::after{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgb(255 255 255 / .6) 50%,transparent 62%);background-size:250% 100%;animation:skinshine 2.8s linear infinite;mix-blend-mode:soft-light}
+:is(body[data-skin="holo"] .me,.skinpick[data-skin="holo"]) .hc::after{background:linear-gradient(115deg,transparent 30%,rgb(255 255 255 / .55) 50%,transparent 70%),linear-gradient(125deg,#ff7aa8,#ffd23f,#7cf0b0,#5ee7ff,#b388ff,#ff7aa8);background-size:250% 100%,300% 100%;mix-blend-mode:overlay;opacity:.7}
+@keyframes skinshine{from{background-position:160% 0,0 0}to{background-position:-60% 0,100% 0}}
+@keyframes skinfire{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) saturate(1.2)}}
+body.noanim .hc::after,body.noanim .hc img{animation:none!important}
+@media (prefers-reduced-motion:reduce){.hc::after,.hc img{animation:none!important}}
+.kh{margin:var(--space-md) 0 var(--space-xs);font-size:var(--text-md,1rem)}
+.skinlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:var(--space-sm)}
+.skinpick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:16px;border:2px solid transparent;background:var(--color-card);color:var(--color-ink);font:inherit;cursor:pointer;text-align:center}
+.skinpick .hc{display:block;width:58px}
+.skinpick .hc img{display:block;width:100%;height:auto;border-radius:6px}
+.skinpick b{font-size:.95rem}
+.skinpick>span:last-child{font-size:.72rem;font-weight:600;color:var(--color-muted);line-height:1.2}
+.skinpick[aria-pressed="true"]{border-color:var(--color-ink);box-shadow:0 0 0 3px var(--color-accent)}
+.skinpick:disabled{cursor:not-allowed;opacity:.55}
+.skinpick:disabled .hc img{filter:grayscale(.7)}
 </style>
 
 
@@ -1149,13 +1196,23 @@ const store={
   del(k){try{localStorage.removeItem(k)}catch(e){}}
 };
 
+const HEROES=[{"id":"tokino-sora","name":"Tokino Sora","file":"tokino-sora.png"},{"id":"roboco-san","name":"Robocosan","file":"roboco-san.png"},{"id":"aki-rosenthal","name":"Aki Rosenthal","file":"aki-rosenthal.png"},{"id":"akai-haato","name":"Akai Haato","file":"akai-haato.png"},{"id":"shirakami-fubuki","name":"Shirakami Fubuki","file":"shirakami-fubuki.png"},{"id":"natsuiro-matsuri","name":"Natsuiro Matsuri","file":"natsuiro-matsuri.png"},{"id":"nakiri-ayame","name":"Nakiri Ayame","file":"nakiri-ayame.png"},{"id":"yuzuki-choco","name":"Yuzuki Choco","file":"yuzuki-choco.png"},{"id":"oozora-subaru","name":"Oozora Subaru","file":"oozora-subaru.png"},{"id":"azki","name":"AZKi","file":"azki.png"},{"id":"ookami-mio","name":"Ookami Mio","file":"ookami-mio.png"},{"id":"sakuramiko","name":"Sakura Miko","file":"sakuramiko.png"},{"id":"nekomata-okayu","name":"Nekomata Okayu","file":"nekomata-okayu.png"},{"id":"inugami-korone","name":"Inugami Korone","file":"inugami-korone.png"},{"id":"hoshimachi-suisei","name":"Hoshimachi Suisei","file":"hoshimachi-suisei.png"},{"id":"usada-pekora","name":"Usada Pekora","file":"usada-pekora.png"},{"id":"shiranui-flare","name":"Shiranui Flare","file":"shiranui-flare.png"},{"id":"shirogane-noel","name":"Shirogane Noel","file":"shirogane-noel.png"},{"id":"houshou-marine","name":"Houshou Marine","file":"houshou-marine.png"},{"id":"tsunomaki-watame","name":"Tsunomaki Watame","file":"tsunomaki-watame.png"},{"id":"tokoyami-towa","name":"Tokoyami Towa","file":"tokoyami-towa.png"},{"id":"himemori-luna","name":"Himemori Luna","file":"himemori-luna.png"},{"id":"yukihana-lamy","name":"Yukihana Lamy","file":"yukihana-lamy.png"},{"id":"momosuzu-nene","name":"Momosuzu Nene","file":"momosuzu-nene.png"},{"id":"shishiro-botan","name":"Shishiro Botan","file":"shishiro-botan.png"},{"id":"omaru-polka","name":"Omaru Polka","file":"omaru-polka.png"},{"id":"la-darknesss","name":"La+ Darknesss","file":"la-darknesss.png"},{"id":"takane-lui","name":"Takane Lui","file":"takane-lui.png"},{"id":"hakui-koyori","name":"Hakui Koyori","file":"hakui-koyori.png"},{"id":"kazama-iroha","name":"Kazama Iroha","file":"kazama-iroha.png"},{"id":"sakamata-chloe","name":"[Affiliate] Sakamata Chloe","file":"sakamata-chloe.png"},{"id":"ayunda-risu","name":"Ayunda Risu","file":"ayunda-risu.png"},{"id":"moona-hoshinova","name":"Moona Hoshinova","file":"moona-hoshinova.png"},{"id":"airani-iofifteen","name":"Airani Iofifteen","file":"airani-iofifteen.png"},{"id":"kureiji-ollie","name":"Kureiji Ollie","file":"kureiji-ollie.png"},{"id":"anya-melfissa","name":"Anya Melfissa","file":"anya-melfissa.png"},{"id":"pavolia-reine","name":"Pavolia Reine","file":"pavolia-reine.png"},{"id":"vestia-zeta","name":"Vestia Zeta","file":"vestia-zeta.png"},{"id":"kaela-kovalskia","name":"Kaela Kovalskia","file":"kaela-kovalskia.png"},{"id":"kobo-kanaeru","name":"Kobo Kanaeru","file":"kobo-kanaeru.png"},{"id":"mori-calliope","name":"Mori Calliope","file":"mori-calliope.png"},{"id":"takanashi-kiara","name":"Takanashi Kiara","file":"takanashi-kiara.png"},{"id":"ninomae-inanis","name":"Ninomae Ina\u2019nis","file":"ninomae-inanis.png"},{"id":"watson-amelia","name":"[Affiliate] Watson Amelia","file":"watson-amelia.png"},{"id":"irys","name":"IRyS","file":"irys.png"},{"id":"ouro-kronii","name":"Ouro Kronii","file":"ouro-kronii.png"},{"id":"hakos-baelz","name":"Hakos Baelz","file":"hakos-baelz.png"},{"id":"shiori-novella","name":"Shiori Novella","file":"shiori-novella.png"},{"id":"koseki-bijou","name":"Koseki Bijou","file":"koseki-bijou.png"},{"id":"nerissa-ravencroft","name":"Nerissa Ravencroft","file":"nerissa-ravencroft.png"},{"id":"fuwawa-abyssgard","name":"Fuwawa Abyssgard","file":"fuwawa-abyssgard.png"},{"id":"mococo-abyssgard","name":"Mococo Abyssgard","file":"mococo-abyssgard.png"},{"id":"elizabeth-rose-bloodflame","name":"Elizabeth Rose Bloodflame","file":"elizabeth-rose-bloodflame.png"},{"id":"gigi-murin","name":"Gigi Murin","file":"gigi-murin.png"},{"id":"cecilia-immergreen","name":"Cecilia Immergreen","file":"cecilia-immergreen.png"},{"id":"raora-panthera","name":"Raora Panthera","file":"raora-panthera.png"},{"id":"otonose-kanade","name":"Otonose Kanade","file":"otonose-kanade.png"},{"id":"ichijou-ririka","name":"Ichijou Ririka","file":"ichijou-ririka.png"},{"id":"juufuutei-raden","name":"Juufuutei Raden","file":"juufuutei-raden.png"},{"id":"todoroki-hajime","name":"Todoroki Hajime","file":"todoroki-hajime.png"},{"id":"isaki-riona","name":"Isaki Riona","file":"isaki-riona.png"},{"id":"koganei-niko","name":"Koganei Niko","file":"koganei-niko.png"},{"id":"mizumiya-su","name":"Mizumiya Su","file":"mizumiya-su.png"},{"id":"rindo-chihaya","name":"Rindo Chihaya","file":"rindo-chihaya.png"},{"id":"kikirara-vivi","name":"Kikirara Vivi","file":"kikirara-vivi.png"},{"id":"achichi-mela","name":"Achichi Mela","file":"achichi-mela.png"},{"id":"sorashina-sopia","name":"Sorashina Sopia","file":"sorashina-sopia.png"},{"id":"suzuna-tsuzuri","name":"Suzuna Tsuzuri","file":"suzuna-tsuzuri.png"},{"id":"hyakuto-kyoko","name":"Hyakuto Kyoko","file":"hyakuto-kyoko.png"},{"id":"izuki-michiru","name":"Izuki Michiru","file":"izuki-michiru.png"},{"id":"hanazono-sayaka","name":"Hanazono Sayaka","file":"hanazono-sayaka.png"},{"id":"kazeshiro-yuki","name":"Kazeshiro Yuki","file":"kazeshiro-yuki.png"},{"id":"minato-aqua","name":"[Alum] Minato Aqua","file":"minato-aqua.png"},{"id":"murasaki-shion","name":"[Alum] Murasaki Shion","file":"murasaki-shion.png"},{"id":"amane-kanata","name":"[Alum] Amane Kanata","file":"amane-kanata.png"},{"id":"kiryu-coco","name":"[Alum] Kiryu Coco","file":"kiryu-coco.png"},{"id":"gawr-gura","name":"[Alum] Gawr Gura","file":"gawr-gura.png"},{"id":"tsukumo-sana","name":"[Alum] Tsukumo Sana","file":"tsukumo-sana.png"},{"id":"ceres-fauna","name":"[Alum] Ceres Fauna","file":"ceres-fauna.png"},{"id":"nanashi-mumei","name":"[Alum] Nanashi Mumei","file":"nanashi-mumei.png"},{"id":"hiodoshi-ao","name":"[Alum] Hiodoshi Ao","file":"hiodoshi-ao.png"},{"id":"harusaki-nodoka","name":"[Retirement] Harusaki Nodoka","file":"harusaki-nodoka.png"},{"id":"friend-a","name":"[Retirement] Friend A (A-chan)","file":"friend-a.png"}];
+const heroById=id=>HEROES.find(h=>h.id===id);
+const validHero=id=>heroById(id)?id:'';
+function heroFor(p){return heroById(p.hero)||HEROES[Math.abs(Number(p.id)||0)%HEROES.length]}
+function heroPortrait(p){const h=heroFor(p);return `<img class="hero-portrait" src="heroes/${h.file}" alt="${esc(h.name)}" decoding="async">`}
+function heroButton(id,seat){const h=heroById(id)||HEROES[0];return `<button class="btn ghost hero-select" data-do="hero-open" ${seat==null?'':`data-seat="${seat}"`}><img src="heroes/${h.file}" alt=""><span>Hero: ${esc(h.name)} · Pilih</span></button>`}
+function heroesHTML(sh){const current=sh.seat==null?PREF.hero:CFG.seats[sh.seat]?.hero;return `<h2>Pilih hero</h2><p class="sub">Pilih karakter untuk kursimu.</p><label for="hero-search">Cari karakter</label><input class="field" id="hero-search" data-hero-search="1" placeholder="Nama karakter" autocomplete="off"><div class="hero-grid">${HEROES.map(h=>`<button class="hero-option" data-do="hero-pick" data-hero="${h.id}" data-search="${esc(h.name.toLowerCase())}" aria-pressed="${h.id===(current||HEROES[0].id)}"><img src="heroes/${h.file}" alt="" loading="lazy" decoding="async"><span>${esc(h.name)}</span></button>`).join('')}</div><p id="hero-empty" hidden>Tidak ada karakter yang cocok.</p><p class="hero-credit">Karakter &amp; gambar © COVER Corp. · hololive</p><button class="btn gold" data-do="hero-back">Kembali</button>`}
+
 /* ================= state ================= */
 let S=null;
 let SIM=0; // >0 while a bot tests a move on a copy of the game (no log, sound or animation)
 let CFG=store.get(K.cfg)||{seats:[{name:'Kamu',bot:false},{name:'Ari',bot:true},{name:'Budi',bot:true},{name:'Cika',bot:true}]};
-let PREF=Object.assign({sound:true,speed:'normal',tips:true,anim:true,cloth:'kertas',clock:10,qlvl:3},store.get(K.pref)||{});
+let PREF=Object.assign({sound:true,speed:'normal',tips:true,anim:true,cloth:'kertas',clock:10,qlvl:3,view:'3d',skin:'biasa'},store.get(K.pref)||{});
 // v1.3b: default time per action is 10 s (5 s was too fast). Move players who still have the old 5 s default to 10 s, once.
 if(PREF.clockV!==2){if(+PREF.clock===5)PREF.clock=10;PREF.clockV=2;store.set(K.pref,PREF)}
+if(!validHero(PREF.hero))PREF.hero=HEROES[0].id;
+CFG.seats.forEach((s,i)=>{if(!validHero(s.hero))s.hero=i===0?PREF.hero:HEROES[i%HEROES.length].id});
 const UI={prevSnap:null,dealHidden:new Set(),lastEv:0,evGid:'',seen:new Set(),lastPos:{},animDone:new Set(),sheetKey:'',seenGid:'',screen:'menu',bid:1,sellType:null,sellQty:0,infoSel:[],revealedTo:null,sheet:null,paused:false,confirmRestart:false,kbd:false,lastKey:'',turnKey:'',fx:null,lastHuman:null,
   myName:store.get(K.name)||'',codeDraft:'',netErr:'',netBusy:false};
 let botTimer=null;
@@ -1218,7 +1275,7 @@ function newGame(seats,online){
   const so=shuffle(STOCKS.slice());
   const ed=buildEcon();const news={};STOCKS.forEach(s=>news[s]=ed.splice(0,ROUNDS));
   const price={};STOCKS.forEach(s=>price[s]=SECTORS[s].start);
-  const players=seats.map((s,i)=>({id:i,name:s.name,bot:!!s.bot,lvl:s.bot?(+s.lvl||3):0,...(s.bp?{bp:s.bp}:{}),cid:s.cid||'',coins:START_COINS,sh:{keu:0,kon:0,agr:0,tam:0,rd:0},art:{},loan:false,peek:{}}));
+  const players=seats.map((s,i)=>({id:i,name:s.name,hero:validHero(s.hero)||(!s.bot&&i===0?PREF.hero:HEROES[i%HEROES.length].id),bot:!!s.bot,lvl:s.bot?(+s.lvl||3):0,...(s.bp?{bp:s.bp}:{}),cid:s.cid||'',coins:START_COINS,sh:{keu:0,kon:0,agr:0,tam:0,rd:0},art:{},loan:false,peek:{}}));
   const ack=S&&S.ack?S.ack:{};
   S={v:3,gid:Math.random().toString(36).slice(2,8),online:!!online,so,players,order:shuffle(players.map(p=>p.id)),price,news,deck:buildActions(),discard:[],market:[],
      round:1,phase:'bid',bids:{},sub:null,draft:null,sell:null,newsRes:null,lastNews:{},ready:{},ack,log:[],logId:0,seen:{},sold:{},
@@ -2029,9 +2086,9 @@ async function connect(code,asHost,resumeS){
   NET.unsub.push(r.onPeers(ch=>asHost?onHostPeers(ch.peers):onClientPeers(ch.peers),e=>{UI.netErr='Koneksi room terputus ('+e.code+').';render()}));
   NET.unsub.push(r.onConnection(c=>{NET.connected=c;renderTop()}));
   if(asHost){
-    NET.lobbySig='';if(resumeS){S=resumeS;UI.screen='game';r.presence({app:'sl',host:1,cid:NET.cid,name:myName(),lobby:null});step()}
+    NET.lobbySig='';if(resumeS){S=resumeS;UI.screen='game';r.presence({app:'sl',host:1,cid:NET.cid,name:myName(),hero:PREF.hero,lobby:null});step()}
     else{S=null;NET.lobbyBots=[];UI.screen='lobby';hostLobbySync();render()}
-  }else{S=null;UI.screen='lobby';r.presence({app:'sl',cid:NET.cid,name:myName()}).catch(()=>{});render()}
+  }else{S=null;UI.screen='lobby';r.presence({app:'sl',cid:NET.cid,name:myName(),hero:PREF.hero}).catch(()=>{});render()}
   return true;
 }
 function leaveRoom(quiet){
@@ -2045,18 +2102,18 @@ function remoteJoiners(){
   const seen=new Set();const out=[];
   for(const p of NET.r.peers()){
     const pr=p.presence||{};if(p.sameTab||pr.app!=='sl'||pr.host||typeof pr.cid!=='string'||pr.cid===NET.cid||seen.has(pr.cid))continue;
-    seen.add(pr.cid);out.push({name:clean(pr.name,12)||'Pemain',cid:clean(pr.cid,12),bot:false});
+    seen.add(pr.cid);out.push({name:clean(pr.name,12)||'Pemain',cid:clean(pr.cid,12),hero:validHero(pr.hero),bot:false});
   }
   return out;
 }
 function lobbySeats(){
-  const all=[{name:myName(),cid:NET.cid,bot:false},...remoteJoiners()];
+  const all=[{name:myName(),cid:NET.cid,hero:PREF.hero,bot:false},...remoteJoiners()];
   const humansCap=Math.max(1,5-NET.lobbyBots.length);
-  return [...all.slice(0,humansCap),...NET.lobbyBots.map(b=>({name:b.name,bot:true,cid:'',lvl:b.lvl||3}))].slice(0,5);
+  return [...all.slice(0,humansCap),...NET.lobbyBots.map((b,i)=>({name:b.name,hero:validHero(b.hero)||HEROES[(all.length+i)%HEROES.length].id,bot:true,cid:'',lvl:b.lvl||3}))].slice(0,5);
 }
 function hostLobbySync(){
   if(!NET.r||!NET.host||S)return;
-  const pr={app:'sl',host:1,cid:NET.cid,name:myName(),st:null,lobby:{code:NET.code,seats:lobbySeats().map(s=>({n:s.name,b:s.bot?1:0,l:s.lvl||0}))}};
+  const pr={app:'sl',host:1,cid:NET.cid,name:myName(),st:null,lobby:{code:NET.code,seats:lobbySeats().map(s=>({n:s.name,h:s.hero,b:s.bot?1:0,l:s.lvl||0}))}};
   const sig=JSON.stringify(pr);if(sig===NET.lobbySig)return;NET.lobbySig=sig; // unchanged: do not resend (it made the lobby redraw every few seconds)
   NET.r.presence(pr).catch(()=>{NET.lobbySig=''});
 }
@@ -2438,7 +2495,7 @@ function reportHTML(){
 
 /* ================= render ================= */
 const PHASES=[['bid','1 Bidding'],['draft','2 Aksi'],['sell','3 Jual'],['news','4 Ekonomi']];
-const avHTML=(p,extra)=>`<div class="av" style="--pc:${SEAT_COLORS[p.id%SEAT_COLORS.length]}" aria-hidden="true">${esc((p.name||'?').slice(0,1).toUpperCase())}${extra||''}</div>`;
+const avHTML=(p,extra)=>`<div class="av" style="--pc:${SEAT_COLORS[p.id%SEAT_COLORS.length]}" aria-hidden="true">${heroPortrait(p)}${extra||''}</div>`;
 const ordOf=id=>S.phase==='order'?(S.pick.got[id]?S.pick.got[id].num:'?'):(S.phase==='sell'?sellOrder():S.order).indexOf(id)+1;
 const img=(src,alt,w,h,cls)=>`<img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" ${cls?`class="${cls}"`:''} loading="lazy" decoding="async">`;
 const actImg=(c,cls)=>img(IMG.act(c.sec,c.act),`${NAMES[c.sec]} – ${ACTS[c.act].name}`,300,415,cls);
@@ -2463,7 +2520,7 @@ function setupHTML(){
   return `${UI.mode==='online'?`<section class="panel setup" aria-labelledby="m-online">
     <h2 id="m-online">Main online</h2>
     <p class="sub">Main bersama teman dari HP atau PC masing-masing. Satu orang membuat room, yang lain masuk dengan kode. Kursi kosong bisa diisi bot.</p>
-    <label for="online-name"><b>Namamu</b></label>
+    ${heroButton(PREF.hero)}<label for="online-name"><b>Namamu</b></label>
     <input class="field" id="online-name" data-name="1" maxlength="12" value="${esc(UI.myName)}" placeholder="Nama (maks. 12 huruf)" autocomplete="off">
     <div class="row"><button class="btn gold" data-do="room-create" ${UI.netBusy?'disabled':''}>Buat room</button></div>
     <label for="join-code"><b>Punya kode room?</b></label>
@@ -2476,12 +2533,13 @@ function setupHTML(){
   </section>`:`<section class="panel setup" aria-labelledby="m-local">
     <h2 id="m-local">${UI.mode==='bot'?'Lawan bot':'Bergantian di 1 perangkat'}</h2>
     <p class="sub">Atur 3–5 kursi. Satu orang + bot = main sendiri. Dua orang atau lebih = bergantian di satu perangkat.</p>
-    <div class="seats">${CFG.seats.map((s,i)=>`<div class="seat">${avHTML({id:i,name:s.name||'?'})}<label class="vh" for="seat-${i}">Nama pemain ${i+1}</label><input class="field" id="seat-${i}" data-seat="${i}" maxlength="12" value="${esc(s.name)}" autocomplete="off">
+    <div class="seats">${CFG.seats.map((s,i)=>`<div class="seat">${avHTML({id:i,name:s.name||'?',hero:s.hero})}<label class="vh" for="seat-${i}">Nama pemain ${i+1}</label><input class="field" id="seat-${i}" data-seat="${i}" maxlength="12" value="${esc(s.name)}" autocomplete="off">
       <div class="seg" role="group" aria-label="Jenis pemain ${i+1}"><button data-do="seat-type" data-i="${i}" data-v="0" aria-pressed="${!s.bot}">Orang</button><button data-do="seat-type" data-i="${i}" data-v="1" aria-pressed="${s.bot}">Bot</button></div>
-      ${s.bot?lvlSelect(`data-lvl="${i}"`,s.lvl||3,`Level bot ${i+1}`):''}
+      ${heroButton(s.hero,i)}${s.bot?lvlSelect(`data-lvl="${i}"`,s.lvl||3,`Level bot ${i+1}`):''}
       ${CFG.seats.length>3?`<button class="x" data-do="seat-del" data-i="${i}" aria-label="Hapus pemain ${i+1}">×</button>`:''}</div>`).join('')}</div>
     ${CFG.seats.length<5?'<div><button class="btn ghost" data-do="seat-add">+ Tambah pemain</button></div>':''}
     <div class="toggle-row"><span>Waktu per aksi</span><div class="seg" role="group" aria-label="Waktu per aksi">${[5,10,15,0].map(v=>`<button data-do="clock" data-v="${v}" aria-pressed="${(+PREF.clock||0)===v}">${v?v+' dtk':'Bebas'}</button>`).join('')}</div></div>
+  <div class="toggle-row"><span>Tampilan meja</span><div class="seg" role="group" aria-label="Tampilan meja"><button data-do="view" data-v="3d" aria-pressed="${PREF.view!=='2d'}">3D</button><button data-do="view" data-v="2d" aria-pressed="${PREF.view==='2d'}">2D</button></div></div>
     <div class="toggle-row"><span>Kecepatan bot</span><div class="seg" role="group" aria-label="Kecepatan bot"><button data-do="speed" data-v="normal" aria-pressed="${PREF.speed==='normal'}">Normal</button><button data-do="speed" data-v="fast" aria-pressed="${PREF.speed==='fast'}">Cepat</button></div></div>
     ${hasHuman?'':'<p class="err">Minimal 1 kursi harus dimainkan orang.</p>'}
     <div class="row"><button class="btn gold big" data-do="start" ${hasHuman?'':'disabled'}>Mulai main</button></div>
@@ -2499,7 +2557,7 @@ function menuHTML(){
   const slots=[0,1,2].map(i=>recent[i]?`<span class="bslot on">${lico('badge',26)}<b>${esc(recent[i].name)}</b></span>`:`<span class="bslot">${lico('lock',22)}<b>Terkunci</b></span>`).join('');
   const un=clothUnlocked();
   return `<div class="lobby"><header class="lbar">
-    <button class="lprof" data-do="profile" aria-label="Profil ${nm}, ${r.name}"><span class="lav" aria-hidden="true">${esc((clean(UI.myName,12)||'K').slice(0,1).toUpperCase())}<i>${r.i+1}</i></span>
+    <button class="lprof" data-do="profile" aria-label="Profil ${nm}, ${r.name}"><span class="lav" aria-hidden="true">${heroPortrait({id:0,hero:PREF.hero})}<i>${r.i+1}</i></span>
       <span class="lpm"><b>${nm}</b><span>${r.name}</span><span class="lxp"><i style="width:${pct}%"></i></span></span><span class="lxpn">${PROF.xp}${r.next?'/'+r.next:''} XP</span></button>
     <button class="lchip" data-do="profile">${lico('badge')}<b>Lencana ${nb}/${BADGES.length}</b></button>
     <span class="lsp"></span>
@@ -2518,7 +2576,7 @@ function menuHTML(){
     <button class="tile td" data-do="daily" aria-label="Tantangan hari ini: ${esc(dl.c.t)}"><span class="ribbon">${dl.done?'Selesai ✓':`+${DAILY_XP} XP`}</span><span class="art">${ART.daily}</span><b class="ttl">Tantangan</b><span class="sub2">${esc(dl.c.t)}</span><span class="pill">${dl.done?'Besok ada lagi':`${untilMidnight()} lagi`}</span></button>
   </div>
   ${saved&&saved.S?`<div class="lbottom"><div class="lcard lres"><span class="mini" aria-hidden="true"></span><span class="lct"><b>Lanjutkan game</b><span>Ronde ${saved.S.round}/${ROUNDS} · ${saved.S.players.length} pemain</span></span><button class="btn gold" data-do="resume">Lanjut</button></div></div>`:''}
-  <nav class="lnav" aria-label="Menu">${hb('sheet-settings','gear','Pengaturan')}<span class="lsp"></span>${hb('sheet-missions','mis','Misi',mis.length?`<i class="dot">${mis.length}</i>`:'')}${hb('sheet-records','rec','Rekor')}${hb('profile','badge','Lencana')}${hb('sheet-cloths','col','Koleksi')}${hb('help','help','Cara main')}<span class="lsp"></span>
+  <nav class="lnav" aria-label="Menu">${hb('hero-open','badge','Hero')}${hb('sheet-settings','gear','Pengaturan')}<span class="lsp"></span>${hb('sheet-missions','mis','Misi',mis.length?`<i class="dot">${mis.length}</i>`:'')}${hb('sheet-records','rec','Rekor')}${hb('profile','badge','Lencana')}${hb('sheet-cloths','col','Koleksi')}${hb('help','help','Cara main')}<span class="lsp"></span>
     <div class="lcloth" role="group" aria-label="Taplak meja">${Object.keys(CLOTHS).map(k=>`<button class="csw" data-do="cloth" data-v="${k}" aria-pressed="${PREF.cloth===k}" aria-label="Taplak ${CLOTHS[k]}${un.includes(k)?'':' (terkunci)'}" ${un.includes(k)?'':'disabled'} style="--sw:${CLOTH_SW[k]}"></button>`).join('')}</div></nav>
 </div>`;
 }
@@ -2536,16 +2594,25 @@ function recordsHTML(){
   <h3>5 total aset terbaikmu</h3><ol class="mis">${top}</ol><h3>Bot yang sudah kamu kalahkan</h3><ul class="career">${career}</ul>
   <p class="fine">Rekor tersimpan di browser ini saja dan hanya dibandingkan dengan dirimu sendiri.</p><button class="btn gold" data-do="close-sheet" data-autofocus>Tutup</button>`;
 }
+// Card skins: only change how YOUR share cards look. No bonus, no buff, the card picture stays the same.
+const SKINS=[['biasa','Biasa','Gratis',()=>true],['emas','Emas','Jadi Investor Muda (150 XP)',()=>PROF.xp>=150],['neon','Neon','Menang 3 kali',()=>PROF.wins>=3],
+  ['holo','Holo','Dapat 6 lencana',()=>Object.keys(PROF.badges).length>=6],['api','Api','Menang 10 kali',()=>PROF.wins>=10]];
+const skinOk=k=>{const x=SKINS.find(s=>s[0]===k);return !!x&&x[3]()};
 function clothsHTML(){
   const un=clothUnlocked();
   const rows=Object.keys(CLOTHS).map(k=>{const c=CHAPTERS.find(x=>x.cloth===k),ok=un.includes(k);
     return `<button class="clothrow" data-do="cloth" data-v="${k}" aria-pressed="${PREF.cloth===k}" ${ok?'':'disabled'}><span class="sw" style="--sw:${CLOTH_SW[k]}" aria-hidden="true"></span><b>Taplak ${CLOTHS[k]}</b><span>${ok?(PREF.cloth===k?'Dipakai':'Ketuk untuk pakai'):`Selesaikan bab "${c?c.t:''}"`}</span></button>`}).join('');
-  return `<h2>Koleksi taplak</h2><p class="sub">Taplak terbuka dari Perjalanan Investor. Tidak ada yang dijual.</p><div class="clothlist">${rows}</div><button class="btn gold" data-do="close-sheet" data-autofocus>Tutup</button>`;
+  const cur=skinOk(PREF.skin)?PREF.skin:'biasa';
+  const sk=SKINS.map(([k,n,need,ok])=>{const o=ok();return `<button class="skinpick" data-do="skin" data-v="${k}" data-skin="${k}" aria-pressed="${cur===k}" ${o?'':'disabled'}><span class="hc">${img(IMG.act('agr','info'),'Contoh kartu skin '+n,300,415)}</span><b>${n}</b><span>${o?(cur===k?'Dipakai':'Ketuk untuk pakai'):need}</span></button>`}).join('');
+  return `<h2>Koleksi</h2><p class="sub">Hanya tampilan. Tidak ada bonus atau buff, dan tidak ada yang dijual.</p>
+  <h3 class="kh">Skin kartu saham kamu</h3><div class="skinlist">${sk}</div>
+  <h3 class="kh">Taplak meja</h3><div class="clothlist">${rows}</div><button class="btn gold" data-do="close-sheet" data-autofocus>Tutup</button>`;
 }
 function settingsHTML(){
   return `<h2>Pengaturan</h2>
   <div class="toggle-row"><span>Suara</span><div class="seg"><button data-do="sound-set" data-v="1" aria-pressed="${PREF.sound}">Nyala</button><button data-do="sound-set" data-v="0" aria-pressed="${!PREF.sound}">Mati</button></div></div>
   <div class="toggle-row"><span>Waktu per aksi</span><div class="seg" role="group" aria-label="Waktu per aksi">${[5,10,15,0].map(v=>`<button data-do="clock" data-v="${v}" aria-pressed="${(+PREF.clock||0)===v}">${v?v+' dtk':'Bebas'}</button>`).join('')}</div></div>
+  <div class="toggle-row"><span>Tampilan meja</span><div class="seg" role="group" aria-label="Tampilan meja"><button data-do="view" data-v="3d" aria-pressed="${PREF.view!=='2d'}">3D</button><button data-do="view" data-v="2d" aria-pressed="${PREF.view==='2d'}">2D</button></div></div>
   <div class="toggle-row"><span>Kecepatan bot</span><div class="seg"><button data-do="speed" data-v="normal" aria-pressed="${PREF.speed==='normal'}">Normal</button><button data-do="speed" data-v="fast" aria-pressed="${PREF.speed==='fast'}">Cepat</button></div></div>
   <div class="toggle-row"><span>Animasi</span><div class="seg"><button data-do="anim" data-v="1" aria-pressed="${PREF.anim}">Nyala</button><button data-do="anim" data-v="0" aria-pressed="${!PREF.anim}">Mati</button></div></div>
   <div class="toggle-row"><span>Tips tiap fase</span><div class="seg"><button data-do="tips" data-v="1" aria-pressed="${PREF.tips}">Nyala</button><button data-do="tips" data-v="0" aria-pressed="${!PREF.tips}">Mati</button></div></div>
@@ -2558,7 +2625,7 @@ function lobbyHTML(){
     const seats=lobbySeats();const extra=remoteJoiners().length+1+NET.lobbyBots.length-5;
     return `<div class="menu">${head}<p class="pitch">Bagikan kode ini. Teman membuka halaman ini, pilih <b>Main online</b>, lalu masukkan kodenya.</p></section>
     <section class="panel" style="max-width:560px;width:100%;align-self:center"><h2>Pemain (${seats.length}/5)</h2>
-      <ul class="lob">${seats.map((s,i)=>`<li>${avHTML({id:i,name:s.name})}<span class="oname">${esc(s.name)}</span>${s.cid===NET.cid?'<span class="tag me">Kamu · host</span>':''}${s.bot?`${lvlSelect(`data-botlvl="${esc(s.name)}"`,s.lvl,`Level bot ${esc(s.name)}`)}<button class="x" data-do="bot-del" data-n="${esc(s.name)}" aria-label="Hapus bot ${esc(s.name)}">×</button>`:''}</li>`).join('')}</ul>
+      <ul class="lob">${seats.map((s,i)=>`<li>${avHTML({id:i,name:s.name,hero:s.hero})}<span class="oname">${esc(s.name)}</span>${s.cid===NET.cid?'<span class="tag me">Kamu · host</span>':''}${s.bot?`${lvlSelect(`data-botlvl="${esc(s.name)}"`,s.lvl,`Level bot ${esc(s.name)}`)}<button class="x" data-do="bot-del" data-n="${esc(s.name)}" aria-label="Hapus bot ${esc(s.name)}">×</button>`:''}</li>`).join('')}</ul>
       ${extra>0?`<p class="sub">${extra} orang lain menonton karena kursi penuh.</p>`:''}
       <div class="row">${seats.length<5?`${lvlSelect('data-newlvl="1"',UI.newLvl||3,'Level bot baru')}<button class="btn ghost" data-do="bot-add">+ Tambah bot</button>`:''}<button class="btn gold big" data-do="room-start" ${seats.length>=3?'':'disabled'}>Mulai permainan</button></div>
       ${seats.length<3?'<p class="sub">Butuh minimal 3 pemain. Tunggu teman atau tambah bot.</p>':''}
@@ -2567,7 +2634,7 @@ function lobbyHTML(){
   const lb=NET.lobby;
   return `<div class="menu">${head}<p class="pitch">${NET.hostSeen?'Kamu sudah masuk. Menunggu host memulai permainan.':(Date.now()-(NET.joinedAt||0)>8000?'Host belum ditemukan. Cek kode room, dan pastikan host masih membuka room.':'Mencari host room ini…')}</p></section>
     <section class="panel" style="max-width:560px;width:100%;align-self:center"><h2>Pemain</h2>
-    ${lb&&Array.isArray(lb.seats)?`<ul class="lob">${lb.seats.map((s,i)=>`<li>${avHTML({id:i,name:String(s.n||'?')})}<span class="oname">${esc(s.n)}</span>${s.b?`<span class="tag l${+s.l||3}">Bot ${+s.l||3}</span>`:''}</li>`).join('')}</ul>`:'<p class="wait">Menunggu daftar pemain dari host</p>'}
+    ${lb&&Array.isArray(lb.seats)?`<ul class="lob">${lb.seats.map((s,i)=>`<li>${avHTML({id:i,name:String(s.n||'?'),hero:validHero(s.h)})}<span class="oname">${esc(s.n)}</span>${s.b?`<span class="tag l${+s.l||3}">Bot ${+s.l||3}</span>`:''}</li>`).join('')}</ul>`:'<p class="wait">Menunggu daftar pemain dari host</p>'}
     <p class="sub">Kalau namamu tidak muncul, kursi mungkin penuh. Kamu tetap bisa menonton.</p>
     <div class="row"><button class="btn ghost warn" data-do="room-leave">Keluar room</button></div></section></div>`;
 }
@@ -2806,6 +2873,7 @@ function subHTML(sub){
   return '';
 }
 function sheetHTML(sh){
+  if(sh.kind==='heroes')return heroesHTML(sh);
   if(sh.kind==='help')return helpHTML();
   if(sh.kind==='profile')return profileHTML();
   if(sh.kind==='setup')return UI.screen==='menu'?setupHTML():null;
@@ -2836,6 +2904,7 @@ function pauseHTML(){
   const rows=`<div class="toggle-row"><span>Suara</span><div class="seg"><button data-do="sound-set" data-v="1" aria-pressed="${PREF.sound}">Nyala</button><button data-do="sound-set" data-v="0" aria-pressed="${!PREF.sound}">Mati</button></div></div>
   <div class="toggle-row"><span>Kecepatan bot</span><div class="seg"><button data-do="speed" data-v="normal" aria-pressed="${PREF.speed==='normal'}">Normal</button><button data-do="speed" data-v="fast" aria-pressed="${PREF.speed==='fast'}">Cepat</button></div></div>
   <div class="toggle-row"><span>Waktu per aksi</span><div class="seg" role="group" aria-label="Waktu per aksi">${[5,10,15,0].map(v=>`<button data-do="clock" data-v="${v}" aria-pressed="${(+PREF.clock||0)===v}">${v?v+' dtk':'Bebas'}</button>`).join('')}</div></div>
+  <div class="toggle-row"><span>Tampilan meja</span><div class="seg" role="group" aria-label="Tampilan meja"><button data-do="view" data-v="3d" aria-pressed="${PREF.view!=='2d'}">3D</button><button data-do="view" data-v="2d" aria-pressed="${PREF.view==='2d'}">2D</button></div></div>
   <div class="toggle-row"><span>Animasi</span><div class="seg"><button data-do="anim" data-v="1" aria-pressed="${PREF.anim}">Nyala</button><button data-do="anim" data-v="0" aria-pressed="${!PREF.anim}">Mati</button></div></div>
   <div class="toggle-row"><span>Tips tiap fase</span><div class="seg"><button data-do="tips" data-v="1" aria-pressed="${PREF.tips}">Nyala</button><button data-do="tips" data-v="0" aria-pressed="${!PREF.tips}">Mati</button></div></div>`;
   if(S.online)return `<h2>Menu · room ${esc(NET.code)}</h2><p class="sub">Permainan online tetap berjalan.</p><button class="btn gold big" data-do="unpause" data-autofocus>Kembali ke meja</button>${rows}
@@ -2880,7 +2949,7 @@ function render(){
     if(S.phase==='bidReveal')UI.animDone.add('rv'+S.gid+S.round);
     if(S.phase==='news'&&S.newsRes)UI.animDone.add('ec'+S.gid+S.newsRes.round);
   }
-  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim);document.body.dataset.cloth=PREF.cloth||'kertas';document.body.classList.toggle('inlobby',UI.screen==='menu')}
+  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim);document.body.dataset.cloth=PREF.cloth||'kertas';document.body.classList.toggle('inlobby',UI.screen==='menu');document.body.classList.toggle('t3d',PREF.view!=='2d');document.body.dataset.skin=skinOk(PREF.skin)?PREF.skin:'biasa'}
   renderOverlay();
   if(UI.screen==='game'&&S){
     const pid=actor();
@@ -3026,11 +3095,14 @@ async function goFullscreen(land){
 }
 function handle(d,b){
   switch(d){
+    case 'hero-open':{UI.heroReturn=UI.sheet;UI.sheet={kind:'heroes',seat:b.dataset.seat===undefined?null:+b.dataset.seat};render();return}
+    case 'hero-back':UI.sheet=UI.heroReturn||null;UI.heroReturn=null;render();return;
+    case 'hero-pick':{const id=validHero(b.dataset.hero);if(!id||UI.sheet?.kind!=='heroes')return;const seat=UI.sheet.seat;if(seat==null){PREF.hero=id;savePref();if(CFG.seats[0])CFG.seats[0].hero=id}else if(CFG.seats[seat]){CFG.seats[seat].hero=id;if(seat===0){PREF.hero=id;savePref()}}saveCfg();UI.sheet=UI.heroReturn||null;UI.heroReturn=null;render();return}
     case 'fs-land':goFullscreen(true);return;
     case 'portrait-ok':document.body.classList.add('portrait-ok');return;
     case 'fs-toggle':if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}else goFullscreen(false);UI.paused=false;UI.sheet=null;step();return;
     case 'seat-type':CFG.seats[+b.dataset.i].bot=b.dataset.v==='1';saveCfg();render();return;
-    case 'seat-add':{const used=CFG.seats.map(s=>s.name);CFG.seats.push({name:BOT_NAMES.find(n=>!used.includes(n))||'Bot',bot:true,lvl:3});saveCfg();render();return}
+    case 'seat-add':{const used=CFG.seats.map(s=>s.name);CFG.seats.push({name:BOT_NAMES.find(n=>!used.includes(n))||'Bot',bot:true,lvl:3,hero:HEROES[CFG.seats.length%HEROES.length].id});saveCfg();render();return}
     case 'seat-del':CFG.seats.splice(+b.dataset.i,1);saveCfg();render();return;
     case 'speed':PREF.speed=b.dataset.v;savePref();render();return;
     case 'tips':PREF.tips=b.dataset.v==='1';savePref();render();return;
@@ -3044,18 +3116,18 @@ function handle(d,b){
       if(v==='bot')CFG.seats=CFG.seats.map((x,i)=>i===0?Object.assign({},x,{bot:false}):Object.assign({lvl:3},x,{bot:true}));
       if(v==='local'&&CFG.seats.filter(x=>!x.bot).length<2)CFG.seats=CFG.seats.map((x,i)=>i<2?Object.assign({},x,{bot:false}):x);
       saveCfg();UI.sheet={kind:'setup'};render();return}
-    case 'quickbot':{const me=clean(UI.myName,12)||'Kamu',L=clamp(+PREF.qlvl||3,1,5);CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
+    case 'quickbot':{const me=clean(UI.myName,12)||'Kamu',L=clamp(+PREF.qlvl||3,1,5);CFG.seats=[{name:me,bot:false,hero:PREF.hero},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
     case 'qlvl':PREF.qlvl=clamp((+PREF.qlvl||3)+(+b.dataset.v||0),1,5);savePref();render();return;
-    case 'daily':{const dl=daily(),L=dl.c.lv||clamp(+PREF.qlvl||3,1,5),me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
+    case 'daily':{const dl=daily(),L=dl.c.lv||clamp(+PREF.qlvl||3,1,5),me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false,hero:PREF.hero},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
     case 'sheet-missions':case 'sheet-records':case 'sheet-cloths':case 'sheet-settings':case 'sheet-journey':UI.sheet={kind:d.slice(6)};renderOverlay();return;
     case 'clock':{PREF.clock=clamp(+b.dataset.v||0,0,60);savePref();if(S&&UI.screen==='game'&&(!S.online||NET.host)){S.clock=PREF.clock;CLK.k=null;step()}else render();return}
-    case 'challenge':{const l=clamp(+b.dataset.l||1,1,5);const me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:l}))];saveCfg();handle('start',b);return}
+    case 'challenge':{const l=clamp(+b.dataset.l||1,1,5);const me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false,hero:PREF.hero},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:l}))];saveCfg();handle('start',b);return}
     case 'feed':if(matchMedia('(min-width:1024px) and (min-height:600px)').matches){UI.feedOpen=!UI.feedOpen;render()}else{UI.sheet={kind:'feed'};renderOverlay()}return;
     case 'close-sheet':UI.sheet=null;step();return;
     case 'backdrop':if(UI.sheet){UI.sheet=null;step()}else if(UI.paused){UI.paused=false;step()}return;
     case 'start':{
       if(!CFG.seats.some(s=>!s.bot))return;
-      const seats=CFG.seats.map((s,i)=>({name:clean(s.name,12)||(s.bot?'Bot '+(i+1):'Pemain '+(i+1)),bot:s.bot,lvl:s.lvl||3}));
+      const seats=CFG.seats.map((s,i)=>({name:clean(s.name,12)||(s.bot?'Bot '+(i+1):'Pemain '+(i+1)),bot:s.bot,hero:s.hero,lvl:s.lvl||3}));
       S=null;newGame(seats,false);UI.screen='game';window.scrollTo(0,0);step();return}
     case 'resume':{const sv=store.get(K.save);if(sv&&sv.S){S=sv.S;if(S.clock===undefined)S.clock=+PREF.clock||0;UI.screen='game';UI.paused=false;UI.sheet=null;UI.revealedTo=null;UI.lastKey='';window.scrollTo(0,0);step()}return}
     case 'pause':pause();return;
@@ -3071,6 +3143,8 @@ function handle(d,b){
     case 'room-resume':{const hs=store.get(K.host);if(hs&&hs.S&&/^[A-Z0-9]{4}$/.test(hs.code))connect(hs.code,true,hs.S);return}
     case 'room-rejoin':{const l=store.get(K.last);if(l&&/^[A-Z0-9]{4}$/.test(l.code))connect(l.code,false);return}
     case 'room-leave':if(NET.host&&S&&S.phase!=='end'&&!UI.confirmLeave){UI.confirmLeave=true;b.textContent='Yakin? Ketuk lagi';return}UI.confirmLeave=false;UI.paused=false;if(NET.host)store.del(K.host);leaveRoom(false);return;
+    case 'view':{PREF.view=b.dataset.v==='2d'?'2d':'3d';savePref();render();toast(PREF.view==='2d'?'Meja 2D (datar)':'Meja 3D');return}
+    case 'skin':{const v=b.dataset.v;if(skinOk(v)){PREF.skin=v;savePref();render();sfx('pick')}return}
     case 'cloth':{const v=b.dataset.v;if(clothUnlocked().includes(v)){PREF.cloth=v;savePref();render()}return}
     case 'bot-add':{const used=lobbySeats().map(s=>s.name);NET.lobbyBots.push({name:BOT_NAMES.find(n=>!used.includes(n))||'Bot',lvl:UI.newLvl||3});hostLobbySync();render();return}
     case 'bot-del':{const i=NET.lobbyBots.findIndex(x=>x.name===b.dataset.n);if(i>=0)NET.lobbyBots.splice(i,1);hostLobbySync();render();return}
@@ -3120,6 +3194,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('focusout',e=>{if(e.target&&e.target.tagName==='SELECT'&&UI.renderLater)setTimeout(render,0)});
 document.addEventListener('input',e=>{
   const t=e.target;if(!t||!t.dataset)return;
+  if(t.dataset.heroSearch){const q=t.value.trim().toLowerCase();let count=0;document.querySelectorAll('.hero-option').forEach(el=>{el.hidden=!el.dataset.search.includes(q);if(!el.hidden)count++});$('#hero-empty').hidden=count>0;return}
   if(t.dataset.seat!==undefined){CFG.seats[+t.dataset.seat].name=t.value;saveCfg()}
   else if(t.dataset.name){UI.myName=t.value;store.set(K.name,t.value)}
   else if(t.dataset.code){UI.codeDraft=t.value.toUpperCase()}
