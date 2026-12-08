@@ -830,7 +830,7 @@ body[data-cloth="malam"] .play .phead h2,body[data-cloth="malam"] .play>.tip{col
 @media (min-width:1100px) and (min-height:700px){
   .props{display:block}
   .props i{position:fixed;z-index:-2;background:no-repeat center/contain;filter:drop-shadow(4px 8px 6px color-mix(in oklab,var(--color-ink) 35%,transparent));pointer-events:none}
-  .props .mug{left:28px;top:96px;width:110px;height:92px;background-image:var(--prop-mug)}
+  .props .mug{left:28px;bottom:18px;width:110px;height:92px;background-image:var(--prop-mug)}
   .props .paper{right:22px;top:84px;width:190px;height:134px;background-image:var(--prop-paper);rotate:7deg}
   .props .calc{right:34px;bottom:150px;width:84px;height:118px;background-image:var(--prop-calc);rotate:-12deg}
   .props .coins{right:150px;bottom:18px;width:120px;height:86px;background-image:var(--prop-coins)}
@@ -890,6 +890,142 @@ body[data-cloth="malam"] .play .phead h2,body[data-cloth="malam"] .play>.tip{col
   .sellside .btn{min-height:36px;padding-block:4px}
   .sellside .row{margin:0}
 }
+
+/* ---------- v1.3 lobby: one game screen instead of a long web page ---------- */
+body.inlobby #top{display:none}
+body.inlobby{background:var(--grain),var(--fibre),repeating-linear-gradient(90deg,var(--color-wood-1) 0 140px,var(--color-wood-seam) 140px 142px,var(--color-wood-2) 142px 282px,var(--color-wood-seam) 282px 284px)}
+.lobby{position:relative;isolation:isolate;max-width:1320px;margin:0 auto;min-height:100dvh;box-sizing:border-box;padding:12px clamp(10px,2vw,22px) 16px;display:flex;flex-direction:column;gap:12px}
+.lobby::before{content:"";position:absolute;z-index:-1;inset:118px clamp(4px,2vw,30px) 56px;border-radius:clamp(28px,5vw,64px);background:var(--grain),var(--felt);border:clamp(6px,1vw,12px) solid var(--color-felt-edge);outline:2px dashed color-mix(in oklab,var(--felt) 60%,var(--color-paper));outline-offset:calc(-1 * clamp(14px,2vw,24px));box-shadow:inset 0 18px 40px color-mix(in oklab,var(--color-ink) 28%,transparent),0 30px 60px -24px color-mix(in oklab,var(--color-ink) 55%,transparent)}
+.lbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border-radius:22px;background:var(--grain),color-mix(in oklab,var(--color-paper) 94%,transparent);box-shadow:var(--shadow-card)}
+.lsp{flex:1}
+.lprof,.lchip,.lhb{font:inherit;color:var(--color-ink);border:0;cursor:pointer;background:var(--grain),var(--color-card);box-shadow:inset 0 0 0 1px var(--color-rule),0 4px 0 0 var(--color-edge);transition:translate var(--dur-micro) var(--ease-snap),box-shadow var(--dur-micro) var(--ease-snap)}
+.lprof:hover,.lchip:hover,.lhb:hover{translate:0 -1px}
+.lprof:active,.lchip:active,.lhb:active{translate:0 3px;box-shadow:inset 0 0 0 1px var(--color-rule),0 1px 0 0 var(--color-edge)}
+.lprof{display:flex;align-items:center;gap:10px;min-height:56px;padding:4px 14px 4px 5px;border-radius:18px;text-align:left}
+.lav{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--color-accent);font-weight:800;font-size:1.3rem}
+.lav i{position:absolute;right:-7px;bottom:-6px;min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;background:var(--color-ink);color:var(--color-paper);font-style:normal;font-size:.72rem;box-shadow:0 0 0 2px var(--color-card)}
+.lpm{display:flex;flex-direction:column;gap:2px}.lpm b{line-height:1.1}.lpm>span:not(.lxp){font-size:.8rem;font-weight:600;color:var(--color-ink-2)}
+.lxp{display:block;width:130px;height:8px;border-radius:99px;background:var(--color-paper-2);overflow:hidden}.lxp i{display:block;height:100%;border-radius:99px;background:var(--color-mint,oklch(70% 0.14 160))}
+.lxpn{font-size:.8rem;font-weight:700;color:var(--color-ink-2)}
+.lchip{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:16px}
+.lhb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:74px;min-height:54px;padding:2px 8px;border-radius:16px;font-size:.78rem;font-weight:700}
+.lhb.sq{min-width:48px;min-height:48px}
+.lhb .dot{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;background:var(--color-accent-3);color:var(--color-paper);font-style:normal;font-size:.72rem;font-weight:800}
+.llogo{align-self:center;width:clamp(160px,18vw,250px);height:auto;margin-block:2px -4px;filter:drop-shadow(0 6px 10px color-mix(in oklab,var(--color-ink) 40%,transparent))}
+.ltiles{display:grid;gap:14px;padding:6px clamp(6px,3vw,44px) 0;grid-template-columns:1fr 1fr}
+.tile{--tc:var(--color-card);--te:var(--color-edge);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:18px 14px 16px;border:0;border-radius:24px;font:inherit;color:var(--color-ink);background:var(--grain),var(--tc);box-shadow:0 7px 0 0 var(--te),0 20px 30px -16px color-mix(in oklab,var(--color-ink) 70%,transparent);cursor:pointer;transition:translate var(--dur-micro) var(--ease-snap),box-shadow var(--dur-micro) var(--ease-snap)}
+button.tile:hover,.tile .tmain:hover{translate:0 -3px}
+button.tile:active{translate:0 5px;box-shadow:0 2px 0 0 var(--te)}
+.tile b{font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,2vw,1.7rem);line-height:1.05}
+.tile>span,.tile .tmain>span{font-weight:600;font-size:.92rem;color:color-mix(in oklab,var(--color-ink) 85%,var(--tc))}
+.tile .pill{margin-top:auto;padding:4px 12px;border-radius:99px;background:color-mix(in oklab,var(--color-card) 75%,transparent);font-size:.8rem;font-weight:800;color:var(--color-ink)}
+.tj{--tc:var(--color-ink-2);--te:var(--color-ink);color:var(--color-paper);align-items:flex-start;text-align:left;grid-column:1/-1}
+.tj .tag{padding:3px 10px;border-radius:99px;background:var(--color-accent);color:var(--color-ink);font-size:.72rem;font-weight:800}
+.tj .tl{color:color-mix(in oklab,var(--color-paper) 85%,var(--tc))!important}
+.tj .bar{display:block;width:100%;height:10px;border-radius:99px;background:color-mix(in oklab,var(--color-paper) 18%,var(--tc));overflow:hidden;margin-top:auto}.tj .bar i{display:block;height:100%;background:var(--color-accent);border-radius:99px}
+.tj .tr{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:800;color:var(--color-paper)!important}
+.tj .sw,.clothrow .sw{width:20px;height:20px;border-radius:6px;background:var(--sw);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--color-ink) 20%,transparent)}
+.tb{--tc:var(--color-accent);--te:var(--color-accent-deep);grid-column:1/-1;cursor:default;padding:14px}
+.tb .tmain{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:4px 10px;border-radius:18px;transition:translate var(--dur-micro) var(--ease-snap)}
+.tb .tmain b{font-size:clamp(1.6rem,2.6vw,2.3rem)}
+.lvls{display:flex;align-items:center;gap:8px;padding:4px;border-radius:99px;background:color-mix(in oklab,var(--color-card) 75%,transparent);font-weight:800;font-size:.9rem}
+.lvls button{width:40px;height:40px;border:0;border-radius:50%;background:var(--color-card);font:inherit;font-size:1.2rem;font-weight:800;cursor:pointer;color:var(--color-ink)}
+.lvls button:disabled{opacity:.4;cursor:default}
+.tlink{border:0;background:none;font:inherit;font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--color-ink);min-height:36px}
+.tl2{--tc:oklch(84% 0.11 165);--te:oklch(62% 0.12 165)}
+.to{--tc:oklch(82% 0.09 240);--te:oklch(56% 0.13 245)}
+.td{--tc:oklch(80% 0.11 30);--te:oklch(60% 0.15 30);grid-column:1/-1}
+.lbottom{display:grid;gap:12px;padding:0 clamp(6px,3vw,44px);grid-template-columns:1fr}
+.lcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:var(--grain),var(--color-card);box-shadow:0 5px 0 0 var(--color-edge)}
+.lct{display:flex;flex-direction:column;gap:2px;flex:1}.lct>span{font-size:.85rem;font-weight:600;color:var(--color-ink-2)}
+.lcard .k{font-size:.72rem;font-weight:800;letter-spacing:.04em;color:var(--color-muted)}
+.lres .mini{width:54px;height:54px;flex:none;border-radius:14px;background:var(--felt);border:4px solid var(--color-felt-edge);box-sizing:border-box}
+.lbad .k{width:64px;flex:none}
+.bslot{flex:1;min-height:66px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--color-paper-2);color:var(--color-muted);font-size:.72rem;text-align:center;border:2px dashed var(--color-rule)}
+.bslot b{font-weight:700}.bslot.on{border:0;background:color-mix(in oklab,var(--color-accent) 30%,var(--color-card));color:var(--color-ink)}
+.lcloth{align-self:flex-start;margin-left:clamp(6px,3vw,44px);margin-right:clamp(6px,3vw,44px);display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;border-radius:99px;background:color-mix(in oklab,var(--color-paper) 92%,transparent);font-size:.82rem;font-weight:700}
+.csw{width:30px;height:30px;border-radius:50%;border:0;background:var(--sw);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--color-ink) 22%,transparent);cursor:pointer}
+.csw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--color-ink)}.csw:disabled{opacity:.35;cursor:not-allowed}
+.clothlist{display:flex;flex-direction:column;gap:8px}
+.clothrow{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;padding:10px 14px;border:0;border-radius:16px;font:inherit;color:var(--color-ink);background:var(--color-card);box-shadow:inset 0 0 0 1px var(--color-rule);cursor:pointer}
+.clothrow .sw{grid-row:span 2;width:34px;height:34px;border-radius:10px}.clothrow span:last-child{font-size:.82rem;color:var(--color-muted)}
+.clothrow[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--color-ink)}.clothrow:disabled{opacity:.55;cursor:not-allowed}
+.sheet .panel.setup{box-shadow:none;padding:0;background:none}
+@media (min-width:700px){
+  .ltiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tj{grid-column:auto}.tb{grid-column:auto}.td{grid-column:auto}
+  .lbottom{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+}
+@media (min-width:1100px){
+  .lobby{height:100dvh;min-height:640px;justify-content:flex-start}
+  .ltiles{grid-template-columns:1fr 1.25fr 1fr 1fr .92fr;align-items:stretch;flex:1 1 auto;max-height:330px}
+  .tj,.tb,.td{grid-column:auto}
+  .lbottom{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .ltiles{max-height:380px}
+}
+@media (max-width:699px){
+  .lhb{min-width:60px}.lhb span{font-size:.72rem}.lxp{width:90px}.lxpn{display:none}
+  .lobby::before{inset:110px 2px 40px}
+}
+@media (prefers-reduced-motion:reduce){.tile,.lprof,.lchip,.lhb,.tb .tmain{transition:none}button.tile:hover,.tile .tmain:hover,.lprof:hover,.lchip:hover,.lhb:hover{translate:none}}
+
+/* ---------- v1.3 turn clock in the top bar ---------- */
+.clk{--p:1;display:inline-flex;align-items:center;gap:8px;padding:3px 12px 3px 3px;border-radius:99px;background:var(--color-card);box-shadow:var(--shadow-card);font-weight:800;white-space:nowrap}
+.clk[hidden]{display:none}
+.clk i{position:relative;width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--color-accent-2) calc(var(--p) * 360deg),var(--color-paper-2) 0)}
+.clk i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--color-card)}
+.clk b{position:relative;margin-left:-38px;width:34px;text-align:center;font-size:1rem;z-index:1}
+.clk span{font-size:.82rem}
+.clk.mine i{background:conic-gradient(var(--color-accent-deep) calc(var(--p) * 360deg),var(--color-paper-2) 0)}
+.clk.mine{background:var(--color-accent)}.clk.mine i::after{background:var(--color-accent)}
+.clk.low i{background:conic-gradient(var(--color-accent-3) calc(var(--p) * 360deg),var(--color-paper-2) 0)}
+.clk.low.mine{animation:clkp .5s ease-in-out infinite alternate}
+@keyframes clkp{to{scale:1.06}}
+@media (prefers-reduced-motion:reduce){.clk.low.mine{animation:none}}
+@media (orientation:landscape) and (max-height:540px){.clk{padding-right:8px}.clk span{display:none}.clk i{width:28px;height:28px}.clk b{margin-left:-32px;width:28px;font-size:.85rem}}
+
+/* ---------- v1.3 mouse: a big copy of the card you point at ---------- */
+.zoomtip{position:fixed;z-index:70;pointer-events:none;border-radius:14px;filter:drop-shadow(0 18px 24px color-mix(in oklab,var(--color-ink) 45%,transparent))}
+.zoomtip img{display:block;width:100%;height:auto;border-radius:14px;background:#fff}
+.zoomtip[hidden]{display:none}
+.kbdhint kbd{font:inherit;font-weight:800;font-size:.8em;padding:0 5px;border-radius:5px;background:var(--color-paper-2);box-shadow:inset 0 -1px 0 var(--color-rule)}
+@media (hover:none){.kbdhint{display:none}}
+.hb.fsb{display:none}
+@media (hover:hover) and (min-width:1100px){.hb.fsb{display:inline-grid;place-items:center}}
+
+/* v1.3 bidding box on a big screen: coins and the button side by side, so the button is never cut off */
+@media (min-width:1100px) and (min-height:700px){
+  .play>.prompt.bidp{flex:0 0 372px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px;padding:12px 14px}
+  .bidp>h3,.bidp>.sub{grid-column:1/-1}
+  .bidp>.sub{font-size:.8rem;line-height:1.3}
+  .bidp .fist{gap:6px}.bidp .fist .bidv{width:58px;height:58px;font-size:1.6rem}.bidp .coinbtn{width:38px;height:38px}
+  .bidp>.row{margin:0}.bidp>.row .btn.big{min-height:52px;padding-inline:14px;font-size:1rem}
+  .play>.tip{font-size:.82rem;line-height:1.35}
+}
+
+/* v1.3 more room for the middle: the front seats join the side columns (left: A top, B bottom), so the bottom row only holds your hand */
+@media (min-width:1100px) and (min-height:700px){
+  .opp.seat-l{align-self:start;margin-top:var(--space-sm)}
+  .opp.seat-r{align-self:start;margin-top:var(--space-sm)}
+  .opp.seat-f{grid-area:seatl;align-self:end}
+  .opp.seat-f2{grid-area:seatr;align-self:end}
+  .me .hc img{height:clamp(96px,16.5vh,196px)}
+}
+
+/* v1.3b lobby: mode tiles look like big playing cards (white card border), the middle one taller; small buttons in a bottom bar */
+.tile{border:6px solid var(--color-card);box-shadow:0 14px 26px -12px color-mix(in oklab,var(--color-ink) 70%,transparent)}
+button.tile:active{translate:0 3px;box-shadow:0 6px 14px -8px color-mix(in oklab,var(--color-ink) 70%,transparent)}
+.tile .ribbon{position:absolute;top:-6px;right:-6px;padding:6px 12px;border-radius:0 18px 0 14px;background:var(--color-accent-3-deep);color:var(--color-paper);font-size:.8rem;font-weight:800}
+.lnav{display:flex;align-items:center;gap:clamp(6px,1.4vw,16px);flex-wrap:wrap;margin-top:auto;padding:8px 10px;border-radius:22px;background:var(--grain),color-mix(in oklab,var(--color-paper) 94%,transparent);box-shadow:var(--shadow-card)}
+.lnav .lcloth{margin:0;padding:0;background:none;gap:6px}
+.lnav .csw{width:26px;height:26px}
+@media (min-width:1100px){
+  .ltiles{align-items:center;max-height:none;flex:1 1 auto;padding-block:10px}
+  .tile{min-height:clamp(240px,36vh,320px)}
+  .tb{min-height:clamp(280px,44vh,380px);justify-content:center}
+  .tb .tmain svg{width:88px;height:88px}
+}
+@media (max-width:699px){.lnav .lsp{display:none}.lnav{justify-content:center}}
 </style>
 
 
@@ -975,7 +1111,7 @@ const store={
 let S=null;
 let SIM=0; // >0 while a bot tests a move on a copy of the game (no log, sound or animation)
 let CFG=store.get(K.cfg)||{seats:[{name:'Kamu',bot:false},{name:'Ari',bot:true},{name:'Budi',bot:true},{name:'Cika',bot:true}]};
-let PREF=Object.assign({sound:true,speed:'normal',tips:true,anim:true,cloth:'kertas'},store.get(K.pref)||{});
+let PREF=Object.assign({sound:true,speed:'normal',tips:true,anim:true,cloth:'kertas',clock:5,qlvl:3},store.get(K.pref)||{});
 const UI={prevSnap:null,dealHidden:new Set(),lastEv:0,evGid:'',seen:new Set(),lastPos:{},animDone:new Set(),sheetKey:'',seenGid:'',screen:'menu',bid:1,sellType:null,sellQty:0,infoSel:[],revealedTo:null,sheet:null,paused:false,confirmRestart:false,kbd:false,lastKey:'',turnKey:'',fx:null,lastHuman:null,
   myName:store.get(K.name)||'',codeDraft:'',netErr:'',netBusy:false};
 let botTimer=null;
@@ -1011,6 +1147,7 @@ function sfx(k){if(SIM||!AC||!PREF.sound)return;if(AC.state==='suspended')AC.res
     case 'news':[392,523,659].forEach((f,i)=>tone(f,.09,'sine',.05,i*.07));break;
     case 'turn':tone(740,.07,'sine',.06);tone(988,.1,'sine',.05,.08);break;
     case 'end':[523,659,784,1046].forEach((f,i)=>tone(f,.2,'triangle',.07,i*.12));break;
+    case 'tick':tone(1240,.04,'square',.022);break;
   }}
 
 /* ================= decks ================= */
@@ -1042,6 +1179,7 @@ function newGame(seats,online){
   S={v:3,gid:Math.random().toString(36).slice(2,8),online:!!online,so,players,order:shuffle(players.map(p=>p.id)),price,news,deck:buildActions(),discard:[],market:[],
      round:1,phase:'bid',bids:{},sub:null,draft:null,sell:null,newsRes:null,lastNews:{},ready:{},ack,log:[],logId:0,seen:{},sold:{},
      st:players.map(()=>({info:0,div:0,crash:0,lost:0,split:0,dodge:0,akq:0,rumor:0,tf:0,qb:0}))};
+  S.clock=+PREF.clock||0;
   UI.sheet=null;UI.paused=false;UI.lastKey='';UI.turnKey='';UI.lastHuman=null;
   log(`Permainan dimulai. Tiap pemain punya ${START_COINS} koin. Urutan sektor: ${so.map(s=>NAMES[s]).join(', ')}.`,'round');
   // Before round 1 every player draws a face-down order card (1..n). Its number breaks a tied bid in round 1.
@@ -1892,11 +2030,12 @@ function onHostPeers(peers){
   if(changed)step();else render();
 }
 function view(){
-  const v={};for(const k in S)if(!['deck','discard','news','seenSig'].includes(k))v[k]=S[k];
+  clockUpd();const v={};for(const k in S)if(!['deck','discard','news','seenSig'].includes(k))v[k]=S[k];
   if(S.pick)v.pick={n:S.pick.n,got:S.pick.got};
   v.econLeft=S.news[S.so[0]].length;
   if(S.phase==='bid'){v.bids={};for(const id in S.bids)v.bids[id]=-1}
   v.log=S.log.slice(-6);v.evs=(S.evs||[]).slice(-6);
+  v.clk=CLK.k?{k:CLK.k,ms:Math.max(0,CLK.end-Date.now()),d:CLK.dur}:null;
   let txt=JSON.stringify(v);
   while(txt.length>3900&&v.log.length){v.log=v.log.slice(1);txt=JSON.stringify(v)}
   if(txt.length>3900&&v.newsRes){v.newsRes=Object.assign({},v.newsRes,{cards:v.newsRes.cards.map(c=>Object.assign({},c,{lines:c.lines.map(l=>l.slice(0,60))}))});}
@@ -1982,6 +2121,108 @@ function step(){
   const b=nextBot();if(b==null)return;
   botTimer=setTimeout(()=>botAct(b),S.phase==='bid'?300:(PREF.speed==='fast'?450:1100));
 }
+
+/* ================= turn clock =================
+   Every human decision has a time limit (PREF.clock seconds, 0 = no limit), so nobody waits.
+   Using (activating) an Action Card gives CLOCK_BONUS extra seconds for its effect.
+   When time runs out: your current choice is sent (bid, sell); otherwise the game picks for you:
+   order card = random, Action Card = the best card to keep, effect = finished automatically, sell = no sale.
+   Result screens (bid reveal, economy) move on by themselves. The host decides online (with a short grace). */
+const CLK={k:null,end:0,dur:0,last:0,mine:false,fired:false,beep:0};
+const CLOCK_BONUS=5,CLOCK_NEWS=8,CLOCK_GRACE=1500;
+function clockKey(){
+  if(!S||!S.clock||S.phase==='end')return null;
+  const h=id=>id!=null&&!!S.players[id]&&!S.players[id].bot;
+  switch(S.phase){
+    case 'order':{if(S.online)return S.players.some(p=>!p.bot&&!S.pick.got[p.id])?'o':null;const a=actor();return h(a)?'o'+a:null}
+    case 'bid':{if(S.online)return S.players.some(p=>!p.bot&&S.bids[p.id]===undefined)?'b'+S.round:null;
+      const a=actor();if(!h(a)||(humans()>=2&&UI.revealedTo!==a))return null;return 'b'+S.round+':'+a}
+    case 'bidReveal':return 'r'+S.round;
+    case 'news':return 'n'+S.round;
+    case 'draft':{const a=actor();return h(a)?'d'+S.round+':'+a+':'+S.market.length+(S.sub?':'+S.sub.type:''):null}
+    case 'sell':{const a=actor();return h(a)?'s'+S.round+':'+S.sell.ptr:null}
+  }
+  return null;
+}
+function clockDur(k){
+  if(!k)return 0;const b=S.clock*1000;
+  if(k[0]==='n')return Math.max(b,CLOCK_NEWS*1000);
+  if(k[0]==='d'&&/:(info|rumor|qb|tf|akq)$/.test(k))return b+CLOCK_BONUS*1000;
+  return b;
+}
+const clockFrozen=()=>(!S.online&&(UI.paused||(UI.sheet&&UI.sheet.kind!=='card')))||(aqBusy&&animOn());
+function clockUpd(){
+  const now=Date.now();
+  if(!S||UI.screen!=='game'){CLK.k=null;CLK.last=now;return}
+  if(S.online&&!NET.host){const c=S.clk,k=(c&&c.k)||null;
+    if(k!==CLK.k){Object.assign(CLK,{k,dur:c?+c.d||0:0,end:k?now+(+c.ms||0):0,mine:false,fired:false,beep:0})}
+    CLK.last=now;return}
+  const k=clockKey();
+  if(k!==CLK.k){const d=clockDur(k);Object.assign(CLK,{k,dur:d,end:k?now+d:0,mine:false,fired:false,beep:0})}
+  else if(k&&clockFrozen())CLK.end+=now-(CLK.last||now);
+  CLK.last=now;
+}
+// whose decision is the clock waiting for, seen from this screen
+function clockMineNow(){
+  if(!S||!CLK.k)return false;const t=CLK.k[0];
+  if(t==='r'||t==='n')return false;
+  const me=S.online?mySeat():actor();if(me==null||me<0||!S.players[me]||S.players[me].bot)return false;
+  if(t==='o')return !S.pick.got[me];
+  if(t==='b')return S.bids[me]===undefined;
+  return actor()===me;
+}
+function clockLabel(){
+  const t=CLK.k[0];if(t==='r'||t==='n')return 'Lanjut otomatis';
+  if(clockMineNow())return 'Waktumu';
+  if(t==='o'||(t==='b'&&S.online))return 'Waktu memilih';
+  const a=actor();return a!=null&&S.players[a]?S.players[a].name:'';
+}
+function clockPaint(){
+  const el=$('#clk');if(!el||!el.querySelector)return;
+  if(!CLK.k||!S||UI.screen!=='game'){el.hidden=true;return}
+  const left=Math.max(0,CLK.end-Date.now()),sec=Math.ceil(left/1000);
+  const bn=el.querySelector('b'),sp=el.querySelector('span');if(!bn||!sp)return;el.hidden=false;bn.textContent=sec;sp.textContent=clockLabel();
+  el.style.setProperty('--p',CLK.dur?Math.max(0,Math.min(1,left/CLK.dur)):0);
+  el.classList.toggle('low',left<=2500);el.classList.toggle('mine',clockMineNow());
+}
+// time is up on this screen: send what I have chosen (works for local, host and online guests)
+function clockMine(){
+  const t=CLK.k[0];if(!clockMineNow())return;
+  const me=S.online?mySeat():actor(),p=S.players[me];
+  if(t==='o'){const f=freeOrderCards();if(f.length){toast('Waktu habis: kartu nomor urut dipilih acak.');doAction({a:'pickOrder',i:f[rnd(f.length)]})}}
+  else if(t==='b'){const v=clamp(UI.bid,bidMin(p),bidMax(p));toast(`Waktu habis: kamu bid ${v} koin.`);UI.bid=1;doAction({a:'bid',v})}
+  else if(t==='s'){const ty=UI.sellType;UI.sellType=null;if(ty&&p.sh[ty]>0){const n=clamp(UI.sellQty,1,p.sh[ty]);toast(`Waktu habis: kamu menjual ${n} ${NAMES[ty]}.`);doAction({a:'sell',t:ty,n})}else{toast('Waktu habis: kamu tidak menjual.');doAction({a:'sellSkip'})}}
+}
+// the authority makes the default move for anyone still deciding
+function clockForce(){
+  const ph=S.phase,say=(id,m)=>{log(m,'',id);if(isLocalHuman(S.players[id]))toast(m)};
+  if(ph==='bidReveal'||ph==='news'){advance();return true}
+  if(ph==='order'){const ids=S.online?S.players.filter(p=>!p.bot&&!S.pick.got[p.id]).map(p=>p.id):[actor()];
+    ids.forEach(id=>{if(S.phase!=='order'||id==null||S.pick.got[id])return;const f=freeOrderCards();if(f.length){say(id,`Waktu habis: ${S.players[id].name} dapat kartu nomor urut acak.`);pickOrder(id,f[rnd(f.length)])}});return true}
+  if(ph==='bid'){const ids=S.online?S.players.filter(p=>!p.bot&&S.bids[p.id]===undefined).map(p=>p.id):[actor()];
+    ids.forEach(id=>{if(S.phase!=='bid'||id==null||S.bids[id]!==undefined)return;const q=S.players[id],v=bidMin(q);say(id,`Waktu habis: ${q.name} otomatis bid ${v} koin.`);placeBid(id,v)});return true}
+  const a=actor();if(a==null||!S.players[a]||S.players[a].bot)return false;const q=S.players[a];
+  if(ph==='draft'){
+    if(UI.sheet&&UI.sheet.kind==='card')UI.sheet=null;
+    if(S.sub&&S.sub.pid===a){say(a,`Waktu habis: efek kartu ${q.name} diselesaikan otomatis.`);botSub(a);if(S.sub&&S.sub.pid===a)finishPick(a);return true}
+    let best=null;for(const c of S.market){const v=keepVal(a,c);if(!best||v>best.v)best={c,v}}
+    if(best){say(a,`Waktu habis: ${q.name} otomatis menyimpan ${ACTS[best.c.act].name} ${NAMES[best.c.sec]}.`);apply(a,{a:'keep',id:best.c.uid})}
+    return true}
+  if(ph==='sell'){UI.sellType=null;say(a,`Waktu habis: ${q.name} tidak menjual.`);apply(a,{a:'sellSkip'});return true}
+  return false;
+}
+function clockTick(){
+  clockUpd();clockPaint();
+  if(!CLK.k||!S)return;
+  const left=CLK.end-Date.now();
+  if(left>0&&left<=3000&&clockMineNow()){const sec=Math.ceil(left/1000);if(sec!==CLK.beep){CLK.beep=sec;sfx('tick')}}
+  if(left<=0&&!CLK.mine){CLK.mine=true;const k=CLK.k;clockMine();if(CLK.k!==k||clockKey()!==k)return}
+  const authority=!S.online||NET.host;if(!authority||CLK.fired)return;
+  if(left>-(S.online?CLOCK_GRACE:0))return;
+  if(clockKey()!==CLK.k)return;
+  CLK.fired=true;if(clockForce())step();
+}
+if(typeof setInterval==='function'){const iv=setInterval(()=>{try{clockTick()}catch(e){}},200);if(iv&&iv.unref)iv.unref()}
 function pause(){if(!S||UI.screen!=='game')return;UI.paused=true;UI.confirmRestart=false;clearTimeout(botTimer);renderOverlay()}
 
 
@@ -2043,6 +2284,22 @@ function tipFor(g){
   if(g.pos===0)return 'Mantap! Coba naikkan level bot di tantangan berikutnya supaya terus tertantang.';
   return 'Saham di harga 5 pada ronde 1 rata-rata bernilai sekitar 6,5–7 koin di akhir kalau ditahan. Sabar menahan saham sehat sering menguntungkan.';
 }
+
+/* Daily challenge: one goal per day (same for everyone on the same date), +DAILY_XP once. */
+const DAILY=[
+  {t:'Menang lawan 3 bot Level 3',lv:3,test:g=>g.pos===0&&g.allBots&&g.minBot>=3},
+  {t:'Finis 1 atau 2 tanpa Kartu Utang',test:g=>g.pos<=1&&!g.loan},
+  {t:'Pakai Info Bursa 2 kali dalam 1 game',test:g=>(g.st.info||0)>=2},
+  {t:'Akhiri game dengan saham di 3 sektor',test:g=>g.stocks>=3},
+  {t:'Akhiri game dengan total aset 60 atau lebih',test:g=>g.total>=60},
+  {t:'Menang lawan bot Level 4',lv:4,test:g=>g.pos===0&&g.allBots&&g.minBot>=4},
+  {t:'Akhiri game dengan 2 Reksa Dana atau lebih',test:g=>g.rd>=2},
+  {t:'Jual saham sebelum sektornya crash',test:g=>(g.st.dodge||0)>0}
+];
+const DAILY_XP=50;
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function daily(){const k=dayKey();let h=7;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;const c=DAILY[h%DAILY.length];return {k,c,done:!!(PROF.daily&&PROF.daily[k])}}
+function untilMidnight(){const ms=new Date().setHours(24,0,0,0)-Date.now();const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);return `${h}j ${m}m`}
 function recordGame(){
   if(!S||S.phase!=='end')return null;
   if(UI.lastReport&&UI.lastReport.gid===S.gid)return UI.lastReport;
@@ -2061,6 +2318,7 @@ function recordGame(){
   if(g.pos===0&&g.allBots)for(let l=1;l<=g.minBot;l++)PROF.beat[l]=true;
   const newB=BADGES.filter(b=>!PROF.badges[b.id]&&b.test(g,PROF));newB.forEach(b=>{PROF.badges[b.id]=Date.now()});add(`Lencana baru ×${newB.length}`,newB.length*40);
   const doneM=activeMissions().filter(m=>m.test(g,PROF));doneM.forEach(m=>{PROF.done[m.id]=Date.now()});add(`Misi selesai ×${doneM.length}`,doneM.reduce((a,m)=>a+m.xp,0));
+  const dl=daily();if(!dl.done&&dl.c.test(g)){PROF.daily={[dl.k]:1};add('Tantangan hari ini',DAILY_XP)}
   PROF.xp+=xp;PROF.gids=[...PROF.gids.slice(-40),S.gid];
   PROF.top=[...PROF.top,{t:g.total,pos:g.pos+1,lv:g.allBots?g.minBot:0,on:g.online?1:0,d:Date.now()}].sort((a,b)=>b.t-a.t).slice(0,5);
   saveProf();
@@ -2140,7 +2398,7 @@ const avHTML=(p,extra)=>`<div class="av" style="--pc:${SEAT_COLORS[p.id%SEAT_COL
 const ordOf=id=>S.phase==='order'?(S.pick.got[id]?S.pick.got[id].num:'?'):(S.phase==='sell'?sellOrder():S.order).indexOf(id)+1;
 const img=(src,alt,w,h,cls)=>`<img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" ${cls?`class="${cls}"`:''} loading="lazy" decoding="async">`;
 const actImg=(c,cls)=>img(IMG.act(c.sec,c.act),`${NAMES[c.sec]} – ${ACTS[c.act].name}`,300,415,cls);
-function renderTop(){$('#top').innerHTML=headerHTML()}
+function renderTop(){$('#top').innerHTML=headerHTML();clockPaint()}
 function headerHTML(){
   const logo=`<img class="logo" src="${IMG.logo}" alt="StockLab" width="104" height="30">`;
   if(UI.screen!=='game'||!S)return `${logo}<div class="steps">${NET.r?`<span class="chip">Room ${esc(NET.code)}</span>`:''}</div><div class="hbtns"><button class="hb" data-do="help">Cara main</button><button class="hb" data-do="sound" aria-pressed="${PREF.sound}">${PREF.sound?'Suara nyala':'Suara mati'}</button></div>`;
@@ -2148,35 +2406,16 @@ function headerHTML(){
   const ph=S.phase==='end'?'<li class="on">Selesai</li>':S.phase==='order'?'<li class="on">Persiapan</li>':PHASES.map(([k,n])=>`<li class="${k===cur?'on':''}">${n}</li>`).join('');
   const net=S.online?`<span class="chip ${NET.r&&(NET.host||NET.hostSeen)?'':'off'}">${NET.host?'Host':'Online'} · ${esc(NET.code)}</span>`:'';
   return `${logo}<span class="chip"><span class="lg">Ronde </span>${S.round}/${ROUNDS}</span>${net}<ol class="steps" aria-label="Fase">${ph}</ol>
-  <div class="hbtns"><button class="hb feedbtn" data-do="feed" aria-label="Catatan permainan">≡</button><button class="hb" data-do="help" aria-label="Cara main">?</button><button class="hb" data-do="pause">${S.online?'Menu':'Jeda'}</button></div>`;
+  <span id="clk" class="clk" role="timer" hidden><i aria-hidden="true"></i><b></b><span></span></span>
+  <div class="hbtns">${document.fullscreenEnabled?`<button class="hb fsb" data-do="fs-toggle" aria-label="${document.fullscreenElement?'Keluar layar penuh':'Layar penuh'}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${document.fullscreenElement?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/></svg></button>`:''}<button class="hb feedbtn" data-do="feed" aria-label="Catatan permainan">≡</button><button class="hb" data-do="help" aria-label="Cara main">?</button><button class="hb" data-do="pause">${S.online?'Menu':'Jeda'}</button></div>`;
 }
 const lvlSelect=(attr,val,label)=>`<label class="vh" for="${attr.replace(/[^a-z0-9]/gi,'')}">${label}</label><select class="lvl" id="${attr.replace(/[^a-z0-9]/gi,'')}" ${attr}>${[1,2,3,4,5].map(l=>`<option value="${l}" ${+val===l?'selected':''}>${l} · ${LEVEL_NAMES[l]}</option>`).join('')}</select>`;
 const botTag=p=>p.bot?`<span class="tag l${p.lvl||3}" title="Bot level ${p.lvl||3}: ${LEVEL_NAMES[p.lvl||3]}">Bot ${p.lvl||3}</span>`:'';
-function menuHTML(){
-  const saved=store.get(K.save),hs=store.get(K.host),last=store.get(K.last);const hasHuman=CFG.seats.some(s=>!s.bot);
-  const fanCards=[['tam','rumor'],['kon','qb'],['agr','info'],['keu','akq'],['rd','tf']];
-  const fan=fanCards.map(([s,a],i)=>`<img src="${IMG.act(s,a)}" alt="" width="300" height="415" style="--r:${(i-2)*9}deg;--y:${Math.abs(i-2)*8}px;--i:${i}">`).join('');
-  const r=rankOf(PROF.xp),nc=nextChallenge(),allBeat=PROF.beat[5];
-  return `<div class="menu"><section class="home" aria-labelledby="home-h">
-    <div>
-      <img class="biglogo" src="${IMG.logo}" alt="StockLab by MoneyLab" width="520" height="153">
-      <h1 id="home-h">Siap turun ke lantai bursa?</h1>
-      <p class="lead">Kumpulkan saham, hindari crash, dan finis dengan koin terbanyak.</p>
-      <div class="acts">
-        ${saved&&saved.S?`<button class="btn gold big" data-do="resume">Lanjutkan ronde ${saved.S.round}</button><button class="btn big" data-do="go-pick">Main baru</button>`:`<button class="btn gold big" data-do="go-pick">Main sekarang</button>`}
-        <button class="btn big" data-do="challenge" data-l="${nc}">${allBeat?'Lawan bot Level 5':`Tantangan: bot Level ${nc}`}</button>
-        <button class="btn ghost big" data-do="help">Cara main</button>
-      </div>
-      <div class="idcard"><div class="medal r${r.i}" aria-hidden="true">${r.i+1}</div><div class="pmeta"><b>${esc(clean(UI.myName,12)||'Investor')} · ${r.name}</b>
-        <span>${PROF.xp} XP${r.next?`, ${r.next-PROF.xp} lagi ke ${RANKS[r.i+1][1]}`:', peringkat tertinggi'}</span>${xpBar(r)}
-        <div class="stats"><span><b>${PROF.games}</b> game</span><span><b>${PROF.wins}</b> menang</span><span><b>${Object.keys(PROF.badges).length}/${BADGES.length}</b> lencana</span><span>rekor <b>${PROF.best}</b></span></div></div>
-        <button class="btn ghost" data-do="profile">Profil</button></div>
-    </div>
-    <div class="fan" aria-hidden="true">${fan}</div>
-  </section>
-  ${journeyHTML()}
-  <section class="pick" id="pick" aria-labelledby="pick-h"><h2 id="pick-h">Mau main bagaimana?</h2><div class="pickgrid"><button class="pickcard${UI.mode==='bot'?' on':''}" data-do="mode" data-v="bot" aria-pressed="${UI.mode==='bot'}"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="24" rx="8"/><path d="M24 14V7"/><circle cx="24" cy="6" r="2"/><circle cx="18" cy="25" r="2.5"/><circle cx="30" cy="25" r="2.5"/><path d="M18 32h12"/></svg><b>Lawan bot</b><span>Kamu melawan 2 sampai 4 bot. Pilih level tiap bot.</span></button><button class="pickcard${UI.mode==='local'?' on':''}" data-do="mode" data-v="local" aria-pressed="${UI.mode==='local'}"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21 37h6"/><path d="M5 20l6 4-6 4M43 20l-6 4 6 4"/></svg><b>Bergantian di 1 HP</b><span>2 sampai 5 orang memakai satu perangkat secara bergantian.</span></button><button class="pickcard${UI.mode==='online'?' on':''}" data-do="mode" data-v="online" aria-pressed="${UI.mode==='online'}"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 5 6 29 0 34M24 7c-6 5-6 29 0 34"/></svg><b>Main online</b><span>Buat room atau masuk dengan kode, dari HP masing-masing.</span></button></div></section>
-  ${UI.mode?`<div class="modes one">${UI.mode==='online'?`<section class="panel" aria-labelledby="m-online">
+const LICO={"xp": "<path d=\"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z\"/>", "badge": "<circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M8.5 14 7 22l5-3 5 3-1.5-8\"/>", "mis": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"m8 9 2 2 4-4M8 15h8\"/>", "rec": "<path d=\"M8 21V11M16 21V7M12 21V3M4 21h16\"/>", "col": "<path d=\"M3 7h18v12H3zM3 11h18M8 7V4h8v3\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1\"/>", "snd": "<path d=\"M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11\"/>", "mute": "<path d=\"M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6\"/>", "bot": "<rect x=\"4\" y=\"8\" width=\"16\" height=\"12\" rx=\"3\"/><path d=\"M12 8V4M9 13v1M15 13v1M9.5 17h5M2 13v3M22 13v3\"/><circle cx=\"12\" cy=\"3.5\" r=\"1\"/>", "phone": "<rect x=\"7\" y=\"2\" width=\"10\" height=\"20\" rx=\"2\"/><path d=\"M11 18h2M3 9l2 2-2 2M21 9l-2 2 2 2\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "map": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14\"/>"};
+const lico=(k,sz)=>`<svg viewBox="0 0 24 24" width="${sz||24}" height="${sz||24}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LICO[k]}</svg>`;
+function setupHTML(){
+  const hs=store.get(K.host),last=store.get(K.last);const hasHuman=CFG.seats.some(s=>!s.bot);
+  return `${UI.mode==='online'?`<section class="panel setup" aria-labelledby="m-online">
     <h2 id="m-online">Main online</h2>
     <p class="sub">Main bersama teman dari HP atau PC masing-masing. Satu orang membuat room, yang lain masuk dengan kode. Kursi kosong bisa diisi bot.</p>
     <label for="online-name"><b>Namamu</b></label>
@@ -2189,7 +2428,7 @@ function menuHTML(){
     ${UI.netBusy?'<p class="wait">Menghubungkan</p>':''}
     ${UI.netErr?`<p class="err">${esc(UI.netErr)}</p>`:''}
     <p class="fine">${IN_CLAUDE?'Teman harus login ke claude.ai dan punya akses ke halaman ini (pemilik membagikannya lewat menu Share).':'Teman cukup membuka link ini lalu memasukkan kode. Permainan lewat server relay publik, jadi jangan pakai nama asli.'} Host menjalankan permainan: kalau host menutup halaman, permainan berhenti sampai host kembali.</p>
-  </section>`:`<section class="panel" aria-labelledby="m-local">
+  </section>`:`<section class="panel setup" aria-labelledby="m-local">
     <h2 id="m-local">${UI.mode==='bot'?'Lawan bot':'Bergantian di 1 perangkat'}</h2>
     <p class="sub">Atur 3–5 kursi. Satu orang + bot = main sendiri. Dua orang atau lebih = bergantian di satu perangkat.</p>
     <div class="seats">${CFG.seats.map((s,i)=>`<div class="seat">${avHTML({id:i,name:s.name||'?'})}<label class="vh" for="seat-${i}">Nama pemain ${i+1}</label><input class="field" id="seat-${i}" data-seat="${i}" maxlength="12" value="${esc(s.name)}" autocomplete="off">
@@ -2197,11 +2436,76 @@ function menuHTML(){
       ${s.bot?lvlSelect(`data-lvl="${i}"`,s.lvl||3,`Level bot ${i+1}`):''}
       ${CFG.seats.length>3?`<button class="x" data-do="seat-del" data-i="${i}" aria-label="Hapus pemain ${i+1}">×</button>`:''}</div>`).join('')}</div>
     ${CFG.seats.length<5?'<div><button class="btn ghost" data-do="seat-add">+ Tambah pemain</button></div>':''}
+    <div class="toggle-row"><span>Waktu per aksi</span><div class="seg" role="group" aria-label="Waktu per aksi">${[5,10,15,0].map(v=>`<button data-do="clock" data-v="${v}" aria-pressed="${(+PREF.clock||0)===v}">${v?v+' dtk':'Bebas'}</button>`).join('')}</div></div>
     <div class="toggle-row"><span>Kecepatan bot</span><div class="seg" role="group" aria-label="Kecepatan bot"><button data-do="speed" data-v="normal" aria-pressed="${PREF.speed==='normal'}">Normal</button><button data-do="speed" data-v="fast" aria-pressed="${PREF.speed==='fast'}">Cepat</button></div></div>
     ${hasHuman?'':'<p class="err">Minimal 1 kursi harus dimainkan orang.</p>'}
     <div class="row"><button class="btn gold big" data-do="start" ${hasHuman?'':'disabled'}>Mulai main</button></div>
     <p class="fine">Permainan tersimpan otomatis di browser ini saja.</p>
-  </section>`}</div>`:''}</div>`;
+  </section>`}`.replace(/<\/section>$/,'<div class="row"><button class="btn ghost" data-do="close-sheet">Tutup</button></div></section>');
+}
+function menuHTML(){
+  const saved=store.get(K.save),hs=store.get(K.host);
+  const r=rankOf(PROF.xp),nm=esc(clean(UI.myName,12)||'Investor'),pct=r.next?Math.round((PROF.xp-r.cur)/(r.next-r.cur)*100):100;
+  const mis=activeMissions(),nb=Object.keys(PROF.badges).length;
+  const ch=CHAPTERS.findIndex(c=>!chapterDone(c)),C=CHAPTERS[ch<0?CHAPTERS.length-1:ch],gd=C.goals.filter(([,t])=>t(PROF)).length;
+  const L=clamp(+PREF.qlvl||3,1,5),dl=daily();
+  const hb=(d,ic,label,extra)=>`<button class="lhb" data-do="${d}">${lico(ic)}<span>${label}</span>${extra||''}</button>`;
+  const recent=Object.entries(PROF.badges).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id])=>BADGES.find(b=>b.id===id)).filter(Boolean);
+  const slots=[0,1,2].map(i=>recent[i]?`<span class="bslot on">${lico('badge',26)}<b>${esc(recent[i].name)}</b></span>`:`<span class="bslot">${lico('lock',22)}<b>Terkunci</b></span>`).join('');
+  const un=clothUnlocked();
+  return `<div class="lobby"><header class="lbar">
+    <button class="lprof" data-do="profile" aria-label="Profil ${nm}, ${r.name}"><span class="lav" aria-hidden="true">${esc((clean(UI.myName,12)||'K').slice(0,1).toUpperCase())}<i>${r.i+1}</i></span>
+      <span class="lpm"><b>${nm}</b><span>${r.name}</span><span class="lxp"><i style="width:${pct}%"></i></span></span><span class="lxpn">${PROF.xp}${r.next?'/'+r.next:''} XP</span></button>
+    <button class="lchip" data-do="profile">${lico('badge')}<b>Lencana ${nb}/${BADGES.length}</b></button>
+    <span class="lsp"></span>
+    <button class="lhb sq" data-do="sound" aria-label="${PREF.sound?'Suara nyala, ketuk untuk mematikan':'Suara mati, ketuk untuk menyalakan'}">${lico(PREF.sound?'snd':'mute')}</button>
+  </header>
+  <img class="llogo" src="${IMG.logo}" alt="StockLab by MoneyLab" width="520" height="153">
+  <h1 class="vh">StockLab: lobi</h1>
+  <div class="ltiles">
+    <button class="tile tj" data-do="sheet-journey"><span class="tag">${ch<0?'SEMUA BAB SELESAI':`BAB ${ch+1} DARI ${CHAPTERS.length}`}</span><b>Perjalanan Investor</b><span class="tl">${C.t}: ${C.l}</span>
+      <span class="bar"><i style="width:${ch<0?100:gd/C.goals.length*100}%"></i></span><span class="tr"><span class="sw" style="--sw:${CLOTH_SW[C.cloth]}" aria-hidden="true"></span>Hadiah: Taplak ${CLOTHS[C.cloth]} · ${gd}/${C.goals.length}</span></button>
+    <div class="tile tb"><button class="tmain" data-do="quickbot">${lico('bot',72)}<b>Lawan Bot</b><span>Main sendiri melawan 3 bot</span></button>
+      <div class="lvls" role="group" aria-label="Level bot"><button data-do="qlvl" data-v="-1" aria-label="Level lebih mudah" ${L<=1?'disabled':''}>‹</button><span>Level ${L} · ${LEVEL_NAMES[L]}</span><button data-do="qlvl" data-v="1" aria-label="Level lebih sulit" ${L>=5?'disabled':''}>›</button></div>
+      <button class="tlink" data-do="mode" data-v="bot">Atur kursi dan nama</button></div>
+    <button class="tile tl2" data-do="mode" data-v="local">${lico('phone',60)}<b>Main Bareng</b><span>2 sampai 5 orang bergantian di 1 HP</span></button>
+    <button class="tile to" data-do="mode" data-v="online">${lico('globe',60)}<b>Main Online</b><span>Buat room atau masuk pakai kode</span>${hs&&hs.code&&hs.S?`<span class="pill">Room ${esc(hs.code)} tersimpan</span>`:'<span class="pill">Kode 4 huruf</span>'}</button>
+    <button class="tile td" data-do="daily"><span class="ribbon">${dl.done?'Selesai ✓':`+${DAILY_XP} XP`}</span>${lico('target',48)}<b>Tantangan Hari Ini</b><span>${esc(dl.c.t)}</span><span class="pill">${dl.done?'Besok ada tantangan baru':`Ganti dalam ${untilMidnight()}`}</span></button>
+  </div>
+  ${saved&&saved.S?`<div class="lbottom"><div class="lcard lres"><span class="mini" aria-hidden="true"></span><span class="lct"><b>Lanjutkan game</b><span>Ronde ${saved.S.round}/${ROUNDS} · ${saved.S.players.length} pemain</span></span><button class="btn gold" data-do="resume">Lanjut</button></div></div>`:''}
+  <nav class="lnav" aria-label="Menu">${hb('sheet-settings','gear','Pengaturan')}<span class="lsp"></span>${hb('sheet-missions','mis','Misi',mis.length?`<i class="dot">${mis.length}</i>`:'')}${hb('sheet-records','rec','Rekor')}${hb('profile','badge','Lencana')}${hb('sheet-cloths','col','Koleksi')}${hb('help','help','Cara main')}<span class="lsp"></span>
+    <div class="lcloth" role="group" aria-label="Taplak meja">${Object.keys(CLOTHS).map(k=>`<button class="csw" data-do="cloth" data-v="${k}" aria-pressed="${PREF.cloth===k}" aria-label="Taplak ${CLOTHS[k]}${un.includes(k)?'':' (terkunci)'}" ${un.includes(k)?'':'disabled'} style="--sw:${CLOTH_SW[k]}"></button>`).join('')}</div></nav>
+</div>`;
+}
+function missionsHTML(){
+  const act=activeMissions().map(m=>`<li><b>+${m.xp} XP</b> ${m.text}</li>`).join('')||'<li>Semua misi selesai. Hebat!</li>';
+  const done=MISSIONS.filter(m=>PROF.done[m.id]).length,dl=daily();
+  return `<h2>Misi</h2><h3>Tantangan hari ini</h3><ul class="mis"><li><b>+${DAILY_XP} XP</b> ${esc(dl.c.t)}${dl.done?' ✓':''}</li></ul>
+  <h3>Misi aktif</h3><ul class="mis">${act}</ul><p class="sub">${done}/${MISSIONS.length} misi selesai. Misi baru terbuka setelah misi aktif selesai.</p>
+  <div class="row"><button class="btn gold" data-do="quickbot">Main lawan bot</button><button class="btn ghost" data-do="close-sheet" data-autofocus>Tutup</button></div>`;
+}
+function recordsHTML(){
+  const top=PROF.top.length?PROF.top.map((t,i)=>`<li><b>${i+1}. ${t.t} koin</b> · peringkat ${t.pos}${t.on?' · online':t.lv?` · bot Level ${t.lv}`:''}</li>`).join(''):'<li>Belum ada rekor. Selesaikan 1 game.</li>';
+  const career=[1,2,3,4,5].map(l=>`<li class="${PROF.beat[l]?'ok':''}"><span class="medal sm r${l}">${l}</span>${LEVEL_NAMES[l]}${PROF.beat[l]?' ✓':''}</li>`).join('');
+  return `<h2>Rekor</h2><div class="row"><span class="chip">${PROF.games} game</span><span class="chip">${PROF.wins} menang</span><span class="chip">Rekor ${PROF.best}</span></div>
+  <h3>5 total aset terbaikmu</h3><ol class="mis">${top}</ol><h3>Bot yang sudah kamu kalahkan</h3><ul class="career">${career}</ul>
+  <p class="fine">Rekor tersimpan di browser ini saja dan hanya dibandingkan dengan dirimu sendiri.</p><button class="btn gold" data-do="close-sheet" data-autofocus>Tutup</button>`;
+}
+function clothsHTML(){
+  const un=clothUnlocked();
+  const rows=Object.keys(CLOTHS).map(k=>{const c=CHAPTERS.find(x=>x.cloth===k),ok=un.includes(k);
+    return `<button class="clothrow" data-do="cloth" data-v="${k}" aria-pressed="${PREF.cloth===k}" ${ok?'':'disabled'}><span class="sw" style="--sw:${CLOTH_SW[k]}" aria-hidden="true"></span><b>Taplak ${CLOTHS[k]}</b><span>${ok?(PREF.cloth===k?'Dipakai':'Ketuk untuk pakai'):`Selesaikan bab "${c?c.t:''}"`}</span></button>`}).join('');
+  return `<h2>Koleksi taplak</h2><p class="sub">Taplak terbuka dari Perjalanan Investor. Tidak ada yang dijual.</p><div class="clothlist">${rows}</div><button class="btn gold" data-do="close-sheet" data-autofocus>Tutup</button>`;
+}
+function settingsHTML(){
+  return `<h2>Pengaturan</h2>
+  <div class="toggle-row"><span>Suara</span><div class="seg"><button data-do="sound-set" data-v="1" aria-pressed="${PREF.sound}">Nyala</button><button data-do="sound-set" data-v="0" aria-pressed="${!PREF.sound}">Mati</button></div></div>
+  <div class="toggle-row"><span>Waktu per aksi</span><div class="seg" role="group" aria-label="Waktu per aksi">${[5,10,15,0].map(v=>`<button data-do="clock" data-v="${v}" aria-pressed="${(+PREF.clock||0)===v}">${v?v+' dtk':'Bebas'}</button>`).join('')}</div></div>
+  <div class="toggle-row"><span>Kecepatan bot</span><div class="seg"><button data-do="speed" data-v="normal" aria-pressed="${PREF.speed==='normal'}">Normal</button><button data-do="speed" data-v="fast" aria-pressed="${PREF.speed==='fast'}">Cepat</button></div></div>
+  <div class="toggle-row"><span>Animasi</span><div class="seg"><button data-do="anim" data-v="1" aria-pressed="${PREF.anim}">Nyala</button><button data-do="anim" data-v="0" aria-pressed="${!PREF.anim}">Mati</button></div></div>
+  <div class="toggle-row"><span>Tips tiap fase</span><div class="seg"><button data-do="tips" data-v="1" aria-pressed="${PREF.tips}">Nyala</button><button data-do="tips" data-v="0" aria-pressed="${!PREF.tips}">Mati</button></div></div>
+  <label for="set-name"><b>Namamu</b></label><input class="field" id="set-name" data-name="1" maxlength="12" value="${esc(UI.myName)}" placeholder="Nama (maks. 12 huruf)" autocomplete="off">
+  ${KBD_HINT}<div class="row">${fsBtn()}<button class="btn gold" data-do="close-sheet" data-autofocus>Tutup</button></div>`;
 }
 function lobbyHTML(){
   const head=`<section class="hero"><p class="sub">Kode room</p><p class="bigcode">${esc(NET.code)}</p>`;
@@ -2459,6 +2763,12 @@ function subHTML(sub){
 function sheetHTML(sh){
   if(sh.kind==='help')return helpHTML();
   if(sh.kind==='profile')return profileHTML();
+  if(sh.kind==='setup')return UI.screen==='menu'?setupHTML():null;
+  if(sh.kind==='missions')return missionsHTML();
+  if(sh.kind==='records')return recordsHTML();
+  if(sh.kind==='cloths')return clothsHTML();
+  if(sh.kind==='settings')return settingsHTML();
+  if(sh.kind==='journey')return journeyHTML()+'<div class="row"><button class="btn gold" data-do="close-sheet" data-autofocus>Tutup</button></div>';
   if(!S)return null;
   if(sh.kind==='peek')return peekHTML(sh.pid,sh.fresh);
   if(sh.kind==='feed')return `<h2>Catatan permainan</h2><ol style="list-style:none;padding:0;display:flex;flex-direction:column;gap:6px">${S.log.slice(-40).reverse().map(l=>`<li><span class="sub">R${l.r}</span> ${esc(l.m)}</li>`).join('')}</ol><button class="btn gold" data-do="close-sheet" data-autofocus>Tutup</button>`;
@@ -2476,15 +2786,17 @@ function sheetHTML(sh){
   return null;
 }
 const fsBtn=()=>document.fullscreenEnabled?`<button class="btn ghost" data-do="fs-toggle">${document.fullscreenElement?'Keluar layar penuh':'Layar penuh'}</button>`:'';
+const KBD_HINT='<p class="fine kbdhint">Keyboard: <kbd>1</kbd>–<kbd>9</kbd> pilih kartu · <kbd>S</kbd> simpan · <kbd>A</kbd> aktifkan · <kbd>←</kbd> <kbd>→</kbd> bid / jumlah jual · <kbd>Enter</kbd> kunci · <kbd>Spasi</kbd> lanjut · <kbd>L</kbd> catatan · <kbd>F</kbd> layar penuh · <kbd>Esc</kbd> jeda</p>';
 function pauseHTML(){
   const rows=`<div class="toggle-row"><span>Suara</span><div class="seg"><button data-do="sound-set" data-v="1" aria-pressed="${PREF.sound}">Nyala</button><button data-do="sound-set" data-v="0" aria-pressed="${!PREF.sound}">Mati</button></div></div>
   <div class="toggle-row"><span>Kecepatan bot</span><div class="seg"><button data-do="speed" data-v="normal" aria-pressed="${PREF.speed==='normal'}">Normal</button><button data-do="speed" data-v="fast" aria-pressed="${PREF.speed==='fast'}">Cepat</button></div></div>
+  <div class="toggle-row"><span>Waktu per aksi</span><div class="seg" role="group" aria-label="Waktu per aksi">${[5,10,15,0].map(v=>`<button data-do="clock" data-v="${v}" aria-pressed="${(+PREF.clock||0)===v}">${v?v+' dtk':'Bebas'}</button>`).join('')}</div></div>
   <div class="toggle-row"><span>Animasi</span><div class="seg"><button data-do="anim" data-v="1" aria-pressed="${PREF.anim}">Nyala</button><button data-do="anim" data-v="0" aria-pressed="${!PREF.anim}">Mati</button></div></div>
   <div class="toggle-row"><span>Tips tiap fase</span><div class="seg"><button data-do="tips" data-v="1" aria-pressed="${PREF.tips}">Nyala</button><button data-do="tips" data-v="0" aria-pressed="${!PREF.tips}">Mati</button></div></div>`;
   if(S.online)return `<h2>Menu · room ${esc(NET.code)}</h2><p class="sub">Permainan online tetap berjalan.</p><button class="btn gold big" data-do="unpause" data-autofocus>Kembali ke meja</button>${rows}
     <div class="row">${fsBtn()}<button class="btn ghost" data-do="help">Cara main</button><button class="btn ghost warn" data-do="room-leave">${NET.host?'Tutup room (permainan berhenti)':'Keluar room'}</button></div>`;
   return `<h2>Permainan dijeda</h2><p class="sub">Ronde ${S.round} dari ${ROUNDS}. Permainan tersimpan di browser ini.</p>
-  <button class="btn gold big" data-do="unpause" data-autofocus>Lanjut main</button>${rows}
+  <button class="btn gold big" data-do="unpause" data-autofocus>Lanjut main</button>${rows}${KBD_HINT}
   <div class="row">${fsBtn()}<button class="btn ghost" data-do="help">Cara main</button><button class="btn ghost warn" data-do="restart">${UI.confirmRestart?'Yakin? Ketuk lagi':'Mulai ulang'}</button><button class="btn ghost" data-do="to-menu">Keluar ke menu</button></div>`;
 }
 function renderOverlay(){
@@ -2511,6 +2823,7 @@ function render(){
   const keepSel=['.market','.play','.opps','.hand','.feed ol'];
   const kept=keepSel.map(q=>{const e=document.querySelector(q);return e&&e.scrollLeft!==undefined?[e.scrollLeft,e.scrollTop]:null});
   const sameView=S&&UI.viewKey===(S.round+S.phase);
+  if(window.UI_ZOOM_HIDE)window.UI_ZOOM_HIDE();
   $('#screen').innerHTML=scr;
   if(sameView)kept.forEach((v,i)=>{if(!v)return;const e=document.querySelector(keepSel[i]);if(e){e.scrollLeft=v[0];e.scrollTop=v[1]}});
   if(S){
@@ -2522,7 +2835,7 @@ function render(){
     if(S.phase==='bidReveal')UI.animDone.add('rv'+S.gid+S.round);
     if(S.phase==='news'&&S.newsRes)UI.animDone.add('ec'+S.gid+S.newsRes.round);
   }
-  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim);document.body.dataset.cloth=PREF.cloth||'kertas'}
+  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim);document.body.dataset.cloth=PREF.cloth||'kertas';document.body.classList.toggle('inlobby',UI.screen==='menu')}
   renderOverlay();
   if(UI.screen==='game'&&S){
     const pid=actor();
@@ -2685,7 +2998,12 @@ function handle(d,b){
     case 'mode':{const v=b.dataset.v;if(!['bot','local','online'].includes(v))return;UI.mode=v;
       if(v==='bot')CFG.seats=CFG.seats.map((x,i)=>i===0?Object.assign({},x,{bot:false}):Object.assign({lvl:3},x,{bot:true}));
       if(v==='local'&&CFG.seats.filter(x=>!x.bot).length<2)CFG.seats=CFG.seats.map((x,i)=>i<2?Object.assign({},x,{bot:false}):x);
-      saveCfg();render();setTimeout(()=>{const el=document.querySelector(v==='online'?'#m-online':'#m-local');if(el)el.scrollIntoView({block:'nearest'})},0);return}
+      saveCfg();UI.sheet={kind:'setup'};render();return}
+    case 'quickbot':{const me=clean(UI.myName,12)||'Kamu',L=clamp(+PREF.qlvl||3,1,5);CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
+    case 'qlvl':PREF.qlvl=clamp((+PREF.qlvl||3)+(+b.dataset.v||0),1,5);savePref();render();return;
+    case 'daily':{const dl=daily(),L=dl.c.lv||clamp(+PREF.qlvl||3,1,5),me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
+    case 'sheet-missions':case 'sheet-records':case 'sheet-cloths':case 'sheet-settings':case 'sheet-journey':UI.sheet={kind:d.slice(6)};renderOverlay();return;
+    case 'clock':{PREF.clock=clamp(+b.dataset.v||0,0,60);savePref();if(S&&UI.screen==='game'&&(!S.online||NET.host)){S.clock=PREF.clock;CLK.k=null;step()}else render();return}
     case 'challenge':{const l=clamp(+b.dataset.l||1,1,5);const me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:l}))];saveCfg();handle('start',b);return}
     case 'feed':if(matchMedia('(min-width:1024px) and (min-height:600px)').matches){UI.feedOpen=!UI.feedOpen;render()}else{UI.sheet={kind:'feed'};renderOverlay()}return;
     case 'close-sheet':UI.sheet=null;step();return;
@@ -2694,7 +3012,7 @@ function handle(d,b){
       if(!CFG.seats.some(s=>!s.bot))return;
       const seats=CFG.seats.map((s,i)=>({name:clean(s.name,12)||(s.bot?'Bot '+(i+1):'Pemain '+(i+1)),bot:s.bot,lvl:s.lvl||3}));
       S=null;newGame(seats,false);UI.screen='game';window.scrollTo(0,0);step();return}
-    case 'resume':{const sv=store.get(K.save);if(sv&&sv.S){S=sv.S;UI.screen='game';UI.paused=false;UI.sheet=null;UI.revealedTo=null;UI.lastKey='';window.scrollTo(0,0);step()}return}
+    case 'resume':{const sv=store.get(K.save);if(sv&&sv.S){S=sv.S;if(S.clock===undefined)S.clock=+PREF.clock||0;UI.screen='game';UI.paused=false;UI.sheet=null;UI.revealedTo=null;UI.lastKey='';window.scrollTo(0,0);step()}return}
     case 'pause':pause();return;
     case 'unpause':UI.paused=false;UI.confirmRestart=false;step();return;
     case 'restart':if(UI.confirmRestart){UI.confirmRestart=false;newGame(S.players.map(p=>({name:p.name,bot:p.bot,lvl:p.lvl})),false);step()}else{UI.confirmRestart=true;renderOverlay()}return;
@@ -2770,6 +3088,19 @@ document.addEventListener('keydown',e=>{
     else if(UI.screen==='game'&&S&&S.phase!=='end')pause();
     return;
   }
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const key=e.key.length===1?e.key.toLowerCase():e.key;
+  if(key==='f'&&document.fullscreenEnabled){e.preventDefault();handle('fs-toggle',document.body);return}
+  if(UI.screen!=='game'||!S||UI.paused)return;
+  if(UI.sheet&&UI.sheet.kind==='card'){const q=key==='s'?'#overlay [data-do="keep"]':key==='a'?'#overlay [data-do="use"]:not(:disabled)':null;const bt=q&&$(q);if(bt){e.preventDefault();bt.click()}return}
+  if(UI.sheet)return;
+  if(key==='l'){handle('feed',document.body);return}
+  const onBtn=document.activeElement&&/^(BUTTON|A|SELECT)$/.test(document.activeElement.tagName);
+  if(/^[1-9]$/.test(key)){const i=+key-1;
+    const list=S.phase==='order'?document.querySelectorAll('.ocards .ocard'):S.phase==='draft'?document.querySelectorAll('.market .gcard'):S.phase==='sell'?document.querySelectorAll('[data-do="sell-type"]'):[];
+    const el=list[i];if(el&&el.tagName==='BUTTON'&&!el.disabled){e.preventDefault();el.click()}return}
+  if((key==='Enter'||key===' ')&&!onBtn){const bt=$(key==='Enter'?'#screen [data-do="bid-lock"]:not(:disabled),#screen [data-do="sell-ok"]:not(:disabled),#screen [data-do="ready"]:not(:disabled)':'#screen [data-do="ready"]:not(:disabled)');if(bt){e.preventDefault();bt.click()}return}
+  if(S.phase==='sell'&&UI.sellType&&myTurn()!=null&&/^Arrow/.test(key)){const q=S.players[myTurn()],n=q.sh[UI.sellType]||1;e.preventDefault();UI.sellQty=clamp(UI.sellQty+(key==='ArrowUp'||key==='ArrowRight'?1:-1),1,n);render();return}
   if(UI.screen==='game'&&S&&!UI.sheet&&!UI.paused&&S.phase==='bid'){
     const me=S.online?mySeat():actor();if(me==null||me<0||S.players[me].bot||S.bids[me]!==undefined)return;
     if(!S.online&&humans()>=2&&UI.revealedTo!==me)return;
@@ -2780,6 +3111,19 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&UI.screen==='game'&&S&&!S.online&&S.phase!=='end'&&!UI.paused)pause()});
 
+
+/* Point the mouse at a card to see it big (laptops / desktops only). */
+(function(){let t=null,el=null;const fine=matchMedia('(hover:hover) and (pointer:fine)');
+  const hide=()=>{clearTimeout(t);if(el)el.hidden=true};
+  function show(im){if(!document.body.contains(im))return;if(!el){el=document.createElement('div');el.className='zoomtip';el.setAttribute('aria-hidden','true');document.body.appendChild(el)}
+    el.innerHTML=`<img src="${im.getAttribute('src')}" alt="">`;const r=im.getBoundingClientRect(),w=Math.min(240,Math.round(innerHeight*.3)),h=Math.round(w*415/300);
+    let x=r.right+12;if(x+w>innerWidth-8)x=r.left-w-12;if(x<8)x=8;const y=Math.max(8,Math.min(innerHeight-h-8,r.top+r.height/2-h/2));
+    el.style.width=w+'px';el.style.left=x+'px';el.style.top=y+'px';el.hidden=false}
+  document.addEventListener('mouseover',e=>{if(!fine.matches||innerWidth<900||UI.screen!=='game'){hide();return}
+    const im=e.target.closest&&e.target.closest('.market .gcard img,.me .hc img,.sc img,.sellb img,.ecard img');if(!im){hide();return}
+    clearTimeout(t);t=setTimeout(()=>show(im),200)});
+  document.addEventListener('mousedown',hide);document.addEventListener('scroll',hide,true);window.UI_ZOOM_HIDE=hide;
+})();
 /* ================= boot ================= */
 function start(data){
   if(data&&data.S&&!data.S.online&&data.S.v===3){S=data.S;UI.screen=data.screen||'game'}

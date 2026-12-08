@@ -163,3 +163,10 @@ Known limit:
 - In-game (desktop ≥1100×700 and phone landscape): wooden plank table top, felt mat with stitched edge, original props (coffee cup, "Kabar Bursa" paper, calculator, coins) drawn as inline SVG — decoration only, `aria-hidden`.
 - Opponents: big avatar tile, name tab, coin pill, card fan. Your hand: bigger, overlapping cards.
 - Rules and MoneyLab card art unchanged. Look is original, not copied from any other card game.
+
+## v1.3 — Game lobby, turn clock, laptop controls (2026-12-08)
+- Lobby (home) is one game screen: profile + XP and Lencana at the top; big card tiles: Perjalanan Investor, Lawan Bot (level ‹ ›, quick start vs 3 bots), Main Bareng, Main Online, Tantangan Hari Ini (one goal per date, +50 XP once); bottom bar: Pengaturan, Misi, Rekor, Lencana, Koleksi, Cara main, table cloths. Setup panels open as a sheet. New sheets: missions, records, cloths, settings, journey.
+- Turn clock (PREF.clock: 5 / 10 / 15 s / Bebas; default 5): every human decision is timed. Activating an Action Card gives +5 s for its effect (10 s). Time up: current choice is sent (bid, sell), else default (random order card, best card to keep, effect auto-finished, no sale). Bid reveal moves on after 5 s, Economy after 8 s. Online: host decides (1.5 s grace); clock is sent in view() as clk {k,ms,d}. Paused/help sheets freeze the clock (offline). Pass-and-play bid: clock starts after "Saya X, lanjut".
+- Laptop: keys 1–9 pick card, S keep, A activate, ←/→ bid or sell amount, Enter lock/sell/next, Space next, L log, F full screen, Esc pause; point at a card = big preview; full-screen button in the top bar.
+- Desktop table: front seats join the side columns (more room in the middle); bidding box is compact.
+- Tests: clocktest.js (human never acts: 12/12 games end, max wait 9 s), clock2.js (activation = 10 s).
