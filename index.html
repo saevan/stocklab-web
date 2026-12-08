@@ -798,6 +798,58 @@ body[data-cloth="malam"] .play .phead h2,body[data-cloth="malam"] .play>.tip{col
   .ocard{width:62px;height:86px;font-size:1.6rem}
   .ocard.up b{font-size:1.8rem}
 }
+
+/* ---------- mode choice on the home screen ---------- */
+.pick{margin-top:var(--space-xl)}
+.pick h2{font-size:var(--text-2xl);margin-bottom:var(--space-md)}
+.pickgrid{display:grid;gap:var(--space-md);grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.pickgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pickcard{--edge:6px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-xs);text-align:left;padding:var(--space-lg);min-height:170px;border:0;border-radius:var(--radius-card);cursor:pointer;color:var(--color-ink);font:inherit;background:var(--grain),var(--fibre),var(--color-card);box-shadow:inset 0 0 0 1px var(--color-rule),0 var(--edge) 0 0 var(--color-edge);transition:translate var(--dur-micro) var(--ease-snap),box-shadow var(--dur-micro) var(--ease-snap)}
+.pickcard svg{color:var(--color-accent-2)}
+.pickcard b{font-family:var(--font-display);font-size:var(--text-xl);font-weight:600;letter-spacing:var(--tracking-display)}
+.pickcard span{color:var(--color-ink-2);font-size:var(--text-md);max-width:30ch}
+.pickcard:hover{--edge:8px;translate:0 -2px}
+.pickcard:active{--edge:2px;translate:0 4px}
+.pickcard.on{background:var(--grain),var(--fibre),var(--color-accent);box-shadow:0 var(--edge) 0 0 var(--color-accent-deep)}
+.pickcard.on svg{color:var(--color-ink)}
+.modes.one{grid-template-columns:minmax(0,1fr);max-width:760px}
+@media (prefers-reduced-motion:reduce){.pickcard{transition:none}.pickcard:hover{translate:none}}
+
+/* ---------- in-game scene: a wooden table top with a felt mat and a few things on it ---------- */
+:root{--color-wood-1:oklch(66% 0.085 62);--color-wood-2:oklch(62% 0.085 57);--color-wood-seam:oklch(47% 0.07 52);--color-felt-edge:oklch(38% 0.07 155);
+  --prop-mug:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpath d='M92 40c16 0 16 22 0 22' fill='none' stroke='%23f3ead9' stroke-width='10'/%3E%3Ccircle cx='52' cy='50' r='42' fill='%23f3ead9'/%3E%3Ccircle cx='52' cy='50' r='34' fill='%235b3a22'/%3E%3Cellipse cx='42' cy='40' rx='12' ry='6' fill='%23a87a50' opacity='.6'/%3E%3C/svg%3E");
+  --prop-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'%3E%3Crect x='4' y='4' width='192' height='132' rx='4' fill='%23f6f1e6'/%3E%3Crect x='16' y='14' width='168' height='22' fill='%23242a33'/%3E%3Ctext x='100' y='31' font-family='sans-serif' font-size='16' font-weight='700' fill='%23f6f1e6' text-anchor='middle'%3EKABAR BURSA%3C/text%3E%3Cpath d='M18 50 L60 70 L90 58 L130 82 L182 52' fill='none' stroke='%232f8f5b' stroke-width='5' stroke-linejoin='round'/%3E%3Cg fill='%23c9c1b1'%3E%3Crect x='18' y='96' width='76' height='6'/%3E%3Crect x='18' y='108' width='70' height='6'/%3E%3Crect x='18' y='120' width='74' height='6'/%3E%3Crect x='106' y='96' width='76' height='6'/%3E%3Crect x='106' y='108' width='64' height='6'/%3E%3Crect x='106' y='120' width='72' height='6'/%3E%3C/g%3E%3C/svg%3E");
+  --prop-calc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Crect x='4' y='4' width='92' height='132' rx='12' fill='%232b313b'/%3E%3Crect x='14' y='14' width='72' height='26' rx='4' fill='%23b9d3a8'/%3E%3Cg fill='%23535c69'%3E%3Crect x='14' y='50' width='16' height='14' rx='3'/%3E%3Crect x='36' y='50' width='16' height='14' rx='3'/%3E%3Crect x='58' y='50' width='16' height='14' rx='3'/%3E%3Crect x='14' y='72' width='16' height='14' rx='3'/%3E%3Crect x='36' y='72' width='16' height='14' rx='3'/%3E%3Crect x='58' y='72' width='16' height='14' rx='3'/%3E%3Crect x='14' y='94' width='16' height='14' rx='3'/%3E%3Crect x='36' y='94' width='16' height='14' rx='3'/%3E%3Crect x='58' y='94' width='16' height='14' rx='3'/%3E%3C/g%3E%3Crect x='78' y='50' width='10' height='58' rx='3' fill='%23e3a33b'/%3E%3C/svg%3E");
+  --prop-coins:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 100'%3E%3Cg stroke='%23a8660f' stroke-width='3'%3E%3Ccircle cx='40' cy='58' r='30' fill='%23f2b33d'/%3E%3Ccircle cx='86' cy='46' r='30' fill='%23f5c255'/%3E%3Ccircle cx='70' cy='70' r='26' fill='%23f2b33d'/%3E%3C/g%3E%3Ctext x='86' y='56' font-family='sans-serif' font-size='26' font-weight='700' fill='%23a8660f' text-anchor='middle'%3E$%3C/text%3E%3C/svg%3E")}
+.props{display:none}
+@media (min-width:1100px) and (min-height:700px), (orientation:landscape) and (max-height:540px) and (min-width:560px){
+  body.ingame{background:var(--grain),var(--fibre),repeating-linear-gradient(90deg,var(--color-wood-1) 0 140px,var(--color-wood-seam) 140px 142px,var(--color-wood-2) 142px 282px,var(--color-wood-seam) 282px 284px)}
+  body.ingame .hud{background:var(--grain),color-mix(in oklab,var(--color-paper) 92%,transparent)}
+  .empty-hand{background:var(--color-card);border:0;border-radius:var(--radius-pill);box-shadow:var(--shadow-card)}
+}
+@media (min-width:1100px) and (min-height:700px){
+  .props{display:block}
+  .props i{position:fixed;z-index:-2;background:no-repeat center/contain;filter:drop-shadow(4px 8px 6px color-mix(in oklab,var(--color-ink) 35%,transparent));pointer-events:none}
+  .props .mug{left:28px;top:96px;width:110px;height:92px;background-image:var(--prop-mug)}
+  .props .paper{right:22px;top:84px;width:190px;height:134px;background-image:var(--prop-paper);rotate:7deg}
+  .props .calc{right:34px;bottom:150px;width:84px;height:118px;background-image:var(--prop-calc);rotate:-12deg}
+  .props .coins{right:150px;bottom:18px;width:120px;height:86px;background-image:var(--prop-coins)}
+  .tbl::before{margin:-30px -40px -40px;border-radius:64px;background:var(--grain),var(--felt);border:12px solid var(--color-felt-edge);outline:2px dashed color-mix(in oklab,var(--felt) 60%,var(--color-paper));outline-offset:-26px}
+  /* corner seats: a big avatar tile, a name tab, coins and their cards */
+  .opp,.opp.cur{background:none;border:0;box-shadow:none;padding:0;gap:6px}
+  .opp .av{width:76px;height:76px;border-radius:20px;font-size:1.9rem;box-shadow:0 0 0 4px var(--color-card),0 10px 18px -8px color-mix(in oklab,var(--color-ink) 55%,transparent)}
+  .opp.cur .av{box-shadow:0 0 0 4px var(--color-ink),0 0 0 10px var(--color-accent),0 10px 18px -8px color-mix(in oklab,var(--color-ink) 55%,transparent)}
+  .opp .oname{display:inline-block;max-width:150px;padding:2px 10px;border-radius:var(--radius-pill);background:var(--color-card);box-shadow:var(--shadow-card)}
+  .opp .orow{padding:4px 10px;border-radius:14px;background:color-mix(in oklab,var(--color-card) 88%,transparent);box-shadow:var(--shadow-card)}
+  .opp .ost:not(:empty){padding:1px 10px;border-radius:var(--radius-pill);background:var(--color-card)}
+  .opp.cur .ost{background:var(--color-accent);color:var(--color-ink)}
+  .sc img{width:38px}
+  /* your hand: big, overlapping, lifts on hover */
+  .me .hc img{height:clamp(110px,19vh,196px)}
+  .me .hc{margin-left:-30px}.me .hc:first-child{margin-left:0}
+  .me .hc .cnt{font-size:.85rem;padding:1px 8px}
+  .mecard .av{border-radius:18px;width:64px;height:64px}
+}
 </style>
 
 
@@ -2071,8 +2123,8 @@ function menuHTML(){
       <h1 id="home-h">Siap turun ke lantai bursa?</h1>
       <p class="lead">Kumpulkan saham, hindari crash, dan finis dengan koin terbanyak.</p>
       <div class="acts">
-        ${saved&&saved.S?`<button class="btn gold big" data-do="resume">Lanjutkan ronde ${saved.S.round}</button>`:`<button class="btn gold big" data-do="challenge" data-l="${nc}">${allBeat?'Main lawan bot Level 5':`Tantangan: bot Level ${nc}`}</button>`}
-        ${saved&&saved.S?`<button class="btn big" data-do="challenge" data-l="${nc}">${allBeat?'Lawan bot Level 5':`Tantangan: bot Level ${nc}`}</button>`:''}
+        ${saved&&saved.S?`<button class="btn gold big" data-do="resume">Lanjutkan ronde ${saved.S.round}</button><button class="btn big" data-do="go-pick">Main baru</button>`:`<button class="btn gold big" data-do="go-pick">Main sekarang</button>`}
+        <button class="btn big" data-do="challenge" data-l="${nc}">${allBeat?'Lawan bot Level 5':`Tantangan: bot Level ${nc}`}</button>
         <button class="btn ghost big" data-do="help">Cara main</button>
       </div>
       <div class="idcard"><div class="medal r${r.i}" aria-hidden="true">${r.i+1}</div><div class="pmeta"><b>${esc(clean(UI.myName,12)||'Investor')} · ${r.name}</b>
@@ -2083,21 +2135,8 @@ function menuHTML(){
     <div class="fan" aria-hidden="true">${fan}</div>
   </section>
   ${journeyHTML()}
-  <div class="modes">
-  <section class="panel" aria-labelledby="m-local">
-    <h2 id="m-local">Main di perangkat ini</h2>
-    <p class="sub">Atur 3–5 kursi. Satu orang + bot = main sendiri. Dua orang atau lebih = bergantian di satu perangkat.</p>
-    <div class="seats">${CFG.seats.map((s,i)=>`<div class="seat">${avHTML({id:i,name:s.name||'?'})}<label class="vh" for="seat-${i}">Nama pemain ${i+1}</label><input class="field" id="seat-${i}" data-seat="${i}" maxlength="12" value="${esc(s.name)}" autocomplete="off">
-      <div class="seg" role="group" aria-label="Jenis pemain ${i+1}"><button data-do="seat-type" data-i="${i}" data-v="0" aria-pressed="${!s.bot}">Orang</button><button data-do="seat-type" data-i="${i}" data-v="1" aria-pressed="${s.bot}">Bot</button></div>
-      ${s.bot?lvlSelect(`data-lvl="${i}"`,s.lvl||3,`Level bot ${i+1}`):''}
-      ${CFG.seats.length>3?`<button class="x" data-do="seat-del" data-i="${i}" aria-label="Hapus pemain ${i+1}">×</button>`:''}</div>`).join('')}</div>
-    ${CFG.seats.length<5?'<div><button class="btn ghost" data-do="seat-add">+ Tambah pemain</button></div>':''}
-    <div class="toggle-row"><span>Kecepatan bot</span><div class="seg" role="group" aria-label="Kecepatan bot"><button data-do="speed" data-v="normal" aria-pressed="${PREF.speed==='normal'}">Normal</button><button data-do="speed" data-v="fast" aria-pressed="${PREF.speed==='fast'}">Cepat</button></div></div>
-    ${hasHuman?'':'<p class="err">Minimal 1 kursi harus dimainkan orang.</p>'}
-    <div class="row"><button class="btn gold big" data-do="start" ${hasHuman?'':'disabled'}>Mulai main</button></div>
-    <p class="fine">Permainan tersimpan otomatis di browser ini saja.</p>
-  </section>
-  <section class="panel" aria-labelledby="m-online">
+  <section class="pick" id="pick" aria-labelledby="pick-h"><h2 id="pick-h">Mau main bagaimana?</h2><div class="pickgrid"><button class="pickcard${UI.mode==='bot'?' on':''}" data-do="mode" data-v="bot" aria-pressed="${UI.mode==='bot'}"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="24" rx="8"/><path d="M24 14V7"/><circle cx="24" cy="6" r="2"/><circle cx="18" cy="25" r="2.5"/><circle cx="30" cy="25" r="2.5"/><path d="M18 32h12"/></svg><b>Lawan bot</b><span>Kamu melawan 2 sampai 4 bot. Pilih level tiap bot.</span></button><button class="pickcard${UI.mode==='local'?' on':''}" data-do="mode" data-v="local" aria-pressed="${UI.mode==='local'}"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21 37h6"/><path d="M5 20l6 4-6 4M43 20l-6 4 6 4"/></svg><b>Bergantian di 1 HP</b><span>2 sampai 5 orang memakai satu perangkat secara bergantian.</span></button><button class="pickcard${UI.mode==='online'?' on':''}" data-do="mode" data-v="online" aria-pressed="${UI.mode==='online'}"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 5 6 29 0 34M24 7c-6 5-6 29 0 34"/></svg><b>Main online</b><span>Buat room atau masuk dengan kode, dari HP masing-masing.</span></button></div></section>
+  ${UI.mode?`<div class="modes one">${UI.mode==='online'?`<section class="panel" aria-labelledby="m-online">
     <h2 id="m-online">Main online</h2>
     <p class="sub">Main bersama teman dari HP atau PC masing-masing. Satu orang membuat room, yang lain masuk dengan kode. Kursi kosong bisa diisi bot.</p>
     <label for="online-name"><b>Namamu</b></label>
@@ -2110,7 +2149,19 @@ function menuHTML(){
     ${UI.netBusy?'<p class="wait">Menghubungkan</p>':''}
     ${UI.netErr?`<p class="err">${esc(UI.netErr)}</p>`:''}
     <p class="fine">${IN_CLAUDE?'Teman harus login ke claude.ai dan punya akses ke halaman ini (pemilik membagikannya lewat menu Share).':'Teman cukup membuka link ini lalu memasukkan kode. Permainan lewat server relay publik, jadi jangan pakai nama asli.'} Host menjalankan permainan: kalau host menutup halaman, permainan berhenti sampai host kembali.</p>
-  </section></div></div>`;
+  </section>`:`<section class="panel" aria-labelledby="m-local">
+    <h2 id="m-local">${UI.mode==='bot'?'Lawan bot':'Bergantian di 1 perangkat'}</h2>
+    <p class="sub">Atur 3–5 kursi. Satu orang + bot = main sendiri. Dua orang atau lebih = bergantian di satu perangkat.</p>
+    <div class="seats">${CFG.seats.map((s,i)=>`<div class="seat">${avHTML({id:i,name:s.name||'?'})}<label class="vh" for="seat-${i}">Nama pemain ${i+1}</label><input class="field" id="seat-${i}" data-seat="${i}" maxlength="12" value="${esc(s.name)}" autocomplete="off">
+      <div class="seg" role="group" aria-label="Jenis pemain ${i+1}"><button data-do="seat-type" data-i="${i}" data-v="0" aria-pressed="${!s.bot}">Orang</button><button data-do="seat-type" data-i="${i}" data-v="1" aria-pressed="${s.bot}">Bot</button></div>
+      ${s.bot?lvlSelect(`data-lvl="${i}"`,s.lvl||3,`Level bot ${i+1}`):''}
+      ${CFG.seats.length>3?`<button class="x" data-do="seat-del" data-i="${i}" aria-label="Hapus pemain ${i+1}">×</button>`:''}</div>`).join('')}</div>
+    ${CFG.seats.length<5?'<div><button class="btn ghost" data-do="seat-add">+ Tambah pemain</button></div>':''}
+    <div class="toggle-row"><span>Kecepatan bot</span><div class="seg" role="group" aria-label="Kecepatan bot"><button data-do="speed" data-v="normal" aria-pressed="${PREF.speed==='normal'}">Normal</button><button data-do="speed" data-v="fast" aria-pressed="${PREF.speed==='fast'}">Cepat</button></div></div>
+    ${hasHuman?'':'<p class="err">Minimal 1 kursi harus dimainkan orang.</p>'}
+    <div class="row"><button class="btn gold big" data-do="start" ${hasHuman?'':'disabled'}>Mulai main</button></div>
+    <p class="fine">Permainan tersimpan otomatis di browser ini saja.</p>
+  </section>`}</div>`:''}</div>`;
 }
 function lobbyHTML(){
   const head=`<section class="hero"><p class="sub">Kode room</p><p class="bigcode">${esc(NET.code)}</p>`;
@@ -2319,7 +2370,7 @@ function feedHTML(){
   const items=S.log.slice(-60).reverse().map(l=>`<li class="${esc(l.c)}"><span class="r">R${l.r}</span>${esc(l.m)}</li>`).join('');
   return `<aside class="feed" aria-label="Catatan permainan"><h3>Catatan permainan</h3><ol>${items}</ol></aside>`;
 }
-const gameHTML=()=>`<div class="tbl${UI.feedOpen?' feed-open':''}"><div class="banker" aria-hidden="true"><span>Bank</span>Bankir · wasit</div>${oppsHTML()}<section class="boards" aria-label="Papan saham">${boardHTML(S.so[0])}${boardHTML(S.so[1])}${rdHTML()}${boardHTML(S.so[2])}${boardHTML(S.so[3])}</section><section class="play" id="play" aria-live="polite">${playHTML()}</section>${feedHTML()}${meHTML()}</div>`;
+const gameHTML=()=>`<div class="tbl${UI.feedOpen?' feed-open':''}"><div class="props" aria-hidden="true"><i class="mug"></i><i class="paper"></i><i class="calc"></i><i class="coins"></i></div><div class="banker" aria-hidden="true"><span>Bank</span>Bankir · wasit</div>${oppsHTML()}<section class="boards" aria-label="Papan saham">${boardHTML(S.so[0])}${boardHTML(S.so[1])}${rdHTML()}${boardHTML(S.so[2])}${boardHTML(S.so[3])}</section><section class="play" id="play" aria-live="polite">${playHTML()}</section>${feedHTML()}${meHTML()}</div>`;
 
 /* ---- sheets ---- */
 function helpHTML(){
@@ -2590,6 +2641,11 @@ function handle(d,b){
     case 'sound-set':PREF.sound=b.dataset.v==='1';savePref();render();return;
     case 'help':UI.sheet={kind:'help'};renderOverlay();grantHelpXP();return;
     case 'profile':UI.sheet={kind:'profile'};renderOverlay();return;
+    case 'go-pick':{const el=document.getElementById('pick');if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
+    case 'mode':{const v=b.dataset.v;if(!['bot','local','online'].includes(v))return;UI.mode=v;
+      if(v==='bot')CFG.seats=CFG.seats.map((x,i)=>i===0?Object.assign({},x,{bot:false}):Object.assign({lvl:3},x,{bot:true}));
+      if(v==='local'&&CFG.seats.filter(x=>!x.bot).length<2)CFG.seats=CFG.seats.map((x,i)=>i<2?Object.assign({},x,{bot:false}):x);
+      saveCfg();render();setTimeout(()=>{const el=document.querySelector(v==='online'?'#m-online':'#m-local');if(el)el.scrollIntoView({block:'nearest'})},0);return}
     case 'challenge':{const l=clamp(+b.dataset.l||1,1,5);const me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:l}))];saveCfg();handle('start',b);return}
     case 'feed':if(matchMedia('(min-width:1024px) and (min-height:600px)').matches){UI.feedOpen=!UI.feedOpen;render()}else{UI.sheet={kind:'feed'};renderOverlay()}return;
     case 'close-sheet':UI.sheet=null;step();return;
