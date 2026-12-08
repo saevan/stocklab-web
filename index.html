@@ -850,6 +850,46 @@ body[data-cloth="malam"] .play .phead h2,body[data-cloth="malam"] .play>.tip{col
   .me .hc .cnt{font-size:.85rem;padding:1px 8px}
   .mecard .av{border-radius:18px;width:64px;height:64px}
 }
+
+/* sell phase: cards on the left, amount + buttons on the right, so the box stays short and never slides under your hand */
+.sellwrap,.sellside{display:flex;flex-direction:column;gap:10px}
+@media (min-width:1100px) and (min-height:700px){
+  .play{z-index:2}
+  .sellwrap{flex-direction:row;align-items:center;justify-content:center;gap:var(--space-lg);flex-wrap:wrap}
+  .sellside{align-items:center;min-width:240px}
+  .sellb{width:auto}
+  .sellb img{height:clamp(64px,11.5vh,128px);width:auto}
+  .play>.prompt.wide{max-height:calc(100% - 44px);overflow-y:auto}
+  .prompt:has(.sellwrap)>p{display:none}
+  .prompt:has(.sellwrap){padding:var(--space-sm) var(--space-md)}
+  .sellwrap{flex-wrap:nowrap}
+  .sellside{display:grid;grid-template-columns:auto auto;gap:8px 16px;align-items:center;min-width:0}
+  .sellside .fist{grid-row:span 2;gap:8px}
+  .sellside .bidv{width:60px!important;height:60px!important;font-size:1.6rem!important}
+  .sellside .row{margin:0}
+  /* the middle of the table scrolls by itself if a phase is too tall, instead of sliding under your hand */
+  .play{overflow:hidden auto;scrollbar-width:thin;scrollbar-color:color-mix(in oklab,var(--color-paper) 55%,transparent) transparent}
+  .play>.market{padding-top:var(--space-md)}
+  .ecard{height:clamp(84px,14.5vh,170px)}
+  .econrow{gap:6px 10px}
+  .play .ec .eln{color:color-mix(in oklab,var(--color-paper) 88%,var(--felt));font-size:.74rem;line-height:1.25}
+  .play .ec .eres{color:var(--color-paper)}
+  .play .glob,.play .coinsum{color:var(--color-ink);margin-block:4px}
+  .play>.sub,.play>.wait{color:color-mix(in oklab,var(--color-paper) 88%,var(--felt))}
+  /* your shares never need their own scrollbar on a big screen (at most 5 kinds) */
+  .me .hand{overflow:visible}
+}
+@media (orientation:landscape) and (max-height:540px) and (min-width:560px){
+  .sellwrap{flex-direction:row;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap}
+  .prompt:has(.sellwrap)>p{display:none}
+  .prompt:has(.sellwrap){padding:6px 10px}
+  .sellb img{height:clamp(44px,15vh,64px);width:auto}
+  .sellside{display:grid;grid-template-columns:auto auto;gap:4px 10px;align-items:center}
+  .sellside .fist{grid-row:span 2;gap:6px}
+  .sellside .bidv{width:42px!important;height:42px!important;font-size:1.2rem!important}
+  .sellside .btn{min-height:36px;padding-block:4px}
+  .sellside .row{margin:0}
+}
 </style>
 
 
@@ -2269,10 +2309,10 @@ function bidBox(p){
 }
 function readyBtn(label){
   const me=mySeat();
-  if(!S.online)return `<div class="row c"><button class="btn gold big" data-do="ready" data-autofocus>${label}</button></div>`;
+  if(!S.online)return `<div class="row c readyrow"><button class="btn gold big" data-do="ready" data-autofocus>${label}</button></div>`;
   if(me<0)return '<p class="wait">Menonton</p>';
   if(S.ready[me])return `<p class="wait">Menunggu: ${S.players.filter(q=>!q.bot&&!S.ready[q.id]).map(q=>esc(q.name)).join(', ')}</p>`;
-  return `<div class="row c"><button class="btn gold big" data-do="ready" data-autofocus ${pending()?'disabled':''}>${label}</button></div><p class="sub" style="text-align:center">Lanjut setelah semua pemain siap.</p>`;
+  return `<div class="row c readyrow"><button class="btn gold big" data-do="ready" data-autofocus ${pending()?'disabled':''}>${label}</button></div><p class="sub" style="text-align:center">Lanjut setelah semua pemain siap.</p>`;
 }
 function playHTML(){
   const pid=actor();const p=pid!=null?S.players[pid]:null;const me=mySeat();const mp=me>=0?S.players[me]:null;
@@ -2321,8 +2361,8 @@ function playHTML(){
       if(UI.sellType){const t=UI.sellType;UI.sellQty=clamp(UI.sellQty,1,q.sh[t]);
         ctrl=`<div class="fist"><button class="coinbtn" data-do="sell-dec" aria-label="Kurangi" ${UI.sellQty<=1?'disabled':''}>−</button><output class="bidv" style="width:80px;height:80px;font-size:2rem">${UI.sellQty}</output><button class="coinbtn" data-do="sell-inc" aria-label="Tambah" ${UI.sellQty>=q.sh[t]?'disabled':''}>+</button></div>
         <div class="row c"><button class="btn gold big" data-do="sell-ok" data-autofocus ${pending()?'disabled':''}>Jual ${UI.sellQty} ${NAMES[t]} = ${UI.sellQty*tval(t)} koin</button></div>`}
-      return phead(`Fase Jual: ${esc(q.name)}`)+`<div class="prompt hl wide"><p>Pilih satu jenis saham untuk dijual, atau lewati.</p><div class="sellgrid">${list}</div>${ctrl}
-        <div class="row c"><button class="btn ghost" data-do="sell-skip" ${UI.sellType?'':'data-autofocus'} ${pending()?'disabled':''}>Tidak menjual</button></div></div>`;
+      return phead(`Fase Jual: ${esc(q.name)}`)+`<div class="prompt hl wide"><p>Pilih satu jenis saham untuk dijual, atau lewati.</p><div class="sellwrap"><div class="sellgrid">${list}</div><div class="sellside">${ctrl}
+        <div class="row c"><button class="btn ghost" data-do="sell-skip" ${UI.sellType?'':'data-autofocus'} ${pending()?'disabled':''}>Tidak menjual</button></div></div></div></div>`;
     }
     case 'news':{
       const r=S.newsRes;
