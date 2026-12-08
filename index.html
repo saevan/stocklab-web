@@ -1071,10 +1071,10 @@ button.tile:hover,.tb:hover{translate:0 -6px;rotate:-1deg}
 
 /* ---------- v1.5: 3D table (seen from your chair) ---------- */
 @media (min-width:1100px) and (min-height:600px){
-  body.t3d.ingame #screen{perspective:1100px;perspective-origin:50% -10%}
-  body.t3d .tbl{transform-origin:50% 100%;transform:rotateX(var(--tilt));transform-style:preserve-3d;isolation:auto}
+  /* mixed view: the felt and the sector boards are tilted (3D scenery); cards, boxes and buttons stay flat (2D) so they are easy to read and click */
+  body.t3d .tbl::before{transform-origin:50% 100%;transform:perspective(1200px) rotateX(var(--tilt))}
+  body.t3d .boards{transform-origin:50% 100%;transform:perspective(1100px) rotateX(var(--btilt))}
   /* people, the banker tag, your own area and the history panel stand up, so they stay easy to read and click */
-  body.t3d .banker,body.t3d .opp,body.t3d .me,body.t3d .tbl.feed-open .feed{transform-origin:50% 100%;transform:rotateX(calc(-1 * var(--tilt)))}
   body.t3d .tbl::before{box-shadow:inset 0 0 0 3px color-mix(in oklab,var(--felt) 80%,var(--color-paper)),inset 0 30px 60px color-mix(in oklab,var(--color-ink) 35%,transparent),0 50px 80px -30px color-mix(in oklab,var(--color-ink) 70%,transparent)}
   body.t3d .market .gcard{box-shadow:0 14px 18px -10px color-mix(in oklab,var(--color-ink) 60%,transparent)}
 }
@@ -1117,7 +1117,7 @@ body.noanim .hc::after,body.noanim .hc img{animation:none!important}
 /* v1.5c: 3D view closer to the design — room behind the table, deeper tilt, the Bankir as a character */
 .bfig{display:none}
 @media (min-width:1100px) and (min-height:600px){
-  body.t3d{--tilt:34deg}
+  body.t3d{--tilt:26deg;--btilt:16deg}
   body.t3d.ingame{background:
     radial-gradient(ellipse 60% 45% at 50% 0%,rgb(255 214 140 / .38),transparent 70%),
     repeating-linear-gradient(90deg,transparent 0 118px,rgb(0 0 0 / .14) 118px 122px),
@@ -1125,7 +1125,7 @@ body.noanim .hc::after,body.noanim .hc img{animation:none!important}
   body.t3d .props{display:none}
   body.t3d .tbl::before{margin:-40px -70px -60px;border:22px solid #7a4a2a;border-radius:70px;
     box-shadow:inset 0 0 0 4px rgb(0 0 0 / .18),inset 0 40px 80px rgb(0 0 0 / .35),0 6px 0 #4a2812,0 60px 90px -30px rgb(0 0 0 / .8)}
-  body.t3d .banker{z-index:0;margin-top:clamp(40px,9vh,90px);padding:4px 14px 4px 4px;background:linear-gradient(180deg,#ffe36e,#e0a400);color:#22262e;border:2px solid #22262e}
+  body.t3d .banker{z-index:0;margin-top:clamp(70px,13vh,130px);padding:4px 14px 4px 4px;background:linear-gradient(180deg,#ffe36e,#e0a400);color:#22262e;border:2px solid #22262e}
   body.t3d .banker span{background:#22262e;color:#ffd23f}
   body.t3d.ingame #screen{position:relative}
   body.t3d .bfig{display:block;position:absolute;left:50%;top:calc(2vh + 25px);width:220px;height:260px;transform:translateX(-50%) scale(.62);transform-origin:50% 0;pointer-events:none;filter:drop-shadow(0 10px 18px rgb(0 0 0 / .45))}
@@ -1133,9 +1133,9 @@ body.noanim .hc::after,body.noanim .hc img{animation:none!important}
   body.t3d .opp .av{box-shadow:0 0 0 4px var(--color-card),0 0 24px 4px rgb(255 214 140 / .35),0 12px 20px -8px rgb(0 0 0 / .6)}
 }
 @media (min-width:1100px) and (min-height:600px) and (max-height:779px){
-  body.t3d{--tilt:30deg}
-  body.t3d .bfig{transform:translateX(-50%) scale(.46);top:-14px}
-  body.t3d .banker{margin-top:2px}
+  body.t3d{--tilt:22deg;--btilt:12deg}
+  body.t3d .bfig{transform:translateX(-50%) scale(.46);top:-32px}
+  body.t3d .banker{margin-top:12px}
   /* short laptop screens: keep the sell box and bid box fully on the table */
   .sellb img{height:clamp(50px,8.5vh,84px)}
   .prompt:has(.sellwrap){padding:6px var(--space-sm)}
@@ -1170,14 +1170,12 @@ body.noanim .hc::after,body.noanim .hc img{animation:none!important}
   body.t3d .opp.seat-l,body.t3d .opp.seat-r{align-self:start;margin-top:8px}
   body.t3d .opp.seat-f,body.t3d .opp.seat-f2{margin-top:-130px}
   /* the felt reaches your edge; your shares lie on the table, your name card and buttons stand up */
-  body.t3d .tbl::before{grid-area:2/2/5/3}
-  body.t3d .me{transform:none;transform-style:preserve-3d;background:none;pointer-events:none}
-  body.t3d .me>*{pointer-events:auto}
-  body.t3d .me .mecard,body.t3d .me .mebtns{transform-origin:50% 100%;transform:rotateX(calc(-1 * var(--tilt)))}
+  body.t3d .tbl::before{grid-area:1/2/5/3}
+  body.t3d .me{background:none}
   body.t3d .me .hc img{box-shadow:0 14px 18px -10px rgb(0 0 0 / .7)}
   body.t3d .empty-hand{background:rgb(0 0 0 / .18);color:rgb(255 255 255 / .85);box-shadow:none}
   /* market: Action Cards in two rows of five */
-  body.t3d .play{--cardh:clamp(86px,15vh,170px)}
+  body.t3d .play{--cardh:clamp(80px,13.5vh,150px)}
   body.t3d .play>.market{display:grid!important;grid-template-columns:repeat(auto-fill,calc(var(--cardh) * .723));justify-content:center;align-content:start;gap:10px 12px;
     max-width:calc(5 * var(--cardh) * .723 + 60px);margin-inline:auto}
   body.t3d .market .gcard+.gcard{margin-left:0}
@@ -1186,7 +1184,7 @@ body.noanim .hc::after,body.noanim .hc img{animation:none!important}
   body.t3d .opp .av{width:84px;height:84px}
   body.t3d .opp.seat-f,body.t3d .opp.seat-f2{margin-top:-120px}
   /* short laptop screens: two rows do not fit next to the bid/sell box, so keep one overlapping row */
-  body.t3d .play{--cardh:clamp(84px,15vh,136px)}
+  body.t3d .play{--cardh:clamp(76px,13vh,124px)}
   body.t3d .play>.market{display:flex!important;max-width:none;margin-inline:0;gap:0}
   /* compact bid box so the "Buka tangan" button is not cut off */
   .play>.prompt.bidp{padding:8px 12px;gap:4px 10px;flex-basis:340px}
@@ -1194,7 +1192,8 @@ body.noanim .hc::after,body.noanim .hc img{animation:none!important}
   .bidp>.sub{font-size:.72rem;line-height:1.25;margin:0}
   .bidp .bidv{width:52px;height:52px;font-size:1.5rem}
   .bidp .coinbtn{width:34px;height:34px;font-size:1.1rem}
-  .bidp .btn.big{padding:8px 14px;font-size:.95rem;min-height:0}
+  .bidp .btn.big{padding:8px 12px;font-size:.92rem;min-height:0;white-space:nowrap}
+  .bidp .bidv{width:46px!important;height:46px!important;font-size:1.35rem!important}
   body.t3d .market .gcard+.gcard{margin-left:min(var(--space-sm),calc((100% - var(--n,5) * var(--cw)) / (var(--n,5) - 1)))}
 }
 </style>

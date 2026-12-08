@@ -182,3 +182,4 @@ Known limit:
 - Pick your hero in "Hero & Koleksi". Bots get a hero by seat. Online players send their hero with their name, so everyone sees it.
 - 3D table: side players are big hero figures, your shares lie on the felt, and the felt reaches your edge.
 - Action Cards sit in two rows on tall screens. On short laptop screens (under 780 px) they stay in one row so the bid and sell boxes fit.
+- Mixed 3D/2D view (user: full 3D felt odd to use, full 2D was dull). Only the scenery is 3D: the room, the tilted felt, the tilted sector boards, the Bankir and the hero figures. Everything you read or click stays flat: Action Cards, bid/sell boxes, your shares and buttons.
