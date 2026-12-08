@@ -14,3 +14,7 @@ so it also works on mobile data. Anyone who knows a room code could read that ro
 The host's device runs the game, so the game pauses if the host closes the page.
 
 This is a temporary test version.
+
+Choose **Hero** from the main menu to search and select one of 83 Hololive characters. The choice is saved in this browser and shown at the game table.
+
+Hololive characters and portraits belong to COVER Corp. Source links are listed in `heroes/sources.csv`.
