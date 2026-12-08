@@ -1071,9 +1071,14 @@ button.tile:hover,.tb:hover{translate:0 -6px;rotate:-1deg}
 
 /* ---------- v1.5: 3D table (seen from your chair) ---------- */
 @media (min-width:1100px) and (min-height:600px){
-  /* mixed view: the felt and the sector boards are tilted (3D scenery); cards, boxes and buttons stay flat (2D) so they are easy to read and click */
-  body.t3d .tbl::before{transform-origin:50% 100%;transform:perspective(1200px) rotateX(var(--tilt))}
-  body.t3d .boards{transform-origin:50% 100%;transform:perspective(1100px) rotateX(var(--btilt))}
+  /* mixed view, as in the design: the table and every card on it are 3D (tilted);
+     people, info/bid/sell boxes, your name card and buttons stand up flat (2D) so they are easy to read and click */
+  body.t3d.ingame #screen{perspective:1100px;perspective-origin:50% -10%}
+  body.t3d .tbl{transform-origin:50% 100%;transform:rotateX(var(--tilt));transform-style:preserve-3d;isolation:auto}
+  body.t3d .play{transform-style:preserve-3d;overflow:visible}
+  body.t3d .banker,body.t3d .opp,body.t3d .play>.prompt,body.t3d .tbl.feed-open .feed{transform-origin:50% 100%;transform:rotateX(calc(-1 * var(--tilt)))}
+  body.t3d .me{transform:none;transform-style:preserve-3d;background:none}
+  body.t3d .me .mecard,body.t3d .me .mebtns{transform-origin:50% 100%;transform:rotateX(calc(-1 * var(--tilt)))}
   /* people, the banker tag, your own area and the history panel stand up, so they stay easy to read and click */
   body.t3d .tbl::before{box-shadow:inset 0 0 0 3px color-mix(in oklab,var(--felt) 80%,var(--color-paper)),inset 0 30px 60px color-mix(in oklab,var(--color-ink) 35%,transparent),0 50px 80px -30px color-mix(in oklab,var(--color-ink) 70%,transparent)}
   body.t3d .market .gcard{box-shadow:0 14px 18px -10px color-mix(in oklab,var(--color-ink) 60%,transparent)}
@@ -1117,7 +1122,7 @@ body.noanim .hc::after,body.noanim .hc img{animation:none!important}
 /* v1.5c: 3D view closer to the design — room behind the table, deeper tilt, the Bankir as a character */
 .bfig{display:none}
 @media (min-width:1100px) and (min-height:600px){
-  body.t3d{--tilt:26deg;--btilt:16deg}
+  body.t3d{--tilt:32deg}
   body.t3d.ingame{background:
     radial-gradient(ellipse 60% 45% at 50% 0%,rgb(255 214 140 / .38),transparent 70%),
     repeating-linear-gradient(90deg,transparent 0 118px,rgb(0 0 0 / .14) 118px 122px),
@@ -1133,7 +1138,7 @@ body.noanim .hc::after,body.noanim .hc img{animation:none!important}
   body.t3d .opp .av{box-shadow:0 0 0 4px var(--color-card),0 0 24px 4px rgb(255 214 140 / .35),0 12px 20px -8px rgb(0 0 0 / .6)}
 }
 @media (min-width:1100px) and (min-height:600px) and (max-height:779px){
-  body.t3d{--tilt:22deg;--btilt:12deg}
+  body.t3d{--tilt:28deg}
   body.t3d .bfig{transform:translateX(-50%) scale(.46);top:-32px}
   body.t3d .banker{margin-top:12px}
   /* short laptop screens: keep the sell box and bid box fully on the table */
@@ -1170,8 +1175,7 @@ body.noanim .hc::after,body.noanim .hc img{animation:none!important}
   body.t3d .opp.seat-l,body.t3d .opp.seat-r{align-self:start;margin-top:8px}
   body.t3d .opp.seat-f,body.t3d .opp.seat-f2{margin-top:-130px}
   /* the felt reaches your edge; your shares lie on the table, your name card and buttons stand up */
-  body.t3d .tbl::before{grid-area:1/2/5/3}
-  body.t3d .me{background:none}
+  body.t3d .tbl::before{grid-area:2/2/5/3}
   body.t3d .me .hc img{box-shadow:0 14px 18px -10px rgb(0 0 0 / .7)}
   body.t3d .empty-hand{background:rgb(0 0 0 / .18);color:rgb(255 255 255 / .85);box-shadow:none}
   /* market: Action Cards in two rows of five */
