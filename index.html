@@ -6,6 +6,12 @@
 <meta name="description" content="StockLab digital: permainan kartu saham 3-5 pemain. Main sendiri dengan bot, bergantian, atau online.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
 <title>StockLab</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e4b3d'/%3E%3Crect x='5' y='5' width='54' height='54' rx='12' fill='none' stroke='%23ffb21e' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%23ffb21e'%3E%24%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="cards/s-kon.webp">
+<link rel="preload" as="image" href="cards/s-keu.webp">
+<link rel="preload" as="image" href="cards/s-rd.webp">
+<link rel="preload" as="image" href="cards/s-agr.webp">
+<link rel="preload" as="image" href="cards/s-tam.webp">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,7 +129,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .dl{font-family:var(--f-display);font-weight:700;font-size:.8rem;padding:0 6px;border-radius:6px;background:var(--panel2)}
 .dl.up{color:var(--up)} .dl.dn{color:var(--down)}
 .rdslot{position:absolute;left:19%;right:19%;height:17%;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700;color:#1b5f5a;background:#fff;border-radius:6px;font-size:clamp(.66rem,1.2vw,.9rem)}
-.rdval{position:absolute;right:5%;top:50%;transform:translateY(-50%);background:#fff;color:#0d6b64;border-radius:12px;padding:4px 8px;font-family:var(--f-display);font-weight:700;font-size:clamp(.9rem,1.8vw,1.3rem);box-shadow:0 0 0 3px var(--gold)}
+.rdval{position:absolute;right:4%;top:5%;transform:none;background:#fff;color:#0d6b64;border-radius:10px;padding:2px 7px;font-family:var(--f-display);font-weight:700;font-size:clamp(.82rem,1.45vw,1.1rem);box-shadow:0 0 0 2.5px var(--gold),0 4px 10px rgba(0,0,0,.22);z-index:2}
 
 /* play area */
 .play{grid-area:play;background:rgba(4,14,24,.38);border:1px dashed rgba(255,255,255,.18);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:60px}
@@ -1208,6 +1214,24 @@ body.noanim .hc::after,body.noanim .hc img{animation:none!important}
 .heropick b{font-size:.78rem;overflow-wrap:anywhere}
 body.t3d .opp .hav{border-radius:24px;border:3px solid var(--color-card)}
 body.t3d .opp .oname{margin-top:-4px}
+
+/* In-game polish & micro-motions */
+@keyframes slBankerBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes slOrderPulse{0%,100%{box-shadow:0 12px 22px -10px rgba(0,0,0,.45),0 0 0 0 rgba(255,178,30,.55)}50%{box-shadow:0 16px 26px -10px rgba(0,0,0,.5),0 0 0 7px rgba(255,178,30,0)}}
+body.t3d .bfig{animation:slBankerBob 3.4s ease-in-out infinite;will-change:transform}
+body.t3d .board .bimg{transition:transform 220ms cubic-bezier(.34,1.56,.64,1),box-shadow 220ms ease}
+body.t3d .board:hover .bimg{transform:translateY(-3px) scale(1.025);box-shadow:0 14px 26px -12px rgba(0,0,0,.45)}
+body.t3d .ecoslot{transition:transform 200ms cubic-bezier(.34,1.56,.64,1)}
+body.t3d .board:hover .ecoslot{transform:translateY(-3px) rotate(-3deg)}
+.ocard:not([disabled]){cursor:pointer;border-color:var(--gold,#ffb21e)!important;animation:slOrderPulse 2s ease-in-out infinite;transition:transform 220ms cubic-bezier(.34,1.56,.64,1)}
+.ocard:not([disabled]):hover{transform:translateY(-6px) scale(1.06)!important}
+.btn{transition:transform 140ms cubic-bezier(.34,1.56,.64,1),filter 140ms ease}
+.btn:not([disabled]):active{transform:scale(.95)}
+body.t3d .rdval{right:4%!important;top:5%!important;transform:none!important;padding:2px 7px!important;font-size:clamp(.78rem,1.25vw,1rem)!important;border-radius:10px!important}
+@media (prefers-reduced-motion:reduce){
+  body.t3d .bfig,.ocard:not([disabled]){animation:none!important}
+  body.t3d .board .bimg,body.t3d .ecoslot,.ocard:not([disabled]),.btn{transition:none!important}
+}
 </style>
 
 
@@ -2586,10 +2610,10 @@ const heroUnlocked=id=>HERO_IDS.includes(id)&&(!HERO_NEED[id]||HERO_NEED[id][1](
 const validHero=id=>HERO_IDS.includes(id)?id:'';
 const myHero=()=>heroUnlocked(PREF.hero)?PREF.hero:HERO_IDS[0];
 const heroOf=p=>validHero(p&&p.hero)||HERO_IDS[((p&&+p.id)||0)%HERO_IDS.length];
-const heroSVG=p=>{const h=HERO_META.find(h=>h.id===heroOf(p));return `<span class="hav"><img class="hero-portrait" src="heroes/${h.file}" alt="${esc(h.name)}" decoding="async"></span>`};
+const heroSVG=p=>{const h=HERO_META.find(h=>h.id===heroOf(p));return `<span class="hav"><img class="hero-portrait" src="heroes/${h.file}" alt="${esc(h.name)}" decoding="sync"></span>`};
 const avHTML=(p,extra)=>`<div class="av" style="--pc:${SEAT_COLORS[p.id%SEAT_COLORS.length]}" aria-hidden="true">${heroSVG(p)}${extra||''}</div>`;
 const ordOf=id=>S.phase==='order'?(S.pick.got[id]?S.pick.got[id].num:'?'):(S.phase==='sell'?sellOrder():S.order).indexOf(id)+1;
-const img=(src,alt,w,h,cls)=>`<img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" ${cls?`class="${cls}"`:''} loading="lazy" decoding="async">`;
+const img=(src,alt,w,h,cls)=>`<img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" ${cls?`class="${cls}"`:''} loading="eager" decoding="sync">`;
 const actImg=(c,cls)=>img(IMG.act(c.sec,c.act),`${NAMES[c.sec]} – ${ACTS[c.act].name}`,300,415,cls);
 function renderTop(){$('#top').innerHTML=headerHTML();clockPaint()}
 function headerHTML(){
@@ -2754,7 +2778,7 @@ function statusOf(p){
   return ['',''];
 }
 function shareChips(p){
-  return TYPES.filter(t=>p.sh[t]).map(t=>`<span class="sc" style="--sc:var(--c-${t})" title="${NAMES[t]}: ${p.sh[t]} lembar"><img src="${IMG.act(t,artOf(p,t))}" alt="" width="300" height="415" loading="lazy" decoding="async"><i></i><b>×${p.sh[t]}</b></span>`).join('')||'<span class="ost">belum punya saham</span>';
+  return TYPES.filter(t=>p.sh[t]).map(t=>`<span class="sc" style="--sc:var(--c-${t})" title="${NAMES[t]}: ${p.sh[t]} lembar"><img src="${IMG.act(t,artOf(p,t))}" alt="" width="300" height="415" loading="eager" decoding="sync"><i></i><b>×${p.sh[t]}</b></span>`).join('')||'<span class="ost">0 saham</span>';
 }
 function oppsHTML(){
   const me=bottomSeat();const cur=actor();const n=S.players.length,base=me==null?0:me;
@@ -2788,7 +2812,7 @@ function boardHTML(s){
 function rdHTML(){
   const total=S.players.reduce((a,p)=>a+p.sh.rd,0);
   return `<article class="board rdb" style="--sc:var(--c-rd)">
-    <div class="bimg">${img(IMG.sec('rd'),'Reksa Dana',420,302)}<span class="rdslot" style="top:6%">${NAMES[S.so[2]]}</span><span class="rdslot" style="bottom:6%">${NAMES[S.so[1]]}</span><span class="rdval">${rdVal()}</span></div><span class="estack rdnote">rata-rata 2 sektor tengah</span>
+    <div class="bimg">${img(IMG.sec('rd'),'Reksa Dana',420,302)}<span class="rdslot" style="top:6%">${NAMES[S.so[2]]}</span><span class="rdslot" style="bottom:6%">${NAMES[S.so[1]]}</span><span class="rdval">${rdVal()}</span></div><span class="estack rdnote">½ tengah</span>
     <div class="binfo"><b>${rdVal()}</b> koin <span>· ½ × (${val(S.so[1])} + ${val(S.so[2])}) · ${total} lembar</span></div></article>`;
 }
 function marketHTML(mode){
