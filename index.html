@@ -1460,23 +1460,27 @@ body.t3d .rdval{right:4%!important;top:5%!important;transform:none!important;pad
 
 
 <style id="sl-micromotions">
-/* === UNMISTAKABLE LIVE MICRO-MOTIONS (Lobby + In-Game) === */
+/* === UNMISTAKABLE, ZERO-SKIP MICRO-MOTIONS (Lobby + In-Game) === */
 
-/* 1. Scene crossfade-zoom on every mode switch (works even after innerHTML replace!) */
-@keyframes mlSceneIn{
-  0%  {opacity:.2;transform:scale(1.09)}
-  100%{opacity:1;transform:scale(1.02)}
-}
+/* 1. True persistent crossfade on lobby mode dioramas (no DOM wipe!) */
 @keyframes mlDriftLive{
   0%,100%{transform:scale(1.02) translateY(0)}
   50%    {transform:scale(1.055) translateY(-6px)}
 }
+.ml-scenes img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;
+  opacity:0!important;
+  transform:scale(1.06);
+  transition:opacity 420ms cubic-bezier(.22,1,.36,1), transform 520ms cubic-bezier(.22,1,.36,1)!important;
+  pointer-events:none;
+}
 .ml-scenes img.on{
   opacity:1!important;
-  animation:mlSceneIn 480ms cubic-bezier(.22,1,.36,1) 1, mlDriftLive 14s ease-in-out 480ms infinite!important;
+  transform:scale(1.02);
+  animation:mlDriftLive 14s ease-in-out infinite!important;
 }
 
-/* 2. Staggered entrance on lobby load */
+/* 2. Staggered entrance ONLY on first lobby mount (.ml-intro) */
 @keyframes mlEnterUp{
   0%  {opacity:0;transform:translateY(14px) scale(.96)}
   100%{opacity:1;transform:translateY(0) scale(1)}
@@ -1485,19 +1489,21 @@ body.t3d .rdval{right:4%!important;top:5%!important;transform:none!important;pad
   0%  {opacity:0;transform:translateY(6px) scale(.92)}
   100%{opacity:1;transform:translateY(0) scale(1)}
 }
-.ml-top{animation:mlEnterUp 420ms cubic-bezier(.22,1,.36,1) backwards}
-.ml-left .ml-ficon{animation:mlEnterUp 440ms cubic-bezier(.22,1,.36,1) backwards}
-.ml-left .ml-ficon:nth-child(1){animation-delay:60ms}
-.ml-left .ml-ficon:nth-child(2){animation-delay:120ms}
-.ml-left .ml-ficon:nth-child(3){animation-delay:180ms}
-.ml-right{animation:mlEnterUp 440ms cubic-bezier(.22,1,.36,1) 140ms backwards}
-.ml-rank{animation:mlPopIn 280ms cubic-bezier(.34,1.56,.64,1) backwards}
-.ml-gnav .ml-gnav-item{animation:mlEnterUp 380ms cubic-bezier(.22,1,.36,1) backwards}
-.ml-gnav .ml-gnav-item:nth-of-type(1){animation-delay:140ms}
-.ml-gnav .ml-gnav-item:nth-of-type(2){animation-delay:180ms}
-.ml-gnav .ml-gnav-item:nth-of-type(3){animation-delay:220ms}
-.ml-gnav .ml-gnav-item:nth-of-type(4){animation-delay:260ms}
-.ml-gnav .ml-gnav-item:nth-of-type(5){animation-delay:300ms}
+.ml-lobby.ml-intro .ml-top{animation:mlEnterUp 420ms cubic-bezier(.22,1,.36,1) backwards}
+.ml-lobby.ml-intro .ml-left .ml-ficon{animation:mlEnterUp 440ms cubic-bezier(.22,1,.36,1) backwards}
+.ml-lobby.ml-intro .ml-left .ml-ficon:nth-child(1){animation-delay:60ms}
+.ml-lobby.ml-intro .ml-left .ml-ficon:nth-child(2){animation-delay:120ms}
+.ml-lobby.ml-intro .ml-left .ml-ficon:nth-child(3){animation-delay:180ms}
+.ml-lobby.ml-intro .ml-right{animation:mlEnterUp 440ms cubic-bezier(.22,1,.36,1) 140ms backwards}
+.ml-lobby.ml-intro .ml-gnav .ml-gnav-item{animation:mlEnterUp 380ms cubic-bezier(.22,1,.36,1) backwards}
+.ml-lobby.ml-intro .ml-gnav .ml-gnav-item:nth-of-type(1){animation-delay:140ms}
+.ml-lobby.ml-intro .ml-gnav .ml-gnav-item:nth-of-type(2){animation-delay:180ms}
+.ml-lobby.ml-intro .ml-gnav .ml-gnav-item:nth-of-type(3){animation-delay:220ms}
+.ml-lobby.ml-intro .ml-gnav .ml-gnav-item:nth-of-type(4){animation-delay:260ms}
+.ml-lobby.ml-intro .ml-gnav .ml-gnav-item:nth-of-type(5){animation-delay:300ms}
+
+/* Snappy pop class triggered cleanly when stepping modes (no whole-lobby flash!) */
+.ml-pop{animation:mlPopIn 280ms cubic-bezier(.34,1.56,.64,1)!important}
 
 /* 3. Golden sheen sweep + breathing halo on main CTA button (< LAWAN BOT >) */
 @keyframes mlGoldSheen{
@@ -1509,17 +1515,11 @@ body.t3d .rdval{right:4%!important;top:5%!important;transform:none!important;pad
   0%,100%{filter:drop-shadow(0 6px 18px rgba(245,203,98,.42)) drop-shadow(0 8px 22px rgba(0,0,0,.62))}
   50%    {filter:drop-shadow(0 8px 26px rgba(253,224,71,.72)) drop-shadow(0 10px 26px rgba(0,0,0,.62))}
 }
-.ml-hexglow{
-  animation:mlHexBreathe 3s ease-in-out infinite!important;
-}
+.ml-hexglow{animation:mlHexBreathe 3s ease-in-out infinite!important}
 .ml-hexcta::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  width:46%;
+  content:"";position:absolute;inset:0;width:46%;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);
-  animation:mlGoldSheen 3.6s ease-in-out infinite;
-  pointer-events:none;
+  animation:mlGoldSheen 3.6s ease-in-out infinite;pointer-events:none;
 }
 
 /* 4. Gentle nudge pulse on cyan arrows (< / >) */
@@ -1536,7 +1536,7 @@ body.t3d .rdval{right:4%!important;top:5%!important;transform:none!important;pad
 .ml-resume .ml-live{position:relative}
 .ml-resume .ml-live::after{content:"";position:absolute;inset:0;border-radius:99px;background:#34d399;animation:mlPing 1.9s ease-out infinite}
 
-/* 6. Icon wobble / bounce on hover across lobby buttons */
+/* 6. Icon wobble / bounce on hover + spring press */
 @keyframes mlHop{
   0%,100%{transform:translateY(0) rotate(0)}
   40%    {transform:translateY(-4px) rotate(-7deg)}
@@ -1544,10 +1544,8 @@ body.t3d .rdval{right:4%!important;top:5%!important;transform:none!important;pad
 }
 .ml-ficon:hover .ml-hexicon,
 .ml-gnav-item:hover .ml-gring,
-.ml-ubtn:hover svg{
-  animation:mlHop 380ms cubic-bezier(.34,1.56,.64,1);
-}
-.ml-lobby button:active{transform:scale(.93)!important}
+.ml-ubtn:hover svg{animation:mlHop 380ms cubic-bezier(.34,1.56,.64,1)}
+.ml-lobby button:active,.btn:not(:disabled):active,.hb:active{transform:scale(.93)!important}
 
 /* 7. Tactile star twinkle & XP bar shimmer */
 @keyframes mlTwinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(1.12)}}
@@ -1559,18 +1557,58 @@ body.t3d .rdval{right:4%!important;top:5%!important;transform:none!important;pad
   animation:mlShimmer 3.2s linear infinite;
 }
 
-/* 8. In-game extra life: glowing active turn card & smooth hand card lift */
+/* 8. Smooth zero-skip transitions on ALL in-game prompts, cards, overlays & phases */
+@keyframes slSoftIn{
+  0%  {opacity:0;transform:translateY(10px) scale(.97)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes slFadeIn{
+  0%  {opacity:0}
+  100%{opacity:1}
+}
+@keyframes slSheetPop{
+  0%  {opacity:0;transform:translateY(18px) scale(.96)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Smooth backdrop & modal sheet entrance */
+#overlay:not([hidden]){animation:slFadeIn 180ms ease-out}
+#overlay:not([hidden]) .sheet{animation:slSheetPop 260ms cubic-bezier(.22,1,.36,1)}
+
+/* Smooth phase & prompt entrance (no more abrupt snap between phases!) */
+body.ingame.phase-enter .phead{animation:slSoftIn 260ms cubic-bezier(.22,1,.36,1) backwards}
+body.ingame.phase-enter .prompt{animation:slSoftIn 300ms cubic-bezier(.22,1,.36,1) 40ms backwards}
+body.ingame.phase-enter .market .gcard{animation:slSoftIn 280ms cubic-bezier(.34,1.56,.64,1) backwards}
+body.ingame.phase-enter .market .gcard:nth-child(2){animation-delay:35ms}
+body.ingame.phase-enter .market .gcard:nth-child(3){animation-delay:70ms}
+body.ingame.phase-enter .market .gcard:nth-child(4){animation-delay:105ms}
+body.ingame.phase-enter .market .gcard:nth-child(5){animation-delay:140ms}
+body.ingame.phase-enter .market .gcard:nth-child(6){animation-delay:175ms}
+body.ingame.phase-enter .market .gcard:nth-child(7){animation-delay:210ms}
+body.ingame.phase-enter .market .gcard:nth-child(8){animation-delay:245ms}
+body.ingame.phase-enter .ocard{animation:slSoftIn 300ms cubic-bezier(.34,1.56,.64,1) backwards}
+body.ingame.phase-enter .ocard:nth-child(2){animation-delay:55ms}
+body.ingame.phase-enter .ocard:nth-child(3){animation-delay:110ms}
+body.ingame.phase-enter .ocard:nth-child(4){animation-delay:165ms}
+body.ingame.phase-enter .ocard:nth-child(5){animation-delay:220ms}
+
+/* Persistent hover lift & active turn glow on cards and seats */
 body.ingame .hc{transition:transform 200ms cubic-bezier(.34,1.56,.64,1),box-shadow 200ms ease}
 body.ingame .hc:hover{transform:translateY(-10px) rotate(0deg) scale(1.06)!important;z-index:20}
 body.ingame .gcard{transition:transform 200ms cubic-bezier(.34,1.56,.64,1),box-shadow 200ms ease}
 body.ingame .gcard:hover{transform:translateY(-8px) scale(1.06)!important;z-index:20}
+body.ingame .opp,body.ingame .mecard{transition:transform 200ms ease,box-shadow 240ms ease,border-color 240ms ease}
 body.ingame .opp.cur .hav{box-shadow:0 0 0 3px #fde047,0 0 18px rgba(253,224,71,.65)!important}
+body.ingame .bidp .btn,body.ingame .prompt .btn{transition:transform 140ms cubic-bezier(.34,1.56,.64,1),filter 140ms ease}
+.tt{animation:slSoftIn 220ms cubic-bezier(.34,1.56,.64,1)}
 
 @media (prefers-reduced-motion:reduce){
-  .ml-scenes img.on,.ml-top,.ml-left .ml-ficon,.ml-right,.ml-rank,.ml-gnav .ml-gnav-item,
-  .ml-hexglow,.ml-hexcta::after,.ml-ctarow .ml-chev,.ml-logo,.ml-resume .ml-live::after,
-  .ml-stars,.ml-pxp i,body.t3d .bfig,.ocard:not([disabled]){
-    animation:none!important;
+  .ml-scenes img.on,.ml-lobby.ml-intro .ml-top,.ml-lobby.ml-intro .ml-left .ml-ficon,.ml-lobby.ml-intro .ml-right,
+  .ml-pop,.ml-lobby.ml-intro .ml-gnav .ml-gnav-item,.ml-hexglow,.ml-hexcta::after,.ml-ctarow .ml-chev,.ml-logo,
+  .ml-resume .ml-live::after,.ml-stars,.ml-pxp i,#overlay:not([hidden]),#overlay:not([hidden]) .sheet,
+  body.ingame.phase-enter .phead,body.ingame.phase-enter .prompt,body.ingame.phase-enter .market .gcard,
+  body.ingame.phase-enter .ocard,body.t3d .bfig,.ocard:not([disabled]),.tt{
+    animation:none!important;transition:none!important;
   }
 }
 </style>
@@ -1659,7 +1697,7 @@ let CFG=store.get(K.cfg)||{seats:[{name:'Kamu',bot:false},{name:'Ari',bot:true},
 let PREF=Object.assign({sound:true,speed:'normal',tips:true,anim:true,cloth:'kertas',clock:10,qlvl:3,view:'3d',skin:'biasa'},store.get(K.pref)||{});
 // v1.3b: default time per action is 10 s (5 s was too fast). Move players who still have the old 5 s default to 10 s, once.
 if(PREF.clockV!==2){if(+PREF.clock===5)PREF.clock=10;PREF.clockV=2;store.set(K.pref,PREF)}
-const UI={prevSnap:null,dealHidden:new Set(),lastEv:0,evGid:'',seen:new Set(),lastPos:{},animDone:new Set(),sheetKey:'',seenGid:'',screen:'menu',bid:1,sellType:null,sellQty:0,infoSel:[],revealedTo:null,sheet:null,paused:false,confirmRestart:false,kbd:false,lastKey:'',turnKey:'',fx:null,lastHuman:null,
+const UI={lobbyIntro:true,prevSnap:null,dealHidden:new Set(),lastEv:0,evGid:'',seen:new Set(),lastPos:{},animDone:new Set(),sheetKey:'',seenGid:'',screen:'menu',bid:1,sellType:null,sellQty:0,infoSel:[],revealedTo:null,sheet:null,paused:false,confirmRestart:false,kbd:false,lastKey:'',turnKey:'',fx:null,lastHuman:null,
   myName:store.get(K.name)||'',codeDraft:'',netErr:'',netBusy:false};
 let botTimer=null;
 const saveCfg=()=>store.set(K.cfg,CFG), savePref=()=>store.set(K.pref,PREF);
@@ -3001,6 +3039,40 @@ function setupHTML(){
     <p class="fine">Permainan tersimpan otomatis di browser ini saja.</p>
   </section>`}`.replace(/<\/section>$/,'<div class="row"><button class="btn ghost" data-do="close-sheet">Tutup</button></div></section>');
 }
+
+function mlModeList(){
+  const hs=store.get(K.host),ch=CHAPTERS.findIndex(c=>!chapterDone(c)),L=clamp(+PREF.qlvl||3,1,5),dl=daily();
+  return [
+    {id:'bot',        cta:'LAWAN BOT',   do:'quickbot',     v:'',       sub:`Level ${L} · ${LEVEL_NAMES[L]}`, stars:L, extra:`<div class="ml-botbar"><button data-do="qlvl" data-v="-1" ${L<=1?'disabled':''} aria-label="Level lebih mudah">‹</button><button data-do="mode" data-v="bot" class="ml-seatlink">Atur kursi</button><button data-do="qlvl" data-v="1" ${L>=5?'disabled':''} aria-label="Level lebih sulit">›</button></div>`},
+    {id:'perjalanan', cta:'PERJALANAN',  do:'sheet-journey',v:'',       sub:ch<0?'Semua bab selesai':`Bab ${ch+1}/${CHAPTERS.length}`, stars:ch<0?5:Math.min(5,ch+1), extra:''},
+    {id:'mainbareng', cta:'MAIN BARENG', do:'mode',         v:'local',  sub:'1 HP · 2–5 pemain', stars:3, extra:''},
+    {id:'online',     cta:'ONLINE',      do:'mode',         v:'online', sub:hs&&hs.code&&hs.S?`Room ${esc(hs.code)}`:'Pakai kode room', stars:4, extra:''},
+    {id:'tantangan',  cta:'TANTANGAN',   do:'daily',        v:'',       sub:dl.done?'Selesai hari ini ✓':`+${DAILY_XP} XP · ${untilMidnight()} lagi`, stars:5, extra:''}
+  ];
+}
+function mlSetModeInPlace(idx){
+  const root=document.querySelector('.ml-lobby');
+  if(!root){UI.lobbyMode=idx;render();return}
+  UI.lobbyMode=idx;
+  const modes=mlModeList(),m=modes[idx];
+  root.dataset.lm=m.id;
+  document.body.dataset.gmode=m.id;
+  root.querySelectorAll('.ml-scenes img').forEach((im,i)=>im.classList.toggle('on',i===idx));
+  root.querySelectorAll('.ml-dot').forEach((d,i)=>d.classList.toggle('on',i===idx));
+  const rk=root.querySelector('.ml-rank');
+  if(rk){rk.innerHTML=`<b>${m.sub}</b><span class="ml-stars">${'★'.repeat(m.stars)}</span>`;rk.classList.remove('ml-pop');void rk.offsetWidth;rk.classList.add('ml-pop');}
+  const cta=root.querySelector('.ml-hexcta');
+  if(cta){
+    cta.textContent=m.cta;
+    cta.dataset.do=m.do;
+    if(m.v)cta.dataset.v=m.v;else cta.removeAttribute('data-v');
+    cta.classList.remove('ml-pop');void cta.offsetWidth;cta.classList.add('ml-pop');
+  }
+  const oldBar=root.querySelector('.ml-botbar');
+  if(oldBar)oldBar.remove();
+  if(m.extra){const row=root.querySelector('.ml-ctarow');if(row)row.insertAdjacentHTML('afterend',m.extra);}
+}
+
 function menuHTML(){
   const saved=store.get(K.save),hs=store.get(K.host);
   const r=rankOf(PROF.xp),nm=esc(clean(UI.myName,12)||'Investor'),pct=r.next?Math.round((PROF.xp-r.cur)/(r.next-r.cur)*100):100;
@@ -3017,7 +3089,7 @@ function menuHTML(){
   const m=modes[mIdx];
   const dots=[0,1,2,3,4].map(i=>`<button class="ml-dot${i===mIdx?' on':''}" data-do="lmode-go" data-v="${i}" aria-label="${modes[i].cta}"></button>`).join('');
   const gIcon=(svg,lbl,d,dot)=>`<button class="ml-gnav-item" data-do="${d}"><span class="ml-gring">${svg}${dot?'<i class="ml-rdot"></i>':''}</span><span>${lbl}</span></button>`;
-  return `<div class="ml-lobby" data-lm="${m.id}">
+  const intro=UI.lobbyIntro?` ml-intro`:``;UI.lobbyIntro=false;return `<div class="ml-lobby${intro}" data-lm="${m.id}">
     <div class="ml-scenes" aria-hidden="true">
       <img src="assets/mode-bot.jpg" class="${mIdx===0?'on':''}" alt="">
       <img src="assets/mode-perjalanan.jpg" class="${mIdx===1?'on':''}" alt="">
@@ -3455,7 +3527,7 @@ function render(){
     if(S.phase==='bidReveal')UI.animDone.add('rv'+S.gid+S.round);
     if(S.phase==='news'&&S.newsRes)UI.animDone.add('ec'+S.gid+S.newsRes.round);
   }
-  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim);document.body.dataset.cloth=PREF.cloth||'kertas';document.body.classList.toggle('inlobby',UI.screen==='menu');document.body.classList.toggle('t3d',PREF.view!=='2d');document.body.dataset.skin=skinOk(PREF.skin)?PREF.skin:'biasa';const lmodes=['bot','perjalanan','mainbareng','online','tantangan'];if(UI.screen==='menu')UI.themeMode=null;const gm=UI.screen!=='game'?lmodes[clamp(+(UI.lobbyMode||0),0,4)]:(S&&S.online?'online':(UI.themeMode||(S&&humans()>=2?'mainbareng':'bot')));document.body.dataset.gmode=gm;const dealNow=UI.screen==='game'&&S&&S.phase==='order'&&!UI.animDone.has('sd'+S.gid);document.body.classList.toggle('setup-deal',!!dealNow);if(dealNow)UI.animDone.add('sd'+S.gid);}
+  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim);document.body.dataset.cloth=PREF.cloth||'kertas';document.body.classList.toggle('inlobby',UI.screen==='menu');document.body.classList.toggle('t3d',PREF.view!=='2d');document.body.dataset.skin=skinOk(PREF.skin)?PREF.skin:'biasa';const lmodes=['bot','perjalanan','mainbareng','online','tantangan'];if(UI.screen==='menu')UI.themeMode=null;const gm=UI.screen!=='game'?lmodes[clamp(+(UI.lobbyMode||0),0,4)]:(S&&S.online?'online':(UI.themeMode||(S&&humans()>=2?'mainbareng':'bot')));document.body.dataset.gmode=gm;const dealNow=UI.screen==='game'&&S&&S.phase==='order'&&!UI.animDone.has('sd'+S.gid);document.body.classList.toggle('setup-deal',!!dealNow);if(dealNow)UI.animDone.add('sd'+S.gid);const pk=UI.screen==='game'&&S?(S.gid+':'+S.round+':'+S.phase):'';const phEnter=!!(pk&&pk!==UI.phaseEnterKey);document.body.classList.toggle('phase-enter',phEnter);if(phEnter){UI.phaseEnterKey=pk;void document.body.offsetWidth;}}
   renderOverlay();
   if(UI.screen==='game'&&S){
     const pid=actor();
@@ -3621,8 +3693,8 @@ function handle(d,b){
       saveCfg();UI.sheet={kind:'setup'};render();return}
     case 'quickbot':{const me=clean(UI.myName,12)||'Kamu',L=clamp(+PREF.qlvl||3,1,5);CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika','Dewi'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
     case 'qlvl':PREF.qlvl=clamp((+PREF.qlvl||3)+(+b.dataset.v||0),1,5);savePref();render();return;
-    case 'lmode-step':{UI.lobbyMode=((+(UI.lobbyMode||0))+(+b.dataset.v||0)+5)%5;render();return}
-    case 'lmode-go':{UI.lobbyMode=clamp(+b.dataset.v||0,0,4);render();return}
+    case 'lmode-step':{mlSetModeInPlace(((+(UI.lobbyMode||0))+(+b.dataset.v||0)+5)%5);return}
+    case 'lmode-go':{mlSetModeInPlace(clamp(+b.dataset.v||0,0,4));return}
     case 'daily':{UI.themeMode='tantangan';const dl=daily(),L=dl.c.lv||clamp(+PREF.qlvl||3,1,5),me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika','Dewi'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
     case 'sheet-missions':case 'sheet-records':case 'sheet-cloths':case 'sheet-settings':case 'sheet-journey':UI.sheet={kind:d.slice(6)};renderOverlay();return;
     case 'clock':{PREF.clock=clamp(+b.dataset.v||0,0,60);savePref();if(S&&UI.screen==='game'&&(!S.online||NET.host)){S.clock=PREF.clock;CLK.k=null;step()}else render();return}
