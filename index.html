@@ -1655,7 +1655,7 @@ const store={
 /* ================= state ================= */
 let S=null;
 let SIM=0; // >0 while a bot tests a move on a copy of the game (no log, sound or animation)
-let CFG=store.get(K.cfg)||{seats:[{name:'Kamu',bot:false},{name:'Ari',bot:true},{name:'Budi',bot:true},{name:'Cika',bot:true}]};
+let CFG=store.get(K.cfg)||{seats:[{name:'Kamu',bot:false},{name:'Ari',bot:true},{name:'Budi',bot:true},{name:'Cika',bot:true},{name:'Dewi',bot:true}]};
 let PREF=Object.assign({sound:true,speed:'normal',tips:true,anim:true,cloth:'kertas',clock:10,qlvl:3,view:'3d',skin:'biasa'},store.get(K.pref)||{});
 // v1.3b: default time per action is 10 s (5 s was too fast). Move players who still have the old 5 s default to 10 s, once.
 if(PREF.clockV!==2){if(+PREF.clock===5)PREF.clock=10;PREF.clockV=2;store.set(K.pref,PREF)}
@@ -3619,14 +3619,14 @@ function handle(d,b){
       if(v==='bot')CFG.seats=CFG.seats.map((x,i)=>i===0?Object.assign({},x,{bot:false}):Object.assign({lvl:3},x,{bot:true}));
       if(v==='local'&&CFG.seats.filter(x=>!x.bot).length<2)CFG.seats=CFG.seats.map((x,i)=>i<2?Object.assign({},x,{bot:false}):x);
       saveCfg();UI.sheet={kind:'setup'};render();return}
-    case 'quickbot':{const me=clean(UI.myName,12)||'Kamu',L=clamp(+PREF.qlvl||3,1,5);CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
+    case 'quickbot':{const me=clean(UI.myName,12)||'Kamu',L=clamp(+PREF.qlvl||3,1,5);CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika','Dewi'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
     case 'qlvl':PREF.qlvl=clamp((+PREF.qlvl||3)+(+b.dataset.v||0),1,5);savePref();render();return;
     case 'lmode-step':{UI.lobbyMode=((+(UI.lobbyMode||0))+(+b.dataset.v||0)+5)%5;render();return}
     case 'lmode-go':{UI.lobbyMode=clamp(+b.dataset.v||0,0,4);render();return}
-    case 'daily':{UI.themeMode='tantangan';const dl=daily(),L=dl.c.lv||clamp(+PREF.qlvl||3,1,5),me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
+    case 'daily':{UI.themeMode='tantangan';const dl=daily(),L=dl.c.lv||clamp(+PREF.qlvl||3,1,5),me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika','Dewi'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
     case 'sheet-missions':case 'sheet-records':case 'sheet-cloths':case 'sheet-settings':case 'sheet-journey':UI.sheet={kind:d.slice(6)};renderOverlay();return;
     case 'clock':{PREF.clock=clamp(+b.dataset.v||0,0,60);savePref();if(S&&UI.screen==='game'&&(!S.online||NET.host)){S.clock=PREF.clock;CLK.k=null;step()}else render();return}
-    case 'challenge':{UI.themeMode='perjalanan';const l=clamp(+b.dataset.l||1,1,5);const me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:l}))];saveCfg();handle('start',b);return}
+    case 'challenge':{UI.themeMode='perjalanan';const l=clamp(+b.dataset.l||1,1,5);const me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika','Dewi'].map(n=>({name:n,bot:true,lvl:l}))];saveCfg();handle('start',b);return}
     case 'feed':if(matchMedia('(min-width:1024px) and (min-height:600px)').matches){UI.feedOpen=!UI.feedOpen;render()}else{UI.sheet={kind:'feed'};renderOverlay()}return;
     case 'close-sheet':UI.sheet=null;step();return;
     case 'backdrop':if(UI.sheet){UI.sheet=null;step()}else if(UI.paused){UI.paused=false;step()}return;
