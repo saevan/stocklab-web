@@ -4,7 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="StockLab digital: permainan kartu saham 3-5 pemain. Main sendiri dengan bot, bergantian, atau online.">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}
+/* === FULL-BLEED ML-STYLE LOBBY === */
+body.inlobby{padding:0!important;overflow:hidden}
+body.inlobby #screen{max-width:none!important;padding:0!important;margin:0!important}
+.ml-lobby{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#0d2430;color:#f8fafc;user-select:none}
+.ml-scenes{position:absolute;inset:0;z-index:0}
+.ml-scenes img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;opacity:0;transform:scale(1.03);transition:opacity 480ms cubic-bezier(.22,1,.36,1);pointer-events:none}
+.ml-scenes img.on{opacity:1;animation:mlDrift 16s ease-in-out infinite}
+@keyframes mlDrift{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.05) translateY(-5px)}}
+.ml-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,16,26,.62) 0%,rgba(7,16,26,.05) 22%,rgba(7,16,26,.05) 60%,rgba(6,13,22,.84) 100%),linear-gradient(90deg,rgba(7,16,26,.42) 0%,transparent 20%,transparent 80%,rgba(7,16,26,.3) 100%)}
+.ml-layer{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.ml-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ml-prof{display:inline-flex;align-items:center;gap:9px;background:none;border:0;padding:0;cursor:pointer;color:#fff}
+.ml-pav{position:relative;width:44px;height:44px;border-radius:12px;border:2px solid #f5cb62;overflow:hidden;background:#0f172a;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.ml-pav .hav,.ml-pav img{display:block;width:100%;height:100%;object-fit:cover}
+.ml-pav i{position:absolute;right:0;bottom:0;font-style:normal;font-size:10px;font-weight:900;background:#f5cb62;color:#2e1a03;padding:0 5px;border-radius:6px 0 0 0}
+.ml-pm{display:flex;flex-direction:column;gap:4px;text-align:left;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.ml-pm b{font-size:13px;font-weight:800;line-height:1}
+.ml-pxp{width:76px;height:5px;border-radius:99px;background:rgba(255,255,255,.24);overflow:hidden;display:block}
+.ml-pxp i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#34d399)}
+.ml-logo{height:38px;width:auto;filter:drop-shadow(0 3px 10px rgba(0,0,0,.65))}
+.ml-utils{display:flex;align-items:center;gap:7px}
+.ml-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:rgba(10,22,34,.58);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);font-size:12px;font-weight:800;color:#fff;cursor:pointer}
+.ml-pd{width:8px;height:8px;border-radius:99px;display:inline-block}
+.ml-pd.y{background:#fbbf24}.ml-pd.b{background:#38bdf8}
+.ml-ubtn{width:34px;height:34px;border-radius:99px;background:rgba(10,22,34,.56);border:1px solid rgba(255,255,255,.22);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .16s}
+.ml-ubtn:hover{transform:scale(1.1);background:rgba(255,255,255,.18)}
+.ml-ubtn svg{width:17px;height:17px}
+.ml-mid{flex:1;display:flex;align-items:center;justify-content:space-between}
+.ml-left{display:flex;flex-direction:column;gap:14px;padding-left:4px}
+.ml-ficon{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#fff;font-size:11px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.85);cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.ml-ficon:hover{transform:translateX(3px) scale(1.08)}
+.ml-hexicon{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;clip-path:polygon(50% 0%,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);filter:drop-shadow(0 5px 12px rgba(0,0,0,.55))}
+.ml-hexicon.g{background:linear-gradient(180deg,#fef08a,#d97706)}
+.ml-hexicon.b{background:linear-gradient(180deg,#7dd3fc,#1d4ed8)}
+.ml-hexicon.r{background:linear-gradient(180deg,#fda4af,#be123c)}
+.ml-rdot{position:absolute;top:0;right:0;width:9px;height:9px;border-radius:99px;background:#f43f5e;border:1.5px solid #fff;box-shadow:0 0 8px rgba(244,63,94,.9);animation:mlDot 2s ease-in-out infinite}
+@keyframes mlDot{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.ml-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding-right:4px}
+.ml-resume{display:inline-flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:99px;background:rgba(10,22,34,.72);border:1px solid rgba(245,203,98,.5);backdrop-filter:blur(6px);color:#fef08a;font-size:12px;font-weight:800;cursor:pointer;transition:transform .16s}
+.ml-resume:hover{transform:scale(1.05)}
+.ml-resume b{width:22px;height:22px;border-radius:99px;background:#f5cb62;color:#2c1a03;display:inline-flex;align-items:center;justify-content:center;font-size:10px}
+.ml-live{width:7px;height:7px;border-radius:99px;background:#34d399;box-shadow:0 0 8px #34d399}
+.ml-bottom{display:flex;flex-direction:column;align-items:center;gap:7px}
+.ml-rank{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.92)}
+.ml-rank b{font-size:14px;font-weight:900;color:#fff}
+.ml-stars{font-size:13px;color:#fde047;letter-spacing:3px}
+.ml-ctarow{display:flex;align-items:center;gap:12px}
+.ml-chev{width:38px;height:42px;border:0;background:none;color:#7dd3fc;font-size:34px;font-weight:700;line-height:1;cursor:pointer;filter:drop-shadow(0 0 8px rgba(56,189,248,.9));transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.ml-chev:hover{transform:scale(1.22);color:#e0f2fe}
+.ml-hexglow{filter:drop-shadow(0 6px 18px rgba(245,203,98,.44)) drop-shadow(0 8px 22px rgba(0,0,0,.62))}
+.ml-hexcta{position:relative;min-width:250px;height:52px;padding:0 36px;border:0;cursor:pointer;font-family:var(--f-display);font-size:19px;font-weight:800;letter-spacing:.08em;color:#3a2606;text-shadow:0 1px 0 rgba(255,255,255,.55);background:linear-gradient(180deg,#fff1a8 0%,#f5cb62 34%,#d89b2b 78%,#b87c18 100%);clip-path:polygon(22px 0%,calc(100% - 22px) 0%,100% 50%,calc(100% - 22px) 100%,22px 100%,0% 50%);transition:transform .18s cubic-bezier(.34,1.56,.64,1),filter .16s;overflow:hidden}
+.ml-hexcta::before{content:"";position:absolute;inset:3px;clip-path:polygon(20px 0%,calc(100% - 20px) 0%,100% 50%,calc(100% - 20px) 100%,20px 100%,0% 50%);border:1.5px solid rgba(255,250,220,.72);pointer-events:none}
+.ml-hexcta:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.06)}
+.ml-hexcta:active{transform:scale(.96)}
+.ml-botbar{display:inline-flex;align-items:center;gap:8px;margin-top:-2px}
+.ml-botbar button{border:0;background:rgba(10,22,34,.56);border:1px solid rgba(255,255,255,.22);color:#f8fafc;border-radius:99px;padding:2px 10px;font-size:11px;font-weight:800;cursor:pointer}
+.ml-botbar button:disabled{opacity:.35;cursor:default}
+.ml-botbar .ml-seatlink{color:#fde047;border-color:rgba(253,224,71,.4)}
+.ml-dots{display:flex;align-items:center;gap:6px;margin:2px 0}
+.ml-dot{height:6px;width:6px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.4);cursor:pointer;transition:width .26s,background .26s}
+.ml-dot.on{width:22px;background:#fde047}
+.ml-gnav{width:100%;padding-top:9px;border-top:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 18px}
+.ml-gnav-item{display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:rgba(241,245,249,.92);font-size:12px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.85);cursor:pointer;transition:transform .16s,color .16s}
+.ml-gnav-item:hover{color:#fef08a;transform:translateY(-2px)}
+.ml-gring{position:relative;width:30px;height:30px;border-radius:99px;border:1.5px solid rgba(255,255,255,.46);background:rgba(15,23,42,.38);backdrop-filter:blur(4px);display:inline-flex;align-items:center;justify-content:center}
+.ml-gnav-item:hover .ml-gring{border-color:#fde047;background:rgba(253,224,71,.16)}
+.ml-diam{width:5px;height:5px;transform:rotate(45deg);background:rgba(255,255,255,.42)}
+@media (max-width:640px){
+  .ml-logo{height:28px}.ml-pill{display:none}.ml-hexcta{min-width:196px;height:46px;font-size:16px}.ml-diam{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ml-scenes img.on,.ml-rdot{animation:none!important}}
+
+</style>
 <title>StockLab</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e4b3d'/%3E%3Crect x='5' y='5' width='54' height='54' rx='12' fill='none' stroke='%23ffb21e' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%23ffb21e'%3E%24%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="cards/s-kon.webp">
@@ -2816,35 +2889,85 @@ function menuHTML(){
   const saved=store.get(K.save),hs=store.get(K.host);
   const r=rankOf(PROF.xp),nm=esc(clean(UI.myName,12)||'Investor'),pct=r.next?Math.round((PROF.xp-r.cur)/(r.next-r.cur)*100):100;
   const mis=activeMissions(),nb=Object.keys(PROF.badges).length;
-  const ch=CHAPTERS.findIndex(c=>!chapterDone(c)),C=CHAPTERS[ch<0?CHAPTERS.length-1:ch],gd=C.goals.filter(([,t])=>t(PROF)).length;
-  const L=clamp(+PREF.qlvl||3,1,5),dl=daily();
-  const hb=(d,ic,label,extra)=>`<button class="lhb i-${ic}" data-do="${d}">${lico(ic)}<span>${label}</span>${extra||''}</button>`;
-  const recent=Object.entries(PROF.badges).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id])=>BADGES.find(b=>b.id===id)).filter(Boolean);
-  const slots=[0,1,2].map(i=>recent[i]?`<span class="bslot on">${lico('badge',26)}<b>${esc(recent[i].name)}</b></span>`:`<span class="bslot">${lico('lock',22)}<b>Terkunci</b></span>`).join('');
-  const un=clothUnlocked();
-  return `<div class="lobby"><header class="lbar">
-    <button class="lprof" data-do="profile" aria-label="Profil ${nm}, ${r.name}"><span class="lav" aria-hidden="true">${heroSVG({hero:myHero()})}<i>${r.i+1}</i></span>
-      <span class="lpm"><b>${nm}</b><span>${r.name}</span><span class="lxp"><i style="width:${pct}%"></i></span></span><span class="lxpn">${PROF.xp}${r.next?'/'+r.next:''} XP</span></button>
-    <button class="lchip" data-do="profile">${lico('badge')}<b>Lencana ${nb}/${BADGES.length}</b></button>
-    <span class="lsp"></span>
-    <button class="lhb sq" data-do="sound" aria-label="${PREF.sound?'Suara nyala, ketuk untuk mematikan':'Suara mati, ketuk untuk menyalakan'}">${lico(PREF.sound?'snd':'mute')}</button>
-  </header>
-  <img class="llogo" src="${IMG.logo}" alt="StockLab by MoneyLab" width="520" height="153">
-  <h1 class="vh">StockLab: lobi</h1>
-  <div class="ltiles">
-    <button class="tile tj" data-do="sheet-journey" aria-label="Perjalanan Investor, ${ch<0?'semua bab selesai':`bab ${ch+1} dari ${CHAPTERS.length}`}"><span class="art">${ART.journey}</span><span class="tag">${ch<0?'SELESAI':`BAB ${ch+1}/${CHAPTERS.length}`}</span><b class="ttl">Perjalanan</b>
-      <span class="bar" aria-hidden="true"><i style="width:${ch<0?100:gd/C.goals.length*100}%"></i></span><span class="pill"><span class="sw" style="--sw:${CLOTH_SW[C.cloth]}" aria-hidden="true"></span>Taplak ${CLOTHS[C.cloth]}</span></button>
-    <div class="tile tb"><button class="tmain" data-do="quickbot" aria-label="Main lawan 3 bot level ${L}"><span class="art">${ART.bot}</span><b class="ttl">Lawan Bot</b><span class="go">MAIN</span></button>
-      <div class="lvls" role="group" aria-label="Level bot"><button data-do="qlvl" data-v="-1" aria-label="Level lebih mudah" ${L<=1?'disabled':''}>‹</button><span>Level ${L} · ${LEVEL_NAMES[L]}</span><button data-do="qlvl" data-v="1" aria-label="Level lebih sulit" ${L>=5?'disabled':''}>›</button></div>
-      <button class="tlink" data-do="mode" data-v="bot">Atur kursi</button></div>
-    <button class="tile tl2" data-do="mode" data-v="local" aria-label="Main bareng: 2 sampai 5 orang bergantian di 1 HP"><span class="art">${ART.local}</span><b class="ttl">Main Bareng</b><span class="pill">1 HP · 2–5 orang</span></button>
-    <button class="tile to" data-do="mode" data-v="online" aria-label="Main online: buat room atau masuk pakai kode"><span class="art">${ART.online}</span><b class="ttl">Online</b><span class="pill">${hs&&hs.code&&hs.S?`Room ${esc(hs.code)}`:'Pakai kode room'}</span></button>
-    <button class="tile td" data-do="daily" aria-label="Tantangan hari ini: ${esc(dl.c.t)}"><span class="ribbon">${dl.done?'Selesai ✓':`+${DAILY_XP} XP`}</span><span class="art">${ART.daily}</span><b class="ttl">Tantangan</b><span class="sub2">${esc(dl.c.t)}</span><span class="pill">${dl.done?'Besok ada lagi':`${untilMidnight()} lagi`}</span></button>
-  </div>
-  ${saved&&saved.S?`<div class="lbottom"><div class="lcard lres"><span class="mini" aria-hidden="true"></span><span class="lct"><b>Lanjutkan game</b><span>Ronde ${saved.S.round}/${ROUNDS} · ${saved.S.players.length} pemain</span></span><button class="btn gold" data-do="resume">Lanjut</button></div></div>`:''}
-  <nav class="lnav" aria-label="Menu">${hb('sheet-cloths','badge','Hero')}${hb('sheet-settings','gear','Pengaturan')}<span class="lsp"></span>${hb('sheet-missions','mis','Misi',mis.length?`<i class="dot">${mis.length}</i>`:'')}${hb('sheet-records','rec','Rekor')}${hb('profile','badge','Lencana')}${hb('sheet-cloths','col','Hero & Koleksi')}${hb('help','help','Cara main')}<span class="lsp"></span>
-    <div class="lcloth" role="group" aria-label="Taplak meja">${Object.keys(CLOTHS).map(k=>`<button class="csw" data-do="cloth" data-v="${k}" aria-pressed="${PREF.cloth===k}" aria-label="Taplak ${CLOTHS[k]}${un.includes(k)?'':' (terkunci)'}" ${un.includes(k)?'':'disabled'} style="--sw:${CLOTH_SW[k]}"></button>`).join('')}</div></nav>
-</div>`;
+  const ch=CHAPTERS.findIndex(c=>!chapterDone(c)),L=clamp(+PREF.qlvl||3,1,5),dl=daily();
+  const mIdx=clamp(+(UI.lobbyMode||0),0,4);
+  const modes=[
+    {id:'bot',        cta:'LAWAN BOT',   do:'quickbot',     v:'',       sub:`Level ${L} · ${LEVEL_NAMES[L]}`, stars:L, extra:`<div class="ml-botbar"><button data-do="qlvl" data-v="-1" ${L<=1?'disabled':''} aria-label="Level lebih mudah">‹</button><button data-do="mode" data-v="bot" class="ml-seatlink">Atur kursi</button><button data-do="qlvl" data-v="1" ${L>=5?'disabled':''} aria-label="Level lebih sulit">›</button></div>`},
+    {id:'perjalanan', cta:'PERJALANAN',  do:'sheet-journey',v:'',       sub:ch<0?'Semua bab selesai':`Bab ${ch+1}/${CHAPTERS.length}`, stars:ch<0?5:Math.min(5,ch+1), extra:''},
+    {id:'mainbareng', cta:'MAIN BARENG', do:'mode',         v:'local',  sub:'1 HP · 2–5 pemain', stars:3, extra:''},
+    {id:'online',     cta:'ONLINE',      do:'mode',         v:'online', sub:hs&&hs.code&&hs.S?`Room ${esc(hs.code)}`:'Pakai kode room', stars:4, extra:''},
+    {id:'tantangan',  cta:'TANTANGAN',   do:'daily',        v:'',       sub:dl.done?'Selesai hari ini ✓':`+${DAILY_XP} XP · ${untilMidnight()} lagi`, stars:5, extra:''}
+  ];
+  const m=modes[mIdx];
+  const dots=[0,1,2,3,4].map(i=>`<button class="ml-dot${i===mIdx?' on':''}" data-do="lmode-go" data-v="${i}" aria-label="${modes[i].cta}"></button>`).join('');
+  const gIcon=(svg,lbl,d,dot)=>`<button class="ml-gnav-item" data-do="${d}"><span class="ml-gring">${svg}${dot?'<i class="ml-rdot"></i>':''}</span><span>${lbl}</span></button>`;
+  return `<div class="ml-lobby" data-lm="${m.id}">
+    <div class="ml-scenes" aria-hidden="true">
+      <img src="assets/mode-bot.jpg" class="${mIdx===0?'on':''}" alt="">
+      <img src="assets/mode-perjalanan.jpg" class="${mIdx===1?'on':''}" alt="">
+      <img src="assets/mode-mainbareng.jpg" class="${mIdx===2?'on':''}" alt="">
+      <img src="assets/mode-online.jpg" class="${mIdx===3?'on':''}" alt="">
+      <img src="assets/mode-tantangan.jpg" class="${mIdx===4?'on':''}" alt="">
+    </div>
+    <div class="ml-scrim" aria-hidden="true"></div>
+    <div class="ml-layer">
+      <header class="ml-top">
+        <button class="ml-prof" data-do="profile" aria-label="Profil ${nm}, ${r.name}">
+          <span class="ml-pav">${heroSVG({hero:myHero()})}<i>${r.i+1}</i></span>
+          <span class="ml-pm"><b>${nm}</b><span class="ml-pxp"><i style="width:${pct}%"></i></span></span>
+        </button>
+        <img class="ml-logo" src="${IMG.logo}" alt="StockLab">
+        <div class="ml-utils">
+          <button class="ml-pill" data-do="profile"><i class="ml-pd b"></i>${nb}/${BADGES.length}</button>
+          <span class="ml-pill"><i class="ml-pd y"></i>${PROF.xp}</span>
+          <button class="ml-ubtn" data-do="sound" aria-label="Suara">${lico(PREF.sound?'snd':'mute')}</button>
+          <button class="ml-ubtn" data-do="sheet-settings" aria-label="Pengaturan">${lico('gear')}</button>
+        </div>
+      </header>
+      <div class="ml-mid">
+        <aside class="ml-left" aria-label="Menu cepat">
+          <button class="ml-ficon" data-do="sheet-cloths">
+            <span class="ml-hexicon g"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#451a03" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="12" cy="12" r="2.2" fill="#451a03"/></svg><i class="ml-rdot"></i></span>
+            <span>Taplak</span>
+          </button>
+          <button class="ml-ficon" data-do="sheet-missions">
+            <span class="ml-hexicon b"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.5 17 19 7"/></svg>${mis.length?'<i class="ml-rdot"></i>':''}</span>
+            <span>Misi</span>
+          </button>
+          <button class="ml-ficon" data-do="lmode-go" data-v="4">
+            <span class="ml-hexicon r"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><polygon points="12,2.5 14.9,8.7 21.7,9.6 16.7,14.3 18,21 12,17.7 6,21 7.3,14.3 2.3,9.6 9.1,8.7"/></svg></span>
+            <span>Event</span>
+          </button>
+        </aside>
+        <div class="ml-right">
+          ${saved&&saved.S?`<button class="ml-resume" data-do="resume"><span class="ml-live"></span><span>R${saved.S.round}/${ROUNDS}</span><b>▶</b></button>`:''}
+        </div>
+      </div>
+      <div class="ml-bottom">
+        <div class="ml-rank"><b>${m.sub}</b><span class="ml-stars">${'★'.repeat(m.stars)}</span></div>
+        <div class="ml-ctarow">
+          <button class="ml-chev" data-do="lmode-step" data-v="-1" aria-label="Mode sebelumnya">‹</button>
+          <span class="ml-hexglow">
+            <button class="ml-hexcta" data-do="${m.do}" ${m.v?`data-v="${m.v}"`:''}>${m.cta}</button>
+          </span>
+          <button class="ml-chev" data-do="lmode-step" data-v="1" aria-label="Mode berikutnya">›</button>
+        </div>
+        ${m.extra}
+        <div class="ml-dots" role="tablist" aria-label="Pilih mode">${dots}</div>
+        <nav class="ml-gnav" aria-label="Menu utama">
+          ${gIcon('<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg>','Misi','sheet-missions',mis.length>0)}
+          <i class="ml-diam"></i>
+          ${gIcon('<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>','Hero','sheet-cloths',false)}
+          <i class="ml-diam"></i>
+          ${gIcon('<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7 4.5-2.5 4.5 2.5-1.5-7"/></svg>','Lencana','profile',false)}
+          <i class="ml-diam"></i>
+          ${gIcon('<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-11"/></svg>','Rekor','sheet-records',false)}
+          <i class="ml-diam"></i>
+          ${gIcon('<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2 1-1.2 1.8"/><circle cx="12" cy="17" r="0.7" fill="currentColor"/></svg>','Cara','help',false)}
+        </nav>
+      </div>
+    </div>
+  </div>`;
 }
 function missionsHTML(){
   const act=activeMissions().map(m=>`<li><b>+${m.xp} XP</b> ${m.text}</li>`).join('')||'<li>Semua misi selesai. Hebat!</li>';
@@ -3216,7 +3339,7 @@ function render(){
     if(S.phase==='bidReveal')UI.animDone.add('rv'+S.gid+S.round);
     if(S.phase==='news'&&S.newsRes)UI.animDone.add('ec'+S.gid+S.newsRes.round);
   }
-  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim);document.body.dataset.cloth=PREF.cloth||'kertas';document.body.classList.toggle('inlobby',UI.screen==='menu');document.body.classList.toggle('t3d',PREF.view!=='2d');document.body.dataset.skin=skinOk(PREF.skin)?PREF.skin:'biasa';if(UI.screen==='menu')UI.themeMode=null;const gm=UI.screen!=='game'?'bot':(S&&S.online?'online':(UI.themeMode||(S&&humans()>=2?'mainbareng':'bot')));document.body.dataset.gmode=gm;const dealNow=UI.screen==='game'&&S&&S.phase==='order'&&!UI.animDone.has('sd'+S.gid);document.body.classList.toggle('setup-deal',!!dealNow);if(dealNow)UI.animDone.add('sd'+S.gid);}
+  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim);document.body.dataset.cloth=PREF.cloth||'kertas';document.body.classList.toggle('inlobby',UI.screen==='menu');document.body.classList.toggle('t3d',PREF.view!=='2d');document.body.dataset.skin=skinOk(PREF.skin)?PREF.skin:'biasa';const lmodes=['bot','perjalanan','mainbareng','online','tantangan'];if(UI.screen==='menu')UI.themeMode=null;const gm=UI.screen!=='game'?lmodes[clamp(+(UI.lobbyMode||0),0,4)]:(S&&S.online?'online':(UI.themeMode||(S&&humans()>=2?'mainbareng':'bot')));document.body.dataset.gmode=gm;const dealNow=UI.screen==='game'&&S&&S.phase==='order'&&!UI.animDone.has('sd'+S.gid);document.body.classList.toggle('setup-deal',!!dealNow);if(dealNow)UI.animDone.add('sd'+S.gid);}
   renderOverlay();
   if(UI.screen==='game'&&S){
     const pid=actor();
@@ -3382,6 +3505,8 @@ function handle(d,b){
       saveCfg();UI.sheet={kind:'setup'};render();return}
     case 'quickbot':{const me=clean(UI.myName,12)||'Kamu',L=clamp(+PREF.qlvl||3,1,5);CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
     case 'qlvl':PREF.qlvl=clamp((+PREF.qlvl||3)+(+b.dataset.v||0),1,5);savePref();render();return;
+    case 'lmode-step':{UI.lobbyMode=((+(UI.lobbyMode||0))+(+b.dataset.v||0)+5)%5;render();return}
+    case 'lmode-go':{UI.lobbyMode=clamp(+b.dataset.v||0,0,4);render();return}
     case 'daily':{UI.themeMode='tantangan';const dl=daily(),L=dl.c.lv||clamp(+PREF.qlvl||3,1,5),me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
     case 'sheet-missions':case 'sheet-records':case 'sheet-cloths':case 'sheet-settings':case 'sheet-journey':UI.sheet={kind:d.slice(6)};renderOverlay();return;
     case 'clock':{PREF.clock=clamp(+b.dataset.v||0,0,60);savePref();if(S&&UI.screen==='game'&&(!S.online||NET.host)){S.clock=PREF.clock;CLK.k=null;step()}else render();return}
