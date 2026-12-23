@@ -1602,12 +1602,39 @@ body.ingame .opp.cur .hav{box-shadow:0 0 0 3px #fde047,0 0 18px rgba(253,224,71,
 body.ingame .bidp .btn,body.ingame .prompt .btn{transition:transform 140ms cubic-bezier(.34,1.56,.64,1),filter 140ms ease}
 .tt{animation:slSoftIn 220ms cubic-bezier(.34,1.56,.64,1)}
 
+/* 9. Cinematic zoom-in transition when entering a match from the lobby */
+@keyframes slGameZoomIn{
+  0%  {opacity:0;transform:scale(.92)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes slSceneWarp{
+  0%  {transform:scale(1.02);filter:brightness(1) blur(0)}
+  100%{transform:scale(1.28);filter:brightness(1.12) blur(2px)}
+}
+.ml-lobby.ml-zoom-out{pointer-events:none}
+.ml-lobby.ml-zoom-out .ml-scenes img.on{
+  animation:slSceneWarp 400ms cubic-bezier(.22,1,.36,1) forwards!important;
+}
+.ml-lobby.ml-zoom-out .ml-top,
+.ml-lobby.ml-zoom-out .ml-left,
+.ml-lobby.ml-zoom-out .ml-right,
+.ml-lobby.ml-zoom-out .ml-gnav,
+.ml-lobby.ml-zoom-out .ml-resume{
+  opacity:0!important;
+  transform:scale(1.06)!important;
+  transition:opacity 280ms ease, transform 340ms cubic-bezier(.22,1,.36,1)!important;
+}
+body.ingame.zoom-enter #screen{
+  animation:slGameZoomIn 420ms cubic-bezier(.22,1,.36,1) backwards!important;
+}
+
 @media (prefers-reduced-motion:reduce){
   .ml-scenes img.on,.ml-lobby.ml-intro .ml-top,.ml-lobby.ml-intro .ml-left .ml-ficon,.ml-lobby.ml-intro .ml-right,
   .ml-pop,.ml-lobby.ml-intro .ml-gnav .ml-gnav-item,.ml-hexglow,.ml-hexcta::after,.ml-ctarow .ml-chev,.ml-logo,
   .ml-resume .ml-live::after,.ml-stars,.ml-pxp i,#overlay:not([hidden]),#overlay:not([hidden]) .sheet,
   body.ingame.phase-enter .phead,body.ingame.phase-enter .prompt,body.ingame.phase-enter .market .gcard,
-  body.ingame.phase-enter .ocard,body.t3d .bfig,.ocard:not([disabled]),.tt{
+  body.ingame.phase-enter .ocard,body.t3d .bfig,.ocard:not([disabled]),.tt,
+  .ml-lobby.ml-zoom-out .ml-scenes img.on,body.ingame.zoom-enter #screen{
     animation:none!important;transition:none!important;
   }
 }
@@ -3040,6 +3067,26 @@ function setupHTML(){
   </section>`}`.replace(/<\/section>$/,'<div class="row"><button class="btn ghost" data-do="close-sheet">Tutup</button></div></section>');
 }
 
+function zoomToGame(fn){
+  const root=UI.screen==='menu'?document.querySelector('.ml-lobby'):null;
+  const reduce=!PREF.anim||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const finish=()=>{
+    fn();
+    if(!reduce&&document.body){
+      document.body.classList.remove('zoom-enter');
+      void document.body.offsetWidth;
+      document.body.classList.add('zoom-enter');
+      clearTimeout(UI._zoomT);
+      UI._zoomT=setTimeout(()=>document.body.classList.remove('zoom-enter'),480);
+    }
+    UI.launching=false;
+  };
+  if(!root||reduce){finish();return}
+  if(UI.launching)return;
+  UI.launching=true;
+  root.classList.add('ml-zoom-out');
+  setTimeout(finish,340);
+}
 function mlModeList(){
   const hs=store.get(K.host),ch=CHAPTERS.findIndex(c=>!chapterDone(c)),L=clamp(+PREF.qlvl||3,1,5),dl=daily();
   return [
@@ -3705,12 +3752,12 @@ function handle(d,b){
     case 'start':{
       if(!CFG.seats.some(s=>!s.bot))return;
       const seats=CFG.seats.map((s,i)=>({name:clean(s.name,12)||(s.bot?'Bot '+(i+1):'Pemain '+(i+1)),bot:s.bot,lvl:s.lvl||3,hero:!s.bot&&i===0?myHero():''}));
-      S=null;newGame(seats,false);UI.screen='game';window.scrollTo(0,0);step();return}
-    case 'resume':{const sv=store.get(K.save);if(sv&&sv.S){S=sv.S;if(S.clock===undefined)S.clock=+PREF.clock||0;UI.screen='game';UI.paused=false;UI.sheet=null;UI.revealedTo=null;UI.lastKey='';window.scrollTo(0,0);step()}return}
+      zoomToGame(()=>{S=null;newGame(seats,false);UI.screen='game';window.scrollTo(0,0);step()});return}
+    case 'resume':{const sv=store.get(K.save);if(sv&&sv.S)zoomToGame(()=>{S=sv.S;if(S.clock===undefined)S.clock=+PREF.clock||0;UI.screen='game';UI.paused=false;UI.sheet=null;UI.revealedTo=null;UI.lastKey='';window.scrollTo(0,0);step()});return}
     case 'pause':pause();return;
     case 'unpause':UI.paused=false;UI.confirmRestart=false;step();return;
     case 'restart':if(UI.confirmRestart){UI.confirmRestart=false;newGame(S.players.map(p=>({name:p.name,bot:p.bot,lvl:p.lvl})),false);step()}else{UI.confirmRestart=true;renderOverlay()}return;
-    case 'to-menu':clearTimeout(botTimer);UI.paused=false;UI.sheet=null;UI.screen='menu';if(S&&S.phase==='end')S=null;window.scrollTo(0,0);render();return;
+    case 'to-menu':clearTimeout(botTimer);UI.paused=false;UI.sheet=null;UI.screen='menu';UI.lobbyIntro=true;if(S&&S.phase==='end')S=null;window.scrollTo(0,0);render();return;
     case 'again':
       if(S.online&&!NET.host)return;
       newGame(S.players.map(p=>({name:p.name,bot:p.bot,cid:p.cid,lvl:p.lvl})),S.online);window.scrollTo(0,0);step();return;
