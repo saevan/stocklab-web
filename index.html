@@ -12,6 +12,7 @@
 <link rel="preload" as="image" href="cards/s-rd.webp">
 <link rel="preload" as="image" href="cards/s-agr.webp">
 <link rel="preload" as="image" href="cards/s-tam.webp">
+<link rel="preload" as="image" href="assets/mode-bot.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1214,6 +1215,155 @@ body.noanim .hc::after,body.noanim .hc img{animation:none!important}
 .heropick b{font-size:.78rem;overflow-wrap:anywhere}
 body.t3d .opp .hav{border-radius:24px;border:3px solid var(--color-card)}
 body.t3d .opp .oname{margin-top:-4px}
+
+
+/* === ML-ARENA 5-MODE ATMOSPHERIC THEME & SHUFFLE MICRO-MOTIONS === */
+body.ingame, body.inlobby {
+  --mode-bg: url('assets/mode-bot.jpg');
+  --mode-glow: rgba(45, 212, 191, 0.22);
+  --mode-beacon-l: #7dd3fc;
+  --mode-beacon-r: #fcd34d;
+  --mode-gold: #e7bf68;
+}
+body[data-gmode="perjalanan"] {
+  --mode-bg: url('assets/mode-perjalanan.jpg');
+  --mode-glow: rgba(250, 204, 21, 0.22);
+  --mode-beacon-l: #fde047;
+  --mode-beacon-r: #86efac;
+  --mode-gold: #f0c954;
+}
+body[data-gmode="mainbareng"] {
+  --mode-bg: url('assets/mode-mainbareng.jpg');
+  --mode-glow: rgba(251, 146, 60, 0.22);
+  --mode-beacon-l: #fdba74;
+  --mode-beacon-r: #fde68a;
+  --mode-gold: #eab676;
+}
+body[data-gmode="online"] {
+  --mode-bg: url('assets/mode-online.jpg');
+  --mode-glow: rgba(56, 189, 248, 0.26);
+  --mode-beacon-l: #38bdf8;
+  --mode-beacon-r: #22d3ee;
+  --mode-gold: #7dd3fc;
+}
+body[data-gmode="tantangan"] {
+  --mode-bg: url('assets/mode-tantangan.jpg');
+  --mode-glow: rgba(251, 113, 133, 0.24);
+  --mode-beacon-l: #fb7185;
+  --mode-beacon-r: #fbbf24;
+  --mode-gold: #f59e0b;
+}
+
+/* Full-bleed atmospheric diorama background behind both lobby & in-game table */
+body.ingame,
+body.inlobby {
+  background-color: #0b1926 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 44%, var(--mode-glow), transparent 64%),
+    linear-gradient(180deg, rgba(7, 17, 28, 0.68) 0%, rgba(9, 22, 34, 0.42) 45%, rgba(6, 14, 22, 0.78) 100%),
+    var(--mode-bg) !important;
+  background-size: cover !important;
+  background-position: center 48% !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* Translucent glass top HUD bar matching the ML arena world */
+body.ingame .hud,
+body.inlobby .hud {
+  background: rgba(9, 20, 32, 0.72) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(253, 224, 71, 0.22) !important;
+  color: #f8fafc !important;
+}
+body.ingame .hud .hb,
+body.inlobby .hud .hb,
+body.ingame .hud .chip,
+body.inlobby .hud .chip {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #f8fafc !important;
+}
+body.ingame .hud .hb:hover,
+body.inlobby .hud .hb:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Sculpted dark-slate & brushed-gold arena frame for the in-game table */
+body.t3d .tbl::before {
+  border-color: #243545 !important;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.62),
+    0 0 0 2px var(--mode-gold),
+    0 0 36px var(--mode-glow),
+    inset 0 8px 28px rgba(0, 0, 0, 0.36) !important;
+  transition: box-shadow 420ms ease, border-color 420ms ease;
+}
+
+/* Sleek glass HUD feel on the lobby table surface */
+body.inlobby .stage,
+body.inlobby .home-table {
+  background: rgba(11, 26, 38, 0.56) !important;
+  border: 1.5px solid rgba(231, 191, 104, 0.38) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), 0 0 40px var(--mode-glow) !important;
+}
+
+/* Gold-foil royal indigo Economy stacks matching the arena palette */
+body.t3d .ecoslot i {
+  background: linear-gradient(155deg, #312e81 0%, #1e1b4b 70%, #0f172a 100%) !important;
+  border-color: rgba(245, 203, 98, 0.85) !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* Brushed gold rim on Bankir badge */
+body.t3d .banker {
+  background: linear-gradient(180deg, #fff1a8 0%, #eab308 62%, #b45309 100%) !important;
+  border: 1.5px solid #fef3c7 !important;
+  color: #2f1a03 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 16px rgba(250, 204, 21, 0.25) !important;
+}
+
+/* Sector shuffle & Economy 6-card staggered drop on setup ("order" phase) */
+@keyframes slBoardDeal {
+  0%   { opacity: 0.4; transform: translateY(-18px) scale(0.86) rotate(-4deg); }
+  70%  { opacity: 1; transform: translateY(-2px) scale(1.03) rotate(0deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+@keyframes slEcoDrop {
+  0%   { opacity: 0; transform: translateY(-28px) scale(0.75) rotate(12deg); }
+  72%  { opacity: 1; transform: translateY(1px) scale(1.05) rotate(0deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+body.ingame.setup-deal .boards .board {
+  animation: slBoardDeal 440ms cubic-bezier(.34, 1.56, .64, 1) backwards;
+}
+body.ingame.setup-deal .boards .board:nth-child(1) { animation-delay: 40ms; }
+body.ingame.setup-deal .boards .board:nth-child(2) { animation-delay: 110ms; }
+body.ingame.setup-deal .boards .board:nth-child(3) { animation-delay: 170ms; }
+body.ingame.setup-deal .boards .board:nth-child(4) { animation-delay: 230ms; }
+body.ingame.setup-deal .boards .board:nth-child(5) { animation-delay: 300ms; }
+body.ingame.setup-deal .ecoslot i {
+  animation: slEcoDrop 280ms cubic-bezier(.34, 1.56, .64, 1) backwards;
+  animation-delay: calc(260ms + var(--k, 0) * 65ms);
+}
+
+/* Subtle gold ring on the lobby's main play CTA button */
+body.inlobby .tile.tb .go,
+body.inlobby .tile .btn.gold {
+  box-shadow: 0 4px 16px rgba(245, 203, 98, 0.45) !important;
+  transition: transform 160ms cubic-bezier(.34, 1.56, .64, 1), filter 160ms ease !important;
+}
+body.inlobby .tile.tb .go:hover,
+body.inlobby .tile .btn.gold:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.ingame.setup-deal .boards .board,
+  body.ingame.setup-deal .ecoslot i { animation: none !important; }
+}
 
 /* In-game polish & micro-motions */
 @keyframes slBankerBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -3066,7 +3216,7 @@ function render(){
     if(S.phase==='bidReveal')UI.animDone.add('rv'+S.gid+S.round);
     if(S.phase==='news'&&S.newsRes)UI.animDone.add('ec'+S.gid+S.newsRes.round);
   }
-  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim);document.body.dataset.cloth=PREF.cloth||'kertas';document.body.classList.toggle('inlobby',UI.screen==='menu');document.body.classList.toggle('t3d',PREF.view!=='2d');document.body.dataset.skin=skinOk(PREF.skin)?PREF.skin:'biasa'}
+  if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim);document.body.dataset.cloth=PREF.cloth||'kertas';document.body.classList.toggle('inlobby',UI.screen==='menu');document.body.classList.toggle('t3d',PREF.view!=='2d');document.body.dataset.skin=skinOk(PREF.skin)?PREF.skin:'biasa';if(UI.screen==='menu')UI.themeMode=null;const gm=UI.screen!=='game'?'bot':(S&&S.online?'online':(UI.themeMode||(S&&humans()>=2?'mainbareng':'bot')));document.body.dataset.gmode=gm;const dealNow=UI.screen==='game'&&S&&S.phase==='order'&&!UI.animDone.has('sd'+S.gid);document.body.classList.toggle('setup-deal',!!dealNow);if(dealNow)UI.animDone.add('sd'+S.gid);}
   renderOverlay();
   if(UI.screen==='game'&&S){
     const pid=actor();
@@ -3232,10 +3382,10 @@ function handle(d,b){
       saveCfg();UI.sheet={kind:'setup'};render();return}
     case 'quickbot':{const me=clean(UI.myName,12)||'Kamu',L=clamp(+PREF.qlvl||3,1,5);CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
     case 'qlvl':PREF.qlvl=clamp((+PREF.qlvl||3)+(+b.dataset.v||0),1,5);savePref();render();return;
-    case 'daily':{const dl=daily(),L=dl.c.lv||clamp(+PREF.qlvl||3,1,5),me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
+    case 'daily':{UI.themeMode='tantangan';const dl=daily(),L=dl.c.lv||clamp(+PREF.qlvl||3,1,5),me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
     case 'sheet-missions':case 'sheet-records':case 'sheet-cloths':case 'sheet-settings':case 'sheet-journey':UI.sheet={kind:d.slice(6)};renderOverlay();return;
     case 'clock':{PREF.clock=clamp(+b.dataset.v||0,0,60);savePref();if(S&&UI.screen==='game'&&(!S.online||NET.host)){S.clock=PREF.clock;CLK.k=null;step()}else render();return}
-    case 'challenge':{const l=clamp(+b.dataset.l||1,1,5);const me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:l}))];saveCfg();handle('start',b);return}
+    case 'challenge':{UI.themeMode='perjalanan';const l=clamp(+b.dataset.l||1,1,5);const me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika'].map(n=>({name:n,bot:true,lvl:l}))];saveCfg();handle('start',b);return}
     case 'feed':if(matchMedia('(min-width:1024px) and (min-height:600px)').matches){UI.feedOpen=!UI.feedOpen;render()}else{UI.sheet={kind:'feed'};renderOverlay()}return;
     case 'close-sheet':UI.sheet=null;step();return;
     case 'backdrop':if(UI.sheet){UI.sheet=null;step()}else if(UI.paused){UI.paused=false;step()}return;
@@ -3263,7 +3413,7 @@ function handle(d,b){
     case 'cloth':{const v=b.dataset.v;if(clothUnlocked().includes(v)){PREF.cloth=v;savePref();render()}return}
     case 'bot-add':{const used=lobbySeats().map(s=>s.name);NET.lobbyBots.push({name:BOT_NAMES.find(n=>!used.includes(n))||'Bot',lvl:UI.newLvl||3});hostLobbySync();render();return}
     case 'bot-del':{const i=NET.lobbyBots.findIndex(x=>x.name===b.dataset.n);if(i>=0)NET.lobbyBots.splice(i,1);hostLobbySync();render();return}
-    case 'room-start':{const seats=lobbySeats();if(seats.length<3)return;S=null;newGame(seats,true);UI.screen='game';window.scrollTo(0,0);step();return}
+    case 'room-start':{UI.themeMode='online';const seats=lobbySeats();if(seats.length<3)return;S=null;newGame(seats,true);UI.screen='game';window.scrollTo(0,0);step();return}
   }
   if(!S)return;
   switch(d){
