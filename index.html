@@ -1889,6 +1889,42 @@ input,select,textarea{font-size:16px}
   }
 }
 </style>
+<style id="sl-tutorial">
+/* === INTERACTIVE TUTORIAL & PRO STRATEGY SHEET === */
+.tut-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}
+.tut-tab{
+  border:1px solid rgba(255,255,255,.22);background:rgba(15,23,42,.55);color:#cbd5e1;
+  border-radius:99px;padding:6px 12px;font-size:.78rem;font-weight:800;cursor:pointer;
+  transition:transform 160ms cubic-bezier(.34,1.56,.64,1),background 180ms ease,border-color 180ms ease,color 180ms ease;
+}
+.tut-tab:hover{transform:translateY(-1px);color:#fff;border-color:rgba(253,224,71,.5)}
+.tut-tab[aria-selected="true"]{
+  background:linear-gradient(180deg,#fef08a,#d97706);color:#2e1a03;border-color:#fde047;
+  box-shadow:0 4px 14px rgba(245,203,98,.35);
+}
+@keyframes tutPop{0%{opacity:0;transform:translateY(8px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.tut-body{display:flex;flex-direction:column;gap:8px;animation:tutPop 260ms cubic-bezier(.22,1,.36,1)}
+.tut-card{
+  background:rgba(15,23,42,.58);border:1px solid rgba(255,255,255,.14);border-radius:14px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:4px;
+}
+.tut-card.gold{border-color:rgba(253,224,71,.48);background:linear-gradient(135deg,rgba(120,53,15,.35),rgba(15,23,42,.65))}
+.tut-card.purp{border-color:rgba(192,132,252,.5);background:linear-gradient(135deg,rgba(88,28,135,.35),rgba(15,23,42,.65))}
+.tut-card.good{border-color:rgba(52,211,153,.45);background:linear-gradient(135deg,rgba(6,78,59,.35),rgba(15,23,42,.65))}
+.tut-card.bad{border-color:rgba(248,113,113,.45);background:linear-gradient(135deg,rgba(127,29,29,.32),rgba(15,23,42,.65))}
+.tut-card b{font-size:.86rem;color:#f8fafc;display:flex;align-items:center;gap:6px}
+.tut-card p{margin:0;font-size:.8rem;line-height:1.42;color:#cbd5e1}
+.tut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.tut-grid{grid-template-columns:minmax(0,1fr)}}
+.tut-badge{
+  display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;border-radius:99px;
+  font-size:.66rem;font-weight:900;background:#fde047;color:#2e1a03;
+}
+.tut-badge.p{background:#c084fc;color:#2e1065}
+.tut-badge.g{background:#34d399;color:#064e3b}
+.tut-badge.r{background:#fb7185;color:#4c0519}
+.tut-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+</style>
 </head>
 <body>
 <header class="hud" id="top"></header>
@@ -3342,7 +3378,7 @@ function mlModeList(){
   return [
     {id:'bot',        cta:'LAWAN BOT',   do:'quickbot',     v:'',       sub:`Level ${L} · ${LEVEL_NAMES[L]}`, stars:L, extra:`<div class="ml-botbar"><button data-do="qlvl" data-v="-1" ${L<=1?'disabled':''} aria-label="Level lebih mudah">‹</button><button data-do="mode" data-v="bot" class="ml-seatlink">Atur kursi</button><button data-do="qlvl" data-v="1" ${L>=5?'disabled':''} aria-label="Level lebih sulit">›</button></div>`},
     {id:'perjalanan', cta:'PERJALANAN',  do:'sheet-journey',v:'',       sub:ch<0?'Semua bab selesai':`Bab ${ch+1}/${CHAPTERS.length}`, stars:ch<0?5:Math.min(5,ch+1), extra:''},
-    {id:'mainbareng', cta:'MAIN BARENG', do:'mode',         v:'local',  sub:'1 HP · 2–5 pemain', stars:3, extra:''},
+    {id:'mainbareng', cta:'TUTORIAL',    do:'sheet-tutorial',v:'',      sub:'Panduan & Trik Pro', stars:3, extra:''},
     {id:'online',     cta:'ONLINE',      do:'mode',         v:'online', sub:hs&&hs.code&&hs.S?`Room ${esc(hs.code)}`:'Pakai kode room', stars:4, extra:''},
     {id:'tantangan',  cta:'TANTANGAN',   do:'daily',        v:'',       sub:dl.done?'Selesai hari ini ✓':`+${DAILY_XP} XP · ${untilMidnight()} lagi`, stars:5, extra:''}
   ];
@@ -3379,7 +3415,7 @@ function menuHTML(){
   const modes=[
     {id:'bot',        cta:'LAWAN BOT',   do:'quickbot',     v:'',       sub:`Level ${L} · ${LEVEL_NAMES[L]}`, stars:L, extra:`<div class="ml-botbar"><button data-do="qlvl" data-v="-1" ${L<=1?'disabled':''} aria-label="Level lebih mudah">‹</button><button data-do="mode" data-v="bot" class="ml-seatlink">Atur kursi</button><button data-do="qlvl" data-v="1" ${L>=5?'disabled':''} aria-label="Level lebih sulit">›</button></div>`},
     {id:'perjalanan', cta:'PERJALANAN',  do:'sheet-journey',v:'',       sub:ch<0?'Semua bab selesai':`Bab ${ch+1}/${CHAPTERS.length}`, stars:ch<0?5:Math.min(5,ch+1), extra:''},
-    {id:'mainbareng', cta:'MAIN BARENG', do:'mode',         v:'local',  sub:'1 HP · 2–5 pemain', stars:3, extra:''},
+    {id:'mainbareng', cta:'TUTORIAL',    do:'sheet-tutorial',v:'',      sub:'Panduan & Trik Pro', stars:3, extra:''},
     {id:'online',     cta:'ONLINE',      do:'mode',         v:'online', sub:hs&&hs.code&&hs.S?`Room ${esc(hs.code)}`:'Pakai kode room', stars:4, extra:''},
     {id:'tantangan',  cta:'TANTANGAN',   do:'daily',        v:'',       sub:dl.done?'Selesai hari ini ✓':`+${DAILY_XP} XP · ${untilMidnight()} lagi`, stars:5, extra:''}
   ];
@@ -3904,8 +3940,65 @@ function subHTML(sub){
     <div class="choice">${akqOptions(sub.pid).map(o=>{const q=S.players[o.t];return `<button class="opt" data-do="akq" data-s="${o.s}" data-t="${o.t}" ${dis}>${img(IMG.act(o.s,artOf(q,o.s)),NAMES[o.s],300,415)}<span class="ot"><b>1 ${NAMES[o.s]} dari ${esc(q.name)}</b><span>Kamu punya ${p.sh[o.s]}, ${esc(q.name)} punya ${q.sh[o.s]}. ${esc(q.name)} dapat ${Math.floor(val(o.s)/2)} koin.</span></span></button>`}).join('')}</div>`;
   return '';
 }
+function tutorialHTML(){
+  const t=clamp(+(UI.tutTab||0),0,4);
+  const tabs=['Alur Ronde','Reksa Dana','Kartu Aksi','Kartu Ekonomi','Trik Pro'];
+  const tabRow=`<div class="tut-tabs" role="tablist">${tabs.map((lbl,i)=>`<button class="tut-tab" role="tab" data-do="tut-tab" data-v="${i}" aria-selected="${i===t}">${lbl}</button>`).join('')}</div>`;
+  let body='';
+  if(t===0){
+    body=`<div class="tut-body">
+      <div class="tut-card gold"><b><span class="tut-badge">TUJUAN</span> Menang dengan total aset terbanyak</b><p>Di akhir ronde ${ROUNDS}, total = <b>Koin + Saham + Reksa Dana − Utang</b>. Seri dimenangkan nomor urut jalan lebih kecil.</p></div>
+      <div class="tut-grid">
+        <div class="tut-card"><b><span class="tut-badge">1</span> Bidding</b><p>Lelang urutan jalan secara rahasia (min 1 koin). Bayar tertinggi = jalan duluan.</p></div>
+        <div class="tut-card"><b><span class="tut-badge">2</span> Aksi</b><p>Ambil 1 kartu bergantian: <b>Simpan</b> (jadi 1 saham) atau <b>Aktifkan</b> (pakai efeknya).</p></div>
+        <div class="tut-card"><b><span class="tut-badge">3</span> Jual</b><p>Boleh jual 1 jenis saham/Reksa Dana sebanyak yang kamu mau untuk amankan koin.</p></div>
+        <div class="tut-card purp"><b><span class="tut-badge p">4</span> Ekonomi</b><p>Kartu Ekonomi dibuka satu per satu dari <b>kanan → kiri</b>. Efek ungu/global punya urutan khusus.</p></div>
+      </div>
+    </div>`;
+  }else if(t===1){
+    body=`<div class="tut-body">
+      <div class="tut-card good"><b><span class="tut-badge g">½ TENGAH</span> Cara hitung harga Reksa Dana</b><p>Reksa Dana selalu bernilai <b>setengah dari jumlah 2 sektor tengah</b>, dibulatkan ke bawah: <code>Math.floor((Tengah1 + Tengah2) / 2)</code>.</p></div>
+      <div class="tut-grid">
+        <div class="tut-card"><b>Aman dari Crash langsung</b><p>Saham Reksa Dana tidak bisa langsung hangus atau diakuisisi pemain lain.</p></div>
+        <div class="tut-card gold"><b>Pantau 2 sektor tengah</b><p>Kalau salah satu sektor tengah mau <b>Boom/Split</b>, nilai Reksa Dana ikut terdorong naik!</p></div>
+      </div>
+    </div>`;
+  }else if(t===2){
+    body=`<div class="tut-body">
+      <div class="tut-grid">
+        <div class="tut-card"><b>Info Bursa</b><p>Intip 2 Kartu Ekonomi teratas + dapat <b>2 koin</b>. Paling kuat dipakai sebelum Fase Jual!</p></div>
+        <div class="tut-card"><b>Rumor</b><p>Geser 1 saham ±1 poin (tanpa memicu Crash/Split). Pakai untuk menaikkan sahammu atau menjegal lawan.</p></div>
+        <div class="tut-card gold"><b>Quickbuy</b><p>Langsung ambil beberapa kartu jadi saham sekaligus. Mantap saat saham masih murah!</p></div>
+        <div class="tut-card bad"><b>Akuisisi</b><p>Curi 1 saham milik lawan (bukan Reksa Dana). Targetkan sektor yang siap naik atau Split!</p></div>
+        <div class="tut-card"><b>Trading Fee</b><p>Jual langsung 1 jenis saham di harga sekarang. Berguna kalau butuh koin cepat atau kabur dari Crash.</p></div>
+        <div class="tut-card purp"><b>Kartu Utang</b><p>Pinjam <b>${LOAN_GET} koin</b> kapan saja (1× per game), dikurangi <b>${LOAN_BACK}</b> di akhir.</p></div>
+      </div>
+    </div>`;
+  }else if(t===3){
+    body=`<div class="tut-body">
+      <div class="tut-card purp"><b><span class="tut-badge p">URUTAN</span> Kanan → Kiri + Pengecualian Ungu</b><p>Normalnya dibuka dari sektor paling kanan ke kiri. Kartu ungu <b>Restrukturisasi</b> & <b>Resesi</b> dibuka lebih dulu; <b>Stimulus</b> dibuka paling akhir.</p></div>
+      <div class="tut-grid">
+        <div class="tut-card bad"><b><span class="tut-badge r">CRASH</span> Turun keluar tangga</b><p>Semua saham sektor itu kembali ke Bank, harga reset ke <b>5</b>. Segera jual kalau terancam!</p></div>
+        <div class="tut-card good"><b><span class="tut-badge g">SPLIT</span> Naik keluar tangga</b><p>Jumlah sahammu <b>digandakan 2×</b>, harga reset ke <b>5</b>. Kunci kemenangan terbesar!</p></div>
+        <div class="tut-card purp"><b>Restrukturisasi</b><p>Membatalkan semua Kartu Ekonomi lain & mengembalikan semua harga ke <b>5</b>.</p></div>
+        <div class="tut-card purp"><b>Resesi & Stimulus</b><p><b>Resesi</b>: semua saham &gt; 5 turun 1 dulu. <b>Stimulus</b>: semua saham &lt; 5 naik 1 di akhir.</p></div>
+      </div>
+    </div>`;
+  }else{
+    body=`<div class="tut-body">
+      <div class="tut-card gold"><b>1. Jangan overbid di ronde sepi</b><p>Bid tinggi hanya kalau ada <b>Quickbuy</b>, <b>Info Bursa</b>, atau <b>Akuisisi</b> penting di meja.</p></div>
+      <div class="tut-card good"><b>2. Info Bursa = cheat code legal</b><p>Tahu kartu Ekonomi lebih dulu bikin kamu bisa <b>kabur dari Crash</b> atau <b>all-in sebelum Split</b>.</p></div>
+      <div class="tut-card"><b>3. Simpan modal di Fase Jual</b><p>Selalu sisakan cukup koin agar bisa menang lelang di ronde berikutnya tanpa terpaksa berutang.</p></div>
+      <div class="tut-card purp"><b>4. Cek jarak Crash / Split</b><p>Arahkan kursor / tahan papan sektor untuk melihat sisa poin menuju Crash atau Split.</p></div>
+      <div class="tut-card bad"><b>5. Hindari utang kalau belum pasti untung</b><p>Pinjaman memberi +${LOAN_GET} koin tapi memotong −${LOAN_BACK} di akhir. Pakai hanya untuk peluang ROI besar.</p></div>
+    </div>`;
+  }
+  return `<h2>Tutorial StockLab</h2><p class="sub">Pelajari alur, kartu ungu, dan trik pro supaya makin jago lawan bot Level 5.</p>${tabRow}${body}
+    <div class="tut-foot"><button class="btn ghost" data-do="close-sheet">Tutup</button><button class="btn gold" data-do="quickbot" data-autofocus>Latihan vs Bot ›</button></div>`;
+}
 function sheetHTML(sh){
   if(sh.kind==='help')return helpHTML();
+  if(sh.kind==='tutorial')return tutorialHTML();
   if(sh.kind==='profile')return profileHTML();
   if(sh.kind==='setup')return UI.screen==='menu'?setupHTML():null;
   if(sh.kind==='missions')return missionsHTML();
@@ -4150,7 +4243,8 @@ function handle(d,b){
     case 'lmode-step':{mlSetModeInPlace(((+(UI.lobbyMode||0))+(+b.dataset.v||0)+5)%5);return}
     case 'lmode-go':{mlSetModeInPlace(clamp(+b.dataset.v||0,0,4));return}
     case 'daily':{UI.themeMode='tantangan';const dl=daily(),L=dl.c.lv||clamp(+PREF.qlvl||3,1,5),me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika','Dewi'].map(n=>({name:n,bot:true,lvl:L}))];saveCfg();UI.sheet=null;handle('start',b);return}
-    case 'sheet-missions':case 'sheet-records':case 'sheet-cloths':case 'sheet-settings':case 'sheet-journey':UI.sheet={kind:d.slice(6)};renderOverlay();return;
+    case 'sheet-missions':case 'sheet-records':case 'sheet-cloths':case 'sheet-settings':case 'sheet-journey':case 'sheet-tutorial':UI.sheet={kind:d.slice(6)};renderOverlay();return;
+    case 'tut-tab':UI.tutTab=clamp(+b.dataset.v||0,0,4);renderOverlay();return;
     case 'clock':{PREF.clock=clamp(+b.dataset.v||0,0,60);savePref();if(S&&UI.screen==='game'&&(!S.online||NET.host)){S.clock=PREF.clock;CLK.k=null;step()}else render();return}
     case 'challenge':{UI.themeMode='perjalanan';const l=clamp(+b.dataset.l||1,1,5);const me=clean(UI.myName,12)||'Kamu';CFG.seats=[{name:me,bot:false},...['Ari','Budi','Cika','Dewi'].map(n=>({name:n,bot:true,lvl:l}))];saveCfg();handle('start',b);return}
     case 'feed':if(matchMedia('(min-width:1024px) and (min-height:600px)').matches){UI.feedOpen=!UI.feedOpen;render()}else{UI.sheet={kind:'feed'};renderOverlay()}return;
