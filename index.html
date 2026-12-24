@@ -1787,6 +1787,108 @@ input,select,textarea{font-size:16px}
   .ml-gnav-item{font-size:12.5px}
 }
 </style>
+<style id="sl-econ-seq">
+/* === STEP-BY-STEP ECONOMY REVEAL (Right -> Left + Purple Exceptions) === */
+.eco-seqbar{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  margin:2px 0 8px;font-size:.78rem;font-weight:800;
+}
+.eco-seqpill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;
+  background:rgba(10,22,34,.72);border:1px solid rgba(255,255,255,.2);color:#e2e8f0;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.eco-seqpill.purp{
+  background:rgba(88,28,135,.72);border-color:#c084fc;color:#f3e8ff;
+  box-shadow:0 0 14px rgba(168,85,247,.38);
+}
+.eco-seqpill.done{
+  background:rgba(6,78,59,.68);border-color:#34d399;color:#d1fae5;
+}
+.eco-seqdots{display:inline-flex;align-items:center;gap:4px}
+.eco-seqdots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.28);transition:width 240ms ease,background 240ms ease}
+.eco-seqdots i.on{width:18px;background:#fde047}
+.eco-seqdots i.ok{background:#34d399}
+.eco-seqdots i.p.on{background:#c084fc}
+.eco-skip{
+  border:1px solid rgba(255,255,255,.28);background:rgba(10,22,34,.58);color:#fef08a;
+  border-radius:99px;padding:3px 10px;font-size:.74rem;font-weight:800;cursor:pointer;
+  transition:transform 140ms ease,background 140ms ease;
+}
+.eco-skip:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
+.eco-skip[hidden]{display:none!important}
+
+/* Card reveal states */
+.ec{position:relative;transition:transform 280ms cubic-bezier(.22,1,.36,1),opacity 260ms ease}
+.ec.seq-wait{opacity:.88}
+.ec.seq-wait .ecard{transform:rotateY(180deg);transition:transform 520ms cubic-bezier(.22,1,.36,1)}
+.ec.seq-wait .eres,.ec.seq-wait .eln{opacity:0;transform:translateY(6px);pointer-events:none}
+.ec.seq-active{transform:translateY(-6px) scale(1.045);z-index:12}
+.ec.seq-active .ecard{
+  transform:rotateY(0deg);
+  transition:transform 560ms cubic-bezier(.22,1,.36,1);
+  border-radius:var(--cardr);
+  box-shadow:0 0 0 3px var(--sc,#fde047),0 0 24px rgba(253,224,71,.48),0 14px 28px rgba(0,0,0,.55);
+}
+.ec.seq-active.is-purp .ecard{
+  box-shadow:0 0 0 3px #c084fc,0 0 28px rgba(168,85,247,.72),0 14px 30px rgba(0,0,0,.6);
+}
+.ec.seq-done{opacity:1;transform:none}
+.ec.seq-done .ecard{transform:rotateY(0deg);transition:transform 420ms ease,box-shadow 360ms ease}
+.ec .eres,.ec .eln{transition:opacity 320ms ease,transform 320ms cubic-bezier(.22,1,.36,1)}
+.ec.seq-active .eres,.ec.seq-done .eres{opacity:1;transform:none}
+.ec.seq-active .eln,.ec.seq-done .eln{opacity:1;transform:none}
+.ec.seq-active .eres{animation:ecoPop 360ms cubic-bezier(.34,1.56,.64,1)}
+.ec .eco-ord{
+  position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:6;
+  min-width:20px;height:20px;padding:0 5px;border-radius:99px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:.66rem;font-weight:900;background:#0f172a;color:#fde047;
+  border:1.5px solid rgba(253,224,71,.7);box-shadow:0 3px 8px rgba(0,0,0,.5);
+  transition:transform 260ms ease,background 260ms ease,color 260ms ease;
+}
+.ec.is-purp .eco-ord{background:#581c87;color:#f3e8ff;border-color:#c084fc}
+.ec.seq-active .eco-ord{transform:translateX(-50%) scale(1.18);background:#fde047;color:#2e1a03}
+.ec.seq-active.is-purp .eco-ord{background:#c084fc;color:#2e1065}
+.ec.seq-done .eco-ord{background:#065f46;color:#d1fae5;border-color:#34d399}
+.ec.seq-wait .eco-ord{opacity:.7}
+
+@keyframes ecoPop{
+  0%  {opacity:0;transform:scale(.76) translateY(6px)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+@keyframes ecoBoardSpot{
+  0%,100%{box-shadow:0 0 0 3px #fde047,0 0 24px rgba(253,224,71,.55)}
+  50%    {box-shadow:0 0 0 4px #fef08a,0 0 34px rgba(253,224,71,.82)}
+}
+@keyframes ecoBoardPurp{
+  0%,100%{box-shadow:0 0 0 3px #c084fc,0 0 26px rgba(168,85,247,.62)}
+  50%    {box-shadow:0 0 0 4px #e9d5ff,0 0 36px rgba(168,85,247,.88)}
+}
+
+/* Table board highlights synchronized with Economy step */
+.board.eco-wait{opacity:.88;transition:opacity 260ms ease,transform 260ms ease}
+.board.eco-spot{
+  transform:translateY(-5px) scale(1.03)!important;z-index:15;
+  animation:ecoBoardSpot 1.1s ease-in-out infinite;
+  transition:transform 260ms cubic-bezier(.34,1.56,.64,1);
+}
+.board.eco-spot.is-purp{animation:ecoBoardPurp 1.1s ease-in-out infinite}
+.board.eco-spot .binfo b{display:inline-block;animation:ecoPop 340ms cubic-bezier(.34,1.56,.64,1)}
+.board.eco-done{opacity:1;transition:opacity 260ms ease,transform 260ms ease}
+
+/* Smooth fade-in for global banners, coin summary & ready button */
+.eco-later{transition:opacity 360ms ease,transform 360ms cubic-bezier(.22,1,.36,1)}
+.eco-later.eco-hid{opacity:0!important;transform:translateY(10px)!important;pointer-events:none}
+.ec.seq-active .ecard.anim,.ec.seq-done .ecard.anim,.ec.seq-wait .ecard.anim{animation:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .ec,.ec.seq-wait .ecard,.ec.seq-active .ecard,.ec.seq-done .ecard,.ec .eres,.ec .eln,
+  .board.eco-spot,.board.eco-spot .binfo b,.eco-later{
+    animation:none!important;transition:none!important;
+  }
+}
+</style>
 </head>
 <body>
 <header class="hud" id="top"></header>
@@ -3503,6 +3605,151 @@ function readyBtn(label){
   if(S.ready[me])return `<p class="wait">Menunggu: ${S.players.filter(q=>!q.bot&&!S.ready[q.id]).map(q=>esc(q.name)).join(', ')}</p>`;
   return `<div class="row c readyrow"><button class="btn gold big" data-do="ready" data-autofocus ${pending()?'disabled':''}>${label}</button></div><p class="sub" style="text-align:center">Lanjut setelah semua pemain siap.</p>`;
 }
+const ECON_PURPLE=new Set(['restruk','resesi','stim','wor','merger','tax','pajak','extra','buyback','psb']);
+const econIsPurple=x=>!!(x&&(ECON_PURPLE.has(x.k)||ECON_PURPLE.has(x.via)||(EDEF[x.k]&&EDEF[x.k].special)));
+function econOrder(r){
+  const n=r.cards.length;
+  // Default: RIGHT -> LEFT (index n-1 down to 0)
+  const rtl=Array.from({length:n},(_,i)=>n-1-i);
+  const restrukIdx=rtl.find(i=>r.cards[i].k==='restruk');
+  if(restrukIdx!=null)return [restrukIdx,...rtl.filter(i=>i!==restrukIdx)];
+  const first=[],mid=[],last=[];
+  rtl.forEach(i=>{
+    const eff=r.cards[i].via||r.cards[i].k;
+    if(eff==='resesi')first.push(i);
+    else if(eff==='stim')last.push(i);
+    else mid.push(i);
+  });
+  return [...first,...mid,...last];
+}
+function econClearTimer(){
+  if(UI._econT){clearTimeout(UI._econT);UI._econT=null}
+}
+function econUpdateBoards(r,revealed,activeIdx){
+  if(!r)return;
+  const liveVal={};
+  r.cards.forEach((x,i)=>{
+    const shown=revealed.has(i);
+    liveVal[x.sec]=shown?x.after:x.before;
+    const bd=document.querySelector(`.board[data-sec="${x.sec}"]`);
+    if(!bd)return;
+    bd.classList.toggle('eco-wait',!shown);
+    bd.classList.toggle('eco-spot',i===activeIdx);
+    bd.classList.toggle('is-purp',i===activeIdx&&econIsPurple(x));
+    bd.classList.toggle('eco-done',shown&&i!==activeIdx);
+    const bEl=bd.querySelector('.binfo b');
+    if(bEl)bEl.textContent=shown?x.after:x.before;
+    const dlEl=bd.querySelector('.binfo .dl');
+    if(dlEl){
+      if(!shown){dlEl.className='dl';dlEl.textContent='···'}
+      else if(x.ev==='crash'){dlEl.className='dl dn';dlEl.textContent='CRASH'}
+      else if(x.ev==='split'){dlEl.className='dl up';dlEl.textContent='SPLIT'}
+      else{const d=x.after-x.before;dlEl.className='dl'+(d>0?' up':d<0?' dn':'');dlEl.textContent=d>0?`▲${d}`:d<0?`▼${-d}`:'±0'}
+    }
+    const stamp=bd.querySelector('.stamp');
+    if(stamp)stamp.style.visibility=shown?'':'hidden';
+  });
+  if(S&&S.so&&S.so.length>=3){
+    const v1=liveVal[S.so[1]]??val(S.so[1]),v2=liveVal[S.so[2]]??val(S.so[2]);
+    const rdv=Math.floor((v1+v2)/2);
+    const rdBadge=document.querySelector('.board.rdb .rdval');
+    if(rdBadge)rdBadge.textContent=rdv;
+    const rdB=document.querySelector('.board.rdb .binfo b');
+    if(rdB)rdB.textContent=rdv;
+  }
+}
+function econPaintSeq(r){
+  const q=UI.econSeq;if(!q||!r)return;
+  const revealed=new Set(q.order.slice(0,q.shown));
+  const activeIdx=!q.done&&q.shown>0?q.order[q.shown-1]:-1;
+  document.querySelectorAll('.econrow .ec').forEach(el=>{
+    const i=+el.dataset.idx;
+    el.classList.toggle('seq-wait',!revealed.has(i));
+    el.classList.toggle('seq-active',i===activeIdx);
+    el.classList.toggle('seq-done',revealed.has(i)&&i!==activeIdx);
+  });
+  const pill=document.querySelector('.eco-seqpill');
+  if(pill){
+    const isPurp=activeIdx>=0&&econIsPurple(r.cards[activeIdx]);
+    pill.classList.toggle('purp',isPurp);
+    pill.classList.toggle('done',!!q.done);
+    if(q.done){
+      pill.textContent=`Semua ${q.order.length} kartu diterapkan ✓`;
+    }else if(activeIdx>=0){
+      const x=r.cards[activeIdx];
+      const tag=x.k==='restruk'?'Ungu · Batal Semua':((x.via||x.k)==='resesi'?'Ungu · Diterapkan Dulu':((x.via||x.k)==='stim'?'Ungu · Diterapkan Akhir':'Kanan → Kiri'));
+      pill.textContent=`${q.shown}/${q.order.length} · ${NAMES[x.sec]} · ${tag}`;
+    }else{
+      pill.textContent=r.restruk?'Kartu Ungu terdeteksi…':'Membuka dari kanan ke kiri…';
+    }
+  }
+  document.querySelectorAll('.eco-seqdots i').forEach((d,step)=>{
+    const i=q.order[step];
+    d.classList.toggle('on',i===activeIdx);
+    d.classList.toggle('ok',revealed.has(i)&&i!==activeIdx);
+  });
+  const skipBtn=document.querySelector('.eco-skip');
+  if(skipBtn)skipBtn.hidden=!!q.done;
+  document.querySelectorAll('.eco-later').forEach(el=>{
+    const showWhen=el.dataset.show==='purp'?(q.done||(activeIdx>=0&&econIsPurple(r.cards[activeIdx]))):!!q.done;
+    el.classList.toggle('eco-hid',!showWhen);
+  });
+  econUpdateBoards(r,revealed,activeIdx);
+}
+function econFinishNow(){
+  econClearTimer();
+  const r=S&&S.newsRes;if(!r)return;
+  if(!UI.econSeq||UI.econSeq.key!==S.gid+':'+r.round){
+    UI.econSeq={key:S.gid+':'+r.round,order:econOrder(r),shown:r.cards.length,done:true};
+  }else{
+    UI.econSeq.shown=UI.econSeq.order.length;
+    UI.econSeq.done=true;
+  }
+  UI.animDone.add('ec'+S.gid+r.round);
+  econPaintSeq(r);
+}
+function econStartSeq(r){
+  econClearTimer();
+  if(!r||!S||S.phase!=='news')return;
+  const key=S.gid+':'+r.round;
+  const reduce=!PREF.anim||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(UI.animDone.has('ec'+S.gid+r.round)||reduce){
+    UI.econSeq={key,order:econOrder(r),shown:r.cards.length,done:true};
+    econPaintSeq(r);
+    return;
+  }
+  if(!UI.econSeq||UI.econSeq.key!==key){
+    UI.econSeq={key,order:econOrder(r),shown:0,done:false};
+  }
+  const q=UI.econSeq;
+  if(q.done){econPaintSeq(r);return}
+  econPaintSeq(r);
+  const gap=PREF.speed==='fast'?560:1050;
+  const tick=()=>{
+    if(!S||S.phase!=='news'||UI.screen!=='game'||!UI.econSeq||UI.econSeq.key!==key)return;
+    q.shown++;
+    const idx=q.order[q.shown-1];
+    const x=r.cards[idx];
+    if(x){
+      if(x.ev==='crash')sfx('crash');
+      else if(x.ev==='split')sfx('split');
+      else sfx('pick');
+    }
+    if(q.shown>=q.order.length){
+      econPaintSeq(r);
+      UI._econT=setTimeout(()=>{
+        if(!S||S.phase!=='news'||!UI.econSeq||UI.econSeq.key!==key)return;
+        q.done=true;
+        UI.animDone.add('ec'+S.gid+r.round);
+        econPaintSeq(r);
+      },Math.round(gap*0.72));
+    }else{
+      econPaintSeq(r);
+      UI._econT=setTimeout(tick,gap);
+    }
+  };
+  UI._econT=setTimeout(tick,PREF.speed==='fast'?220:380);
+}
 function playHTML(){
   const pid=actor();const p=pid!=null?S.players[pid]:null;const me=mySeat();const mp=me>=0?S.players[me]:null;
   switch(S.phase){
@@ -3555,17 +3802,28 @@ function playHTML(){
     }
     case 'news':{
       const r=S.newsRes;
-      const ea=UI.animDone.has('ec'+S.gid+r.round)?'':' anim';
-      const cards=r.cards.map((x,i)=>{const d=EDEF[x.k];const shown=x.via||x.k;return `<div class="ec" style="--sc:var(--c-${x.sec});--i:${i}">
+      const ord=econOrder(r);
+      const q=(UI.econSeq&&UI.econSeq.key===S.gid+':'+r.round)?UI.econSeq:null;
+      const done=UI.animDone.has('ec'+S.gid+r.round)||!PREF.anim||(q&&q.done);
+      const cards=r.cards.map((x,i)=>{
+        const d=EDEF[x.k];const shown=x.via||x.k;
+        const step=ord.indexOf(i)+1;
+        const purp=econIsPurple(x)?' is-purp':'';
+        const st=done?' seq-done':' seq-wait';
+        return `<div class="ec${purp}${st}" data-idx="${i}" data-sec="${x.sec}" style="--sc:var(--c-${x.sec});--i:${i}">
+        <span class="eco-ord" title="Urutan buka #${step}">${step}</span>
         <span class="elab">${NAMES[x.sec]}</span>
-        <div class="ecard${ea}">${img(IMG.eco(shown),EDEF[shown].name,300,415)}<div class="back eco"><img src="${IMG.logo}" alt="" width="104" height="30"></div></div>
+        <div class="ecard">${img(IMG.eco(shown),EDEF[shown].name,300,415)}<div class="back eco"><img src="${IMG.logo}" alt="" width="104" height="30"></div></div>
         <span class="eres">${x.before} → ${x.after}${x.ev?` <span class="${x.ev==='crash'?'c':'s'}">${x.ev==='crash'?'CRASH':'SPLIT'}</span>`:''}</span>
         ${r.restruk&&x.k!=='restruk'?`<span class="eln batal">DIBATALKAN oleh Restrukturisasi</span>`:''}${x.via?`<span class="eln">Kartu asli: ${d.name} (ditukar)</span>`:''}${x.lines.map(l=>`<span class="eln">${esc(l)}</span>`).join('')}</div>`}).join('');
+      const dots=ord.map(i=>`<i class="${econIsPurple(r.cards[i])?'p':''}${done?' ok':''}"></i>`).join('');
+      const seqBar=`<div class="eco-seqbar"><span class="eco-seqpill${done?' done':''}">${done?`Semua ${ord.length} kartu diterapkan ✓`:'Membuka dari kanan ke kiri…'}</span><span class="eco-seqdots" aria-hidden="true">${dots}</span><button class="eco-skip" data-do="econ-skip"${done?' hidden':''}>Lewati ›</button></div>`;
       const last=S.round>=ROUNDS;
       const fmt=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
       const coinRows=(r.coins||[]).map((c,pid)=>{if(!c||!S.players[pid])return '';const parts=Object.entries(c);const tot=parts.reduce((a,[,n])=>a+n,0);
         return `<li><b>${esc(S.players[pid].name)}</b> ${fmt(tot)||'0'} koin <span class="sub">(${parts.map(([k,n])=>`${k} ${fmt(n)}`).join(', ')})</span></li>`}).join('');
-      return phead(`Fase Ekonomi · ronde ${r.round}`)+`<div class="econrow">${cards}</div>${r.glob.map(g=>`<p class="glob">${esc(g)}</p>`).join('')}${coinRows?`<ul class="coinsum"><li class="h">Koin dari Kartu Ekonomi ronde ini:</li>${coinRows}</ul>`:''}`+readyBtn(last?'Lihat hasil akhir':`Lanjut ke ronde ${S.round+1}`);
+      const hid=done?'':' eco-hid';
+      return phead(`Fase Ekonomi · ronde ${r.round}`)+seqBar+`<div class="econrow">${cards}</div>${r.glob.map(g=>`<p class="glob eco-later${hid}" data-show="purp">${esc(g)}</p>`).join('')}${coinRows?`<ul class="coinsum eco-later${hid}"><li class="h">Koin dari Kartu Ekonomi ronde ini:</li>${coinRows}</ul>`:''}<div class="eco-later${hid}">${readyBtn(last?'Lihat hasil akhir':`Lanjut ke ronde ${S.round+1}`)}</div>`;
     }
     case 'end':{
       recordGame();const res=results();const w=res[0];
@@ -3720,7 +3978,7 @@ function render(){
     UI.prevSnap=snap();
     S.market.forEach(c=>UI.seen.add(c.uid));STOCKS.forEach(x=>UI.lastPos[x]=S.price[x]);
     if(S.phase==='bidReveal')UI.animDone.add('rv'+S.gid+S.round);
-    if(S.phase==='news'&&S.newsRes)UI.animDone.add('ec'+S.gid+S.newsRes.round);
+    if(S.phase!=='news')econClearTimer();
   }
   if(document.body&&document.body.classList){document.body.classList.toggle('ingame',UI.screen==='game'&&!!S);document.body.classList.toggle('noanim',!PREF.anim);document.body.dataset.cloth=PREF.cloth||'kertas';document.body.classList.toggle('inlobby',UI.screen==='menu');document.body.classList.toggle('t3d',PREF.view!=='2d');document.body.dataset.skin=skinOk(PREF.skin)?PREF.skin:'biasa';const lmodes=['bot','perjalanan','mainbareng','online','tantangan'];if(UI.screen==='menu')UI.themeMode=null;const gm=UI.screen!=='game'?lmodes[clamp(+(UI.lobbyMode||0),0,4)]:(S&&S.online?'online':(UI.themeMode||(S&&humans()>=2?'mainbareng':'bot')));document.body.dataset.gmode=gm;const dealNow=UI.screen==='game'&&S&&S.phase==='order'&&!UI.animDone.has('sd'+S.gid);document.body.classList.toggle('setup-deal',!!dealNow);if(dealNow)UI.animDone.add('sd'+S.gid);const pk=UI.screen==='game'&&S?(S.gid+':'+S.round+':'+S.phase):'';const phEnter=!!(pk&&pk!==UI.phaseEnterKey);document.body.classList.toggle('phase-enter',phEnter);if(phEnter){UI.phaseEnterKey=pk;void document.body.offsetWidth;}}
   renderOverlay();
@@ -3729,12 +3987,13 @@ function render(){
     const key=S.round+S.phase+(pid??'');
     if(key!==UI.lastKey){
       const prevPhase=UI.lastKey.replace(/^\d+/,'').replace(/\d+$/,'');UI.lastKey=key;
-      if(S.phase==='news'&&!prevPhase.startsWith('news')&&S.newsRes){sfx('news');if(S.newsRes.cards.some(c=>c.ev==='crash'))setTimeout(()=>sfx('crash'),900);if(S.newsRes.cards.some(c=>c.ev==='split'))setTimeout(()=>sfx('split'),1200);UI.fx=S.round}
+      if(S.phase==='news'&&!prevPhase.startsWith('news')&&S.newsRes){sfx('news');UI.fx=S.round}
       if(S.phase==='end'&&!prevPhase.startsWith('end'))sfx('end');
       const z=$('#play');const mine=myTurn()!=null||['bidReveal','news','end'].includes(S.phase)||(S.online&&S.phase==='bid');
       const oneScreen=typeof getComputedStyle==='function'&&getComputedStyle(document.body).overflow==='hidden';
       if(z&&mine&&!oneScreen&&z.getBoundingClientRect){const r=z.getBoundingClientRect();if(r.top>window.innerHeight*.7||r.bottom<80)z.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
     }
+    if(S.phase==='news'&&S.newsRes)econStartSeq(S.newsRes);
     const mt=myTurn();const tk=mt!=null?S.round+S.phase+mt+(S.draft?S.draft.ptr:''):'';
     if(tk&&tk!==UI.turnKey)sfx('turn');UI.turnKey=tk;
     if(UI.kbd&&$('#overlay').hidden){const f=$('#play [data-autofocus]');if(f&&(document.activeElement===document.body||!document.activeElement))f.focus({preventScroll:true})}
@@ -3930,6 +4189,7 @@ function handle(d,b){
     case 'bid-inc':UI.bid++;render();return;
     case 'pickorder':doAction({a:'pickOrder',i:+b.dataset.i});return;
     case 'bid-lock':{const v=UI.bid;UI.bid=1;doAction({a:'bid',v});return}
+    case 'econ-skip':econFinishNow();return;
     case 'ready':doAction({a:'ready'});return;
     case 'card':UI.sheet={kind:'card',uid:b.dataset.id};renderOverlay();return;
     case 'keep':UI.sheet=null;doAction({a:'keep',id:b.dataset.id});return;
