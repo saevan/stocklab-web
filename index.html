@@ -1900,8 +1900,9 @@ input,select,textarea{font-size:16px}
 
 .tut-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}
 .tut-tab{
+  flex:1 1 auto;text-align:center;
   border:1.5px solid rgba(30,41,59,.18);background:rgba(255,255,255,.78);color:#334155;
-  border-radius:99px;padding:5px 11px;font-size:.76rem;font-weight:800;cursor:pointer;
+  border-radius:99px;padding:6px 10px;font-size:.76rem;font-weight:800;cursor:pointer;white-space:nowrap;
   transition:transform 160ms cubic-bezier(.34,1.56,.64,1),background 180ms ease,border-color 180ms ease,color 180ms ease;
 }
 .tut-tab:hover{transform:translateY(-1px);color:#0f172a;border-color:#d97706;background:#fef9c3}
@@ -1911,6 +1912,9 @@ input,select,textarea{font-size:16px}
 }
 @keyframes tutPop{0%{opacity:0;transform:translateY(6px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
 .tut-body{display:flex;flex-direction:column;gap:7px;animation:tutPop 240ms cubic-bezier(.22,1,.36,1)}
+@media (min-width:700px) and (min-height:620px){
+  .tut-body{min-height:392px}
+}
 .tut-card{
   background:rgba(255,255,255,.78);border:1.5px solid rgba(30,41,59,.13);border-radius:12px;
   padding:8px 11px;display:flex;flex-direction:column;gap:3px;
@@ -1933,7 +1937,10 @@ input,select,textarea{font-size:16px}
 .tut-badge.p{background:#9333ea;color:#faf5ff}
 .tut-badge.g{background:#16a34a;color:#f0fdf4}
 .tut-badge.r{background:#dc2626;color:#fef2f2}
-.tut-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tut-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:auto;padding-top:8px;border-top:1px solid rgba(30,41,59,.1);
+}
 /* Lock vertical alignment across ALL 5 lobby modes (no button jumping) */
 .ml-slot{min-height:32px;display:flex;align-items:center;justify-content:center;width:100%}
 .ml-slot .ml-botbar{margin-top:0;animation:mlPopIn 220ms cubic-bezier(.34,1.56,.64,1)}
@@ -4000,7 +4007,7 @@ function tutorialHTML(){
     </div>`;
   }
   return `<h2>Tutorial StockLab</h2><p class="sub">Pelajari alur, kartu ungu, dan trik pro supaya makin jago lawan bot Level 5.</p>${tabRow}${body}
-    <div class="tut-foot"><button class="btn gold" data-do="quickbot" data-autofocus>Latihan vs Bot ›</button><button class="btn ghost" data-do="close-sheet">Tutup</button></div>`;
+    <div class="tut-foot"><button class="btn ghost" data-do="close-sheet">Tutup</button><button class="btn gold" data-do="quickbot" data-autofocus>Latihan vs Bot ›</button></div>`;
 }
 function sheetHTML(sh){
   if(sh.kind==='help')return helpHTML();
