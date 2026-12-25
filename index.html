@@ -1924,6 +1924,10 @@ input,select,textarea{font-size:16px}
 .tut-badge.g{background:#34d399;color:#064e3b}
 .tut-badge.r{background:#fb7185;color:#4c0519}
 .tut-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+/* Lock vertical alignment across ALL 5 lobby modes (no button jumping) */
+.ml-slot{min-height:32px;display:flex;align-items:center;justify-content:center;width:100%}
+.ml-slot .ml-botbar{margin-top:0;animation:mlPopIn 220ms cubic-bezier(.34,1.56,.64,1)}
+@media (orientation:landscape) and (max-height:540px){.ml-slot{min-height:26px}}
 </style>
 </head>
 <body>
@@ -3401,24 +3405,16 @@ function mlSetModeInPlace(idx){
     if(m.v)cta.dataset.v=m.v;else cta.removeAttribute('data-v');
     cta.classList.remove('ml-pop');void cta.offsetWidth;cta.classList.add('ml-pop');
   }
-  const oldBar=root.querySelector('.ml-botbar');
-  if(oldBar)oldBar.remove();
-  if(m.extra){const row=root.querySelector('.ml-ctarow');if(row)row.insertAdjacentHTML('afterend',m.extra);}
+  const slot=root.querySelector('.ml-slot');
+  if(slot){slot.innerHTML=m.extra||'';}
 }
 
 function menuHTML(){
   const saved=store.get(K.save),hs=store.get(K.host);
   const r=rankOf(PROF.xp),nm=esc(clean(UI.myName,12)||'Investor'),pct=r.next?Math.round((PROF.xp-r.cur)/(r.next-r.cur)*100):100;
   const mis=activeMissions(),nb=Object.keys(PROF.badges).length;
-  const ch=CHAPTERS.findIndex(c=>!chapterDone(c)),L=clamp(+PREF.qlvl||3,1,5),dl=daily();
   const mIdx=clamp(+(UI.lobbyMode||0),0,4);
-  const modes=[
-    {id:'bot',        cta:'LAWAN BOT',   do:'quickbot',     v:'',       sub:`Level ${L} · ${LEVEL_NAMES[L]}`, stars:L, extra:`<div class="ml-botbar"><button data-do="qlvl" data-v="-1" ${L<=1?'disabled':''} aria-label="Level lebih mudah">‹</button><button data-do="mode" data-v="bot" class="ml-seatlink">Atur kursi</button><button data-do="qlvl" data-v="1" ${L>=5?'disabled':''} aria-label="Level lebih sulit">›</button></div>`},
-    {id:'perjalanan', cta:'PERJALANAN',  do:'sheet-journey',v:'',       sub:ch<0?'Semua bab selesai':`Bab ${ch+1}/${CHAPTERS.length}`, stars:ch<0?5:Math.min(5,ch+1), extra:''},
-    {id:'mainbareng', cta:'TUTORIAL',    do:'sheet-tutorial',v:'',      sub:'Panduan & Trik Pro', stars:3, extra:''},
-    {id:'online',     cta:'ONLINE',      do:'mode',         v:'online', sub:hs&&hs.code&&hs.S?`Room ${esc(hs.code)}`:'Pakai kode room', stars:4, extra:''},
-    {id:'tantangan',  cta:'TANTANGAN',   do:'daily',        v:'',       sub:dl.done?'Selesai hari ini ✓':`+${DAILY_XP} XP · ${untilMidnight()} lagi`, stars:5, extra:''}
-  ];
+  const modes=mlModeList();
   const m=modes[mIdx];
   const dots=[0,1,2,3,4].map(i=>`<button class="ml-dot${i===mIdx?' on':''}" data-do="lmode-go" data-v="${i}" aria-label="${modes[i].cta}"></button>`).join('');
   const gIcon=(svg,lbl,d,dot)=>`<button class="ml-gnav-item" data-do="${d}"><span class="ml-gring">${svg}${dot?'<i class="ml-rdot"></i>':''}</span><span>${lbl}</span></button>`;
@@ -3473,8 +3469,8 @@ function menuHTML(){
           </span>
           <button class="ml-chev" data-do="lmode-step" data-v="1" aria-label="Mode berikutnya">›</button>
         </div>
-        ${m.extra}
         <div class="ml-dots" role="tablist" aria-label="Pilih mode">${dots}</div>
+        <div class="ml-slot">${m.extra}</div>
         <nav class="ml-gnav" aria-label="Menu utama">
           ${gIcon('<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg>','Misi','sheet-missions',mis.length>0)}
           <i class="ml-diam"></i>
